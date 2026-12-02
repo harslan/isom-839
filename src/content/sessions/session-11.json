@@ -1,122 +1,153 @@
 {
   "number": 11,
   "slug": "session-11",
-  "title": "Deep Learning Meets Optimization: Predict, Then Decide",
-  "subtitle": "Neural networks for decision-makers — and why the best forecast is not always the best decision",
-  "duration": "120 Minutes",
+  "title": "Predict, Then Decide — and the Model That Never Forecasts",
+  "subtitle": "One story in two acts: why the most accurate forecast is not always the best decision, and how an agent learns a playbook from experience alone",
+  "duration": "140 Minutes",
   "icon": "brain",
   "tags": [
-    "Deep Learning",
     "Predict-then-Optimize",
-    "Decision-Focused Learning"
+    "Decision Regret",
+    "Q-Learning"
   ],
   "objectives": [
     {
-      "title": "Understand neural networks as decision inputs",
-      "description": "Build a working mental model of what a neural network actually does — layers, weights, loss, gradient descent — in the 30 minutes a decision-maker needs, not the semester a researcher needs."
-    },
-    {
       "title": "Build a predict-then-optimize pipeline",
-      "description": "Connect a PyTorch demand forecast to a gurobipy newsvendor model, turning a prediction into a concrete inventory order with dollars attached."
+      "description": "Connect a small PyTorch demand forecast to a gurobipy newsvendor model, turning a prediction into a concrete inventory order with dollars attached."
     },
     {
-      "title": "Grasp decision-focused learning",
-      "description": "Internalize the key insight from the Mandi et al. (JAIR 2024) survey: the model with the best RMSE is often not the model that makes the best decisions — and learn to measure decision regret instead."
+      "title": "Score decisions in dollars, not forecasts in units",
+      "description": "Measure decision regret (profit lost versus perfect foresight) and see a forecaster with worse RMSE make more money, because being short costs twice as much as being over."
     },
     {
-      "title": "Choose the right loss for the business",
-      "description": "Decide when to train for prediction accuracy versus downstream decision quality, and articulate the trade-off to a non-technical executive."
+      "title": "Choose the loss that matches the business",
+      "description": "Use the critical ratio (cost of being short ÷ total cost of both mistakes) to decide what the model should aim for, and explain when plain accuracy is good enough."
+    },
+    {
+      "title": "Understand how an agent learns from experience",
+      "description": "Explain Q-learning in plain English (look, try, see, remember), run it on the Session 10 shop with the demand odds hidden, and say why it needs a simulator or huge volume to be practical."
     }
   ],
   "agenda": [
     {
       "time": "7:40 PM - 7:50 PM",
-      "title": "Opening Story: The Forecast That Lied",
+      "title": "Housekeeping & the Road So Far",
       "duration": "10 minutes",
-      "description": "Two demand models. Model A has the better RMSE. Model B makes the company more money. How is that possible? Tonight's session lives inside that question.",
+      "description": "Homework #7 is in. Three dates left: the project milestone (Dec 9), the final project (Dec 15) and presentations (Dec 16). Then one slide connecting what you already have: optimization, the Deep Learning Studio, and the shop from November 18.",
       "bulletPoints": [
-        "A retailer's demand forecast feeds an ordering decision worth millions",
-        "Prediction error and decision error are not the same thing",
-        "Preview: we build the whole predict-then-decide pipeline live tonight"
+        "Homework #7 collected; no new problem sets from here on",
+        "Milestone due December 9: first working result plus a rough five-beat deck",
+        "Tonight's map: Act 1 predict, then decide · Act 2 learn by doing"
       ],
       "isBreak": false
     },
     {
-      "time": "7:50 PM - 8:20 PM",
-      "title": "Neural Networks in 30 Minutes",
-      "duration": "30 minutes",
-      "description": "Everything a decision-maker needs to know about deep learning, stripped of mystique: a neural network is a flexible function approximator trained by gradient descent on a loss you choose.",
+      "time": "7:50 PM - 8:10 PM",
+      "title": "Act 1: The Forecast That Lied",
+      "duration": "20 minutes",
+      "description": "Forecaster A is more accurate. Forecaster B makes the store about $1,400 more a year. Vote, then find out why: being one unit short costs $6, being one unit over costs $3.",
       "bulletPoints": [
-        "Neurons, layers, activations — a stack of weighted sums with bends in them",
-        "Loss functions and gradient descent: learning as downhill walking",
-        "PyTorch in 10 lines: model, loss, optimizer, training loop",
-        "What deep learning is great at (patterns in data) and terrible at (constraints, guarantees)"
+        "Two ways to be wrong, two different prices (underage and overage cost)",
+        "Live slider: the forecast says 70, what do you order? The best order is 76",
+        "The critical ratio: 6 ÷ (6 + 3) = 2/3, so cover demand on 2 days out of 3",
+        "The pipeline: history → predict (neural network) → optimize (Gurobi) → score in dollars (regret)",
+        "The one line that changes: what we punish the network for (squared error vs. quantile loss)"
       ],
       "isBreak": false
     },
     {
-      "time": "8:20 PM - 8:35 PM",
-      "title": "Predict-then-Optimize: The Two-Stage Pipeline",
-      "duration": "15 minutes",
-      "description": "The workhorse architecture of applied prescriptive analytics: a learned model predicts uncertain parameters, then an optimization model turns those predictions into decisions.",
+      "time": "8:10 PM - 8:30 PM",
+      "title": "Lab 1: Build Both Forecasters",
+      "duration": "20 minutes",
+      "description": "In Colab, train Forecaster A on squared error and Forecaster B on the store's real costs, pipe each forecast through a gurobipy newsvendor, and score both in dollars. Watch the leaderboard flip.",
       "bulletPoints": [
-        "Stage 1: PyTorch predicts demand from features (day, price, promotion, weather)",
-        "Stage 2: a gurobipy newsvendor converts the forecast into an order quantity",
-        "The seam between the two stages is where value leaks — or compounds"
+        "A: RMSE 16.71, regret $53.37 a day · B: RMSE 18.85, regret $49.43 a day",
+        "Your turn: make both mistakes cost the same and watch B's edge disappear",
+        "Every cell has a 'what you should see' check"
       ],
       "isBreak": false
     },
     {
-      "time": "8:35 PM - 8:45 PM",
+      "time": "8:30 PM - 8:40 PM",
+      "title": "Debrief & the Frontier: Decision-Focused Learning",
+      "duration": "10 minutes",
+      "description": "Worse forecast, better decision. Then the frontier idea from the Mandi et al. survey: when the decision has no neat formula, put the solver inside the training loop and measure the miss in dollars.",
+      "bulletPoints": [
+        "Discussion: a VP spent a year and $2M on 5% better accuracy. What do you ask first?",
+        "When the two-stage pipeline is good enough, and when decision-focused training pays for itself"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "8:40 PM - 8:50 PM",
       "title": "Break",
       "duration": "10 minutes",
-      "description": "Stretch and refuel — and chew on this: if you could only improve one stage of the pipeline, which would you pick?",
+      "description": "Chew on this: Act 1 needed a forecast. What if the machine never forecasts at all, and just learns what to do?",
       "bulletPoints": [],
       "isBreak": true
     },
     {
-      "time": "8:45 PM - 9:05 PM",
-      "title": "Decision-Focused Learning: Train for the Decision",
-      "duration": "20 minutes",
-      "description": "The frontier idea from the Mandi et al. JAIR 2024 survey: instead of training the predictor to minimize MSE, train it to minimize the regret of the decisions it induces.",
-      "bulletPoints": [
-        "Decision regret: profit lost versus the decision you would make with perfect foresight",
-        "Why symmetric MSE is the wrong loss when over- and under-ordering cost different amounts",
-        "Smart Predict-then-Optimize and differentiating through the optimizer — the intuition, not the calculus",
-        "When two-stage is good enough, and when decision-focused training pays for itself"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "9:05 PM - 9:30 PM",
-      "title": "Lab: RMSE vs. Regret Showdown",
+      "time": "8:50 PM - 9:15 PM",
+      "title": "Act 2: Learn by Doing",
       "duration": "25 minutes",
-      "description": "In Colab, train a small PyTorch demand model, feed its predictions into a gurobipy newsvendor, and score models by decision regret instead of MSE. Watch the leaderboard flip.",
+      "description": "The shop from November 18 comes back, but nobody tells you the demand odds. An agent keeps a table of scores (the Q-table), tries orders, sees the profit, and nudges its scores. Live on the slide, it rediscovers the playbook: top up to 3.",
       "bulletPoints": [
-        "Train two forecasters with different losses on the same data",
-        "Pipe each forecast into the newsvendor and simulate realized profit",
-        "Compare: which model wins on MSE? Which wins on money?"
+        "Look, try, see, remember: Q-learning in plain English",
+        "The update by hand: new score = old score + step × (what I just saw − what I expected)",
+        "Explore or exploit: order your usual, or try something new? (epsilon-greedy)",
+        "Live demo: 1 day, 1,000 days, 50,000 days. It matches the exact playbook on 11 of 11 shelf levels",
+        "The fine print: 50,000 days is 137 years, so real systems practice in a simulator first"
       ],
       "isBreak": false
     },
     {
-      "time": "9:30 PM - 9:40 PM",
-      "title": "Wrap-Up: Predict Less, Decide Better",
-      "duration": "10 minutes",
-      "description": "Consolidate the night's big idea and brief Homework #9, the decision-loss write-up. Next week the model stops predicting and starts acting: reinforcement learning.",
+      "time": "9:15 PM - 9:40 PM",
+      "title": "Lab 2: Teach an Agent to Run a Stockroom",
+      "duration": "25 minutes",
+      "description": "In Colab: first tonight's shop in 20 lines of Python, then a bigger Gymnasium stockroom. Train the agent, plot the climb, compare it with the exact answer from value iteration, and stress-test it with a higher storage cost.",
       "bulletPoints": [
-        "The one-sentence takeaway to bring to your next forecasting meeting",
-        "Homework #9 briefing: the decision-loss comparison write-up",
-        "Teaser: what if the model never forecasts at all, and just learns to act?"
+        "Part 0: the shop with the odds hidden. Does it find 'top up to 3'?",
+        "Parts 1 and 2: a shelf of 20, busier demand, storage costs",
+        "Stop after Part 2. Part 3 (the AI copilot) is next week"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "9:40 PM - 10:00 PM",
+      "title": "Which Tool When, Takeaways & Next Week",
+      "duration": "20 minutes",
+      "description": "One table to photograph: value iteration when you know the odds, predict-then-optimize when you have history, reinforcement learning when practice is cheap, plain optimization with what-ifs for one-time decisions. Then three sentences to take home and the plan for December 9.",
+      "bulletPoints": [
+        "Which row is your project in?",
+        "Next week: the AI copilot that writes your model, the whole course in one picture, and a project clinic",
+        "Project questions"
       ],
       "isBreak": false
     }
   ],
   "resources": [
     {
-      "title": "Predict, Then Decide — Colab Notebook",
+      "title": "Tonight's Slides — The Forecast That Lied, and the Model That Never Forecasts",
+      "url": "/session-11/slides.html",
+      "description": "25 slides in two acts with presenter notes (press N). Act 1: predict, then decide, with a live order slider. Act 2: Q-learning on the Session 10 shop, live, with the demand odds hidden. Ends with a which-tool-when table.",
+      "icon": "presentation",
+      "badge": "Slides",
+      "badgeType": "interactive",
+      "linkText": "Open slides"
+    },
+    {
+      "title": "Lab 1 — Predict, Then Decide (Colab)",
       "url": "https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-11/ISOM839_Session11_Predict_Then_Decide.ipynb",
-      "description": "The full predict-then-optimize pipeline: synthetic retail demand with three features, a two-layer PyTorch forecaster trained on MSE, a gurobipy newsvendor, decision regret as the scoreboard — and the leaderboard flip when the loss becomes the newsvendor quantile. Ends with the optional decision-loss extension.",
+      "description": "Act 1's lab. Build two demand forecasters with a small PyTorch network, turn each forecast into an order with a gurobipy newsvendor, and score both in dollars. Forecaster B is worse on RMSE and better on money. Every cell has a 'what you should see' check, plus a 'your turn' where both mistakes cost the same and the edge disappears.",
+      "icon": "code",
+      "badge": "Hands-On",
+      "badgeType": "interactive",
+      "linkText": "Open in Colab"
+    },
+    {
+      "title": "Lab 2 — Teach an Agent to Run a Stockroom (Colab)",
+      "url": "https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-12/ISOM839_Session12_RL_and_the_AI_Frontier.ipynb",
+      "description": "Act 2's lab. Part 0: Q-learning on the Session 10 shop in 20 lines; it rediscovers 'top up to 3' without being told the demand odds. Parts 1 and 2: a bigger Gymnasium stockroom, the learning curve, and a comparison with the exact answer. Stop after Part 2; Part 3 is for December 9.",
       "icon": "code",
       "badge": "Hands-On",
       "badgeType": "interactive",
@@ -215,20 +246,49 @@
         "code": "import torch, torch.nn as nn\nimport gurobipy as gp\nfrom gurobipy import GRB\n\n# --- Stage 1: tiny demand forecaster ---\nmodel = nn.Sequential(nn.Linear(3, 16), nn.ReLU(), nn.Linear(16, 1))\nopt = torch.optim.Adam(model.parameters(), lr=0.01)\nfor epoch in range(200):\n    pred = model(X_train)\n    loss = nn.functional.mse_loss(pred, y_train)  # try a quantile loss later!\n    opt.zero_grad(); loss.backward(); opt.step()\n\n# --- Stage 2: newsvendor decision from the forecast ---\ndef order_quantity(d_hat, cost=4, price=10, salvage=1):\n    m = gp.Model(); m.Params.OutputFlag = 0\n    q, sold, left = m.addVar(), m.addVar(), m.addVar()\n    m.addConstr(sold <= d_hat); m.addConstr(sold <= q)\n    m.addConstr(left == q - sold)\n    m.setObjective(price*sold + salvage*left - cost*q, GRB.MAXIMIZE)\n    m.optimize()\n    return q.X\n\n# --- Scoreboard: regret = perfect-foresight profit minus our profit ---\nregret = avg_regret(model, X_test, y_test, order_quantity)\nprint(f\"Test MSE: {test_mse:.2f} | Avg decision regret: ${regret:.2f}\")"
       },
       "discussionNote": "When the leaderboard flips, pause and discuss: what would you tell a VP who just spent a year and $2M improving forecast accuracy by 5%? Under what cost structures does better RMSE actually translate into better decisions — and when is it a mirage?"
+    },
+    {
+      "number": 2,
+      "icon": "bot",
+      "title": "Learn by Doing: Q-Learning Finds the Playbook",
+      "description": "The Session 10 shop again (buy at $8, sell at $10, $15 for a customer you can't serve), but the agent is never told that demand is 0 to 3 with equal odds. It keeps a table of scores, tries orders, watches the profit, and nudges its scores toward what it sees.",
+      "steps": [
+        {
+          "title": "Run the shop with the odds hidden",
+          "description": "Part 0 of the Lab 2 notebook: 50,000 simulated days of look, try, see, remember."
+        },
+        {
+          "title": "Compare with November 18",
+          "description": "The learned playbook should read 3, 2, 1, 0, 0, … (top up to 3), and its score for shelf 1, order 2 should be close to the exact $56.00."
+        },
+        {
+          "title": "Ask how much practice it needs",
+          "description": "Rerun with 100, 1,000 and 5,000 days. Where does it go wrong, and what does 50,000 days mean in years?"
+        },
+        {
+          "title": "Move to the bigger stockroom",
+          "description": "Parts 1 and 2: train on a shelf of 20, plot the learning curve, compare with value iteration, then raise the storage cost and retrain."
+        }
+      ],
+      "codeBlock": {
+        "language": "python",
+        "code": "# the whole algorithm is one line\nsaw = profit + 0.95 * Q[next_shelf].max()        # today's profit + the best I can do tomorrow\nQ[shelf, order] += step * (saw - Q[shelf, order])  # nudge the score toward what I just saw"
+      },
+      "discussionNote": "50,000 days is 137 years of running a real shop, many of them with bad orders. For which decisions in your organization is practice cheap enough (a simulator, or millions of repetitions) for this to work, and for which would learning by trial cost real money?"
     }
   ],
   "takeaways": [
     {
-      "icon": "brain",
-      "text": "A neural network is just a flexible function trained by gradient descent — and you choose what it optimizes. Choose the loss that matches the business."
+      "icon": "target",
+      "text": "The best forecast is not always the best decision. When mistakes are lopsided, score the decision in dollars (regret), not the forecast in units."
     },
     {
-      "icon": "target",
-      "text": "The model with the best RMSE is often not the model that makes the best decisions. Measure decision regret, not just prediction error."
+      "icon": "brain",
+      "text": "A network learns what you punish it for. Shape the loss like the business's real costs."
     },
     {
       "icon": "zap",
-      "text": "Predict-then-optimize is the workhorse of applied prescriptive analytics: ML predicts the uncertain parameters, optimization turns them into money."
+      "text": "A machine can learn a playbook from experience alone, but it needs a mountain of practice. No simulator and no volume: no reinforcement learning."
     }
   ],
   "homework": [
@@ -240,11 +300,11 @@
   ],
   "nextSession": {
     "title": "Reinforcement Learning & the AI Frontier of Prescriptive Analytics",
-    "description": "What if the model skips prediction entirely and learns to act? Q-learning intuition, deployed RL at Alibaba, Amazon, and DoorDash, LLM copilots that write optimization models, and the full modern prescriptive stack in one picture.",
+    "description": "December 9, with the project milestone due at 7:40 PM. Research teams' deployed reinforcement learning, the AI copilot that drafts an optimization model (it runs, and it is wrong twice), the whole course in one picture, and a project clinic: bring what is broken.",
     "tags": [
-      "Reinforcement Learning",
       "LLM Copilots",
-      "Frontier"
+      "Course Synthesis",
+      "Project Clinic"
     ],
     "slug": "session-12"
   }

@@ -279,7 +279,7 @@
     }
   ],
   "nextSession": {
-    "title": "Deep Learning Meets Optimization: Predict, Then Decide",
+    "title": "Predict, Then Decide — and the Model That Never Forecasts",
     "description": "December 2 (no class Nov 25 — Thanksgiving). The two halves of analytics finally meet: machine-learning forecasts feeding optimization models. Predict demand, then optimize inventory; predict churn, then optimize retention spend — the predict-then-decide pipeline that runs modern operations.",
     "tags": [
       "Deep Learning",

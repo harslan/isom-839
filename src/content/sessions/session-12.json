@@ -2,8 +2,8 @@
   "number": 12,
   "slug": "session-12",
   "title": "Reinforcement Learning & the AI Frontier of Prescriptive Analytics",
-  "subtitle": "Agents that learn to decide — from Q-learning intuition to RL running live on a million SKUs, plus LLM copilots that write your models",
-  "duration": "120 Minutes",
+  "subtitle": "Reinforcement learning in the wild, the AI copilot that writes your model (and gets it wrong twice), the whole course in one picture, and a project clinic",
+  "duration": "140 Minutes",
   "icon": "bot",
   "tags": [
     "Reinforcement Learning",
@@ -31,31 +31,18 @@
   "agenda": [
     {
       "time": "7:40 PM - 7:55 PM",
-      "title": "Opening: The Model That Never Forecasts",
+      "title": "Milestone Check-In & Where We Left Off",
       "duration": "15 minutes",
-      "description": "Last week we predicted, then decided. Tonight's twist: reinforcement learning collapses the two stages into one — an agent that learns good decisions directly from experience and reward.",
+      "description": "The project milestone is in. Then a five-minute recap of last week: an agent learned the shop's playbook (top up to 3) from experience alone, and it took 50,000 simulated days to get there.",
       "bulletPoints": [
-        "From predict-then-optimize to learn-to-act: what changes and why it matters",
-        "The MDP frame you already know from earlier sessions, now with learning",
-        "Tonight's arc: intuition, deployed proof, LLM copilots, then the whole course in one picture"
+        "Milestone collected: what is working, what is not",
+        "Recap: look, try, see, remember. Q-learning needs cheap practice",
+        "Tonight's arc: reinforcement learning in the wild, the AI copilot, the whole course, your projects"
       ],
       "isBreak": false
     },
     {
       "time": "7:55 PM - 8:15 PM",
-      "title": "Q-Learning in Plain English",
-      "duration": "20 minutes",
-      "description": "The single most teachable RL algorithm: keep a table of how good each action is in each state, act, observe the reward, and nudge the table toward the truth. Repeat until wise.",
-      "bulletPoints": [
-        "States, actions, rewards — the inventory manager's day as an MDP",
-        "The Q-table as an evolving cheat sheet of decision quality",
-        "Exploration vs. exploitation: why the agent must sometimes order 'wrong' on purpose",
-        "The update rule in one line, and what the learning rate and discount factor really mean"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "8:15 PM - 8:35 PM",
       "title": "Deployed RL: The Numbers Behind the Stories",
       "duration": "20 minutes",
       "description": "RL is not a lab curiosity anymore — it is running supply chains tonight. Three deployed systems, with scale and stakes attached.",
@@ -68,40 +55,29 @@
       "isBreak": false
     },
     {
-      "time": "8:35 PM - 8:45 PM",
-      "title": "Break",
-      "duration": "10 minutes",
-      "description": "Breathe — the second half brings LLM copilots, a hands-on RL lab, and the course finale synthesis.",
-      "bulletPoints": [],
-      "isBreak": true
-    },
-    {
-      "time": "8:45 PM - 9:00 PM",
+      "time": "8:15 PM - 8:40 PM",
       "title": "LLMs as Optimization Copilots",
-      "duration": "15 minutes",
+      "duration": "25 minutes",
       "description": "The newest layer of the stack: language models that read a business problem in English and draft the optimization model for you. Your job shifts from typing constraints to judging them.",
       "bulletPoints": [
         "OptiMUS (ICML 2024): natural language in, formulated and solved MILP out",
         "Gurobi AI Modeling: prompt-to-gurobipy workflows from the solver company itself",
         "Microsoft won the 2026 Edelman Award by combining ML, optimization, and agentic AI — the stack is the story",
-        "The new scarce skill: knowing when the copilot's model is wrong"
+        "The new scarce skill: knowing when the copilot's model is wrong",
+        "Lab (notebook Part 3): an AI-drafted bakery model that runs and is wrong twice. Find both bugs with the five-point checklist"
       ],
       "isBreak": false
     },
     {
-      "time": "9:00 PM - 9:25 PM",
-      "title": "Lab: Teach an Agent to Run the Stockroom",
-      "duration": "25 minutes",
-      "description": "In Colab, build a tiny Gymnasium inventory environment and watch a Q-learning agent go from ordering at random to discovering a sensible base-stock-style policy — with zero demand forecasts.",
-      "bulletPoints": [
-        "Define the environment: inventory state, order actions, profit-minus-holding-cost reward",
-        "Run the Q-learning loop and watch average reward climb",
-        "Inspect the learned Q-table: what policy did the agent invent?"
-      ],
-      "isBreak": false
+      "time": "8:40 PM - 8:50 PM",
+      "title": "Break",
+      "duration": "10 minutes",
+      "description": "Breathe. The second half is the whole course in one picture, then your projects.",
+      "bulletPoints": [],
+      "isBreak": true
     },
     {
-      "time": "9:25 PM - 9:40 PM",
+      "time": "8:50 PM - 9:05 PM",
       "title": "Course Synthesis: The Modern Prescriptive Stack",
       "duration": "15 minutes",
       "description": "Zoom out on the whole semester: LP to IP to networks to MDPs to deep learning to RL is not six topics — it is one toolkit, and you now own all of it. Final project briefing closes the night.",
@@ -111,13 +87,37 @@
         "Final project prep: presentation format, the dollars-quantified requirement, and next week's run of show"
       ],
       "isBreak": false
+    },
+    {
+      "time": "9:05 PM - 9:50 PM",
+      "title": "Project Clinic",
+      "duration": "45 minutes",
+      "description": "Bring what is broken. Teams work on their models with help in the room: infeasible models, strange answers, slow solves, and how to tell the story in five beats (decision, model, answer, money, sensitivity).",
+      "bulletPoints": [
+        "Run the five-point verification checklist on your own model",
+        "Each team names its one biggest worry and leaves with a next step",
+        "Dry-run the opening minute of your presentation"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "9:50 PM - 10:00 PM",
+      "title": "Presentation Night Logistics",
+      "duration": "10 minutes",
+      "description": "What happens on December 16: order of teams, timing, and the individual model defense. Final project due Tuesday, December 15 at 11:59 PM.",
+      "bulletPoints": [
+        "8 to 10 minutes per team; every member speaks",
+        "Every member answers two questions about their own constraints, without the AI",
+        "Notebook, two-page decision memo and deck on Canvas by December 15, 11:59 PM"
+      ],
+      "isBreak": false
     }
   ],
   "resources": [
     {
       "title": "RL & the AI Frontier — Colab Notebook",
       "url": "https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-12/ISOM839_Session12_RL_and_the_AI_Frontier.ipynb",
-      "description": "A Gymnasium inventory world, tabular Q-learning that rediscovers a base-stock policy from reward alone, a stress test with a higher holding cost — then the LLM copilot exercise: a drafted bakery model with two bugs, the five-point verification checklist, and the course's stack in one table.",
+      "description": "Part 0: Q-learning on the Session 10 shop, with the demand odds hidden. Parts 1 and 2: a Gymnasium stockroom, the learning curve and a stress test (all three from December 2). Part 3, for tonight: an AI-drafted bakery model with two bugs, the five-point verification checklist, and the course's stack in one table.",
       "icon": "code",
       "badge": "Hands-On",
       "badgeType": "interactive",
@@ -174,7 +174,7 @@
       "number": 1,
       "icon": "bot",
       "title": "Q-Learning the Stockroom: An Agent Learns to Order",
-      "description": "Build a miniature inventory world with Gymnasium and let a Q-learning agent loose in it. Starting from pure randomness, the agent discovers an ordering policy purely from reward — the same core loop that Alibaba and Amazon run at planetary scale.",
+      "description": "We started this in class on December 2 (Session 11, Act 2); finish or rerun it here. Build a miniature inventory world with Gymnasium and let a Q-learning agent loose in it. Starting from pure randomness, the agent discovers an ordering policy purely from reward — the same core loop that Alibaba and Amazon run at planetary scale.",
       "steps": [
         {
           "title": "Build the environment",
