@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ISOM 839 · Session 11 · The Forecast That Lied, and the Model That Never Forecasts</title>
+<title>ISOM 839 · Session 11 · Deciding Over Time, and a Machine That Learns the Playbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -209,10 +209,10 @@
 
 <section class="slide active">
   <div class="pill">ISOM 839 · Session 11 · December 2</div>
-  <h1>The Forecast That Lied, <span class="grad">and the Model That Never Forecasts</span></h1>
-  <p class="sub">Two ways to let a machine help you decide. One predicts, then decides. The other just learns to act.</p>
+  <h1>Deciding Over Time, <span class="grad">and a Machine That Learns the Playbook</span></h1>
+  <p class="sub">Before the break we put a price tag on every situation and let the math write the playbook. After the break, we hide the odds and let a machine learn the same playbook by trial and error.</p>
   <p class="sub" style="font-size:clamp(0.85rem,1.4vw,1.1rem)">Prof. Hasan Arslan · Prescriptive Analytics · Suffolk University · Arrow keys to move, N for notes, F for full screen</p>
-  <aside class="notes">Tonight is one story in two acts. Act 1 (to the break): predict, then decide. Act 2 (after the break): the shop from November 18 comes back, but this time nobody tells us the demand odds. Each act is "see it, then do it": slides with a live demo, then a Colab.</aside>
+  <aside class="notes">Tonight is one story in two parts. Part 1 (to the break): Markov decision processes, the Bellman equation and value iteration, ending with the shop's playbook "top up to 3". Part 2 (after the break): Q-learning finds the same playbook without being told the demand odds. Predict-then-decide moves to December 9. Each part is "see it, then do it": slides with live demos, then a Colab.</aside>
 </section>
 
 <section class="slide">
@@ -224,184 +224,323 @@
     <b>Tue Dec 15</b><span><i>Final project, 11:59 PM.</i> Notebook, decision memo and deck.</span>
     <b>Wed Dec 16</b><span><i>Presentations</i> and the individual model defense.</span>
   </div>
-  <p class="take">Next week: AI copilots that write your model, the whole course in one picture, <span class="accent-gold">and a project clinic.</span></p>
-  <aside class="notes">Keep this to two minutes. The milestone is graded complete/incomplete: rough is fine, complete is required. Tell them next week's second half is a clinic, so they should bring whatever is broken.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">The Road So Far · Click To Reveal</div>
-  <h2>Tonight we connect <span class="grad">two things you already have</span></h2>
-  <div class="big3">
-    <div class="card build"><div class="label">Sessions 1 to 8</div><div class="title">🧮 Optimize</div><p>Give Gurobi the numbers and it finds the best plan. But it trusts the numbers you give it.</p></div>
-    <div class="card build"><div class="label">Deep Learning Studio</div><div class="title">🧠 Predict</div><p>A neural network learns patterns from history: guess, measure the miss, nudge the knobs, repeat.</p></div>
-    <div class="card build"><div class="label">November 18</div><div class="title">🚚 Decide over time</div><p>The shop. Price tags on every shelf level. The playbook: <b>top up to 3</b>. We knew the demand odds.</p></div>
+  <p class="take">Next week: predict, then decide, the AI copilot that writes your model, <span class="accent-gold">and a project clinic.</span></p>
+  <aside class="notes">Keep this to two minutes. The milestone is graded complete/incomplete: rough is fine, complete is required. Mention that the Session 10 notebook (tonight's Part 1 lab) is the one we use first. Tell them next week's second half is a clinic, so they should bring whatever is broken.</aside>
+</section><section class="slide">
+  <div class="kicker">From Watching To Steering</div>
+  <h2>Session 9 was the weather report. <span class="grad">Tonight you sail.</span></h2>
+  <div class="cards">
+    <div class="card"><div class="label">Session 9 · Markov chain</div><div class="title">🌦️ Watching</div><p>"Of every 100 active customers, 80 stay." We <b>predicted</b> where things go. We could not change a thing.</p></div>
+    <div class="card hl"><div class="label">Tonight · Markov decision process</div><div class="title">⛵ Steering</div><p>You can't control the wind, but you <b>choose the sails</b>. Your choice changes the odds of where you end up.</p></div>
+    <div class="card"><div class="label">The question</div><div class="title">🧭 What do I do here?</div><p>For <b>every</b> situation I might be in, what is the best move, if I care about <b>today and the days after</b>?</p></div>
   </div>
-  <p class="take build">Act 1: feed a prediction into an optimizer. <span class="accent-gold">Act 2: take away the odds and let the machine learn the playbook by itself.</span></p>
-  <aside class="notes">One recap slide, no re-teaching. If someone missed the Studio, point them to the Studio page on the class site: the 16-slide deck there is the neural network primer. Tonight we only use the network as a box that turns history into a forecast.</aside>
-</section>
-
-<section class="slide">
-  <div class="act">ACT 1</div>
-  <h1>Predict, <span class="grad">then decide</span></h1>
-  <p class="sub">The workhorse of applied analytics. Real name: <b>predict-then-optimize</b>.</p>
-  <aside class="notes">Act 1 runs to the break at about 8:40.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">The Opening Question · Vote Before You Click</div>
-  <h2>Which forecaster <span class="grad">do you hire?</span></h2>
-  <div class="vs">
-    <div class="card"><div class="label">Forecaster A</div><div class="num">16.7</div><p>units off on a typical day<br><b>More accurate</b></p><div class="build"><div class="num red" style="margin-top:10px">$358.90</div><p>profit per day</p></div></div>
-    <div class="mid">vs</div>
-    <div class="card"><div class="label">Forecaster B</div><div class="num">18.9</div><p>units off on a typical day<br><b>Less accurate</b></p><div class="build"><div class="num green" style="margin-top:10px">$362.84</div><p>profit per day</p></div></div>
+  <aside class="notes">Tell the sailing story. A sailor can't control the wind but chooses the sails, and the choice changes where the boat ends up. Ask: <b>"In Session 9, what could the company do about the 80%?"</b> Nothing: we only watched. Tonight we steer.</aside>
+</section><section class="slide">
+  <div class="kicker">Why This Matters · Click To Reveal</div>
+  <h2>Businesses make the same decision <span class="grad">again and again</span></h2>
+  <div class="flows">
+    <div class="flow build"><div class="ic">🏪</div><div class="nm">A store</div><div class="st"><b>SITUATION</b>12 units left tonight</div><div class="ac"><b>CHOICE</b>How many do I reorder?</div></div>
+    <div class="flow build"><div class="ic">✈️</div><div class="nm">An airline</div><div class="st"><b>SITUATION</b>40 seats left, 9 days out</div><div class="ac"><b>CHOICE</b>Keep the cheap fare open?</div></div>
+    <div class="flow build"><div class="ic">🚗</div><div class="nm">A ride app</div><div class="st"><b>SITUATION</b>Too many drivers downtown</div><div class="ac"><b>CHOICE</b>Nudge some to the airport?</div></div>
+    <div class="flow build"><div class="ic">📺</div><div class="nm">A streaming app</div><div class="st"><b>SITUATION</b>This customer looks unhappy</div><div class="ac"><b>CHOICE</b>Send a discount, or wait?</div></div>
+    <div class="flow build"><div class="ic">🏥</div><div class="nm">A clinic</div><div class="st"><b>SITUATION</b>Patient is stable but borderline</div><div class="ac"><b>CHOICE</b>Treat now, or watch and wait?</div></div>
   </div>
-  <p class="take build">B is worse at forecasting and <span class="accent-gold">makes about $1,400 more per store, per year.</span> 500 stores: about $720,000.</p>
-  <p class="sub build">Same store, same data, same kind of neural network. You will produce these exact numbers in the Colab. The only difference between A and B is <b>one line of code</b>.</p>
-  <aside class="notes">Take a show of hands before clicking. Almost everyone picks A. Then reveal the profit. "Units off on a typical day" is the RMSE (root mean squared error): 16.71 vs 18.85. The gap is $3.94 per day, which is $1,439 per year per store; 500 stores is simple multiplication. These are the real numbers from tonight's notebook. Do not explain why yet. The next four slides do that.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">The Store · Click To Reveal</div>
-  <h2>Two ways to be wrong, <span class="grad">two different prices</span></h2>
-  <p class="sub">You buy at <b>$4</b>, sell at <b>$10</b>. Anything unsold tonight is cleared out for <b>$1</b>.</p>
-  <div class="two">
-    <div class="card build"><div class="label">Order one too few</div><div class="num red">−$6</div><p>A customer walks out. You lose the margin: $10 − $4.<br><b>Real name: underage cost</b></p></div>
-    <div class="card build"><div class="label">Order one too many</div><div class="num green">−$3</div><p>It sits on the shelf. You paid $4 and get back $1.<br><b>Real name: overage cost</b></p></div>
+  <p class="take build">Same shape every time: <span class="accent-gold">a situation, a choice, an uncertain tomorrow, and money on the line.</span></p>
+  <aside class="notes">Click through the five rows. After the last one, ask: <b>"Which of these is closest to your final project?"</b> Take 1–2 answers. The point: the same shape repeats across industries.</aside>
+</section><section class="slide">
+  <div class="kicker">Chat Vote · Type One Letter</div>
+  <h2>You run a tiny shop. <span class="grad">How many do you order?</span></h2>
+  <div class="cards" style="max-width:1100px">
+    <div class="card"><div class="label">The shop</div><p>Shelf holds <b>10</b>. Each day <b>0, 1, 2 or 3</b> customers come, equally likely. The truck brings up to <b>5</b> and arrives <b>right away</b>.</p></div>
+    <div class="card"><div class="label">The money</div><p>You pay <b>$8</b> a unit, sell for <b>$10</b>. Each customer you turn away costs <b>$15</b> of goodwill.</p></div>
+    <div class="card hl"><div class="label">This morning</div><p><b>1 unit</b> on the shelf. The truck is here. How many units do you order?</p></div>
   </div>
-  <p class="take build">Being short hurts <span class="accent-gold">twice as much</span> as being over. So should you order exactly what the forecast says?</p>
-  <aside class="notes">This is the newsvendor problem, the oldest model in inventory. Ask the class the closing question and let them answer: most will say "order a bit more." Good. The next slide lets them find out how much more.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">You Place The Order · Drag The Slider</div>
-  <h2>The forecast says 70. <span class="grad">What do you order?</span></h2>
-  <div class="play interactive" style="display:grid;grid-template-columns:1.5fr 1fr;gap:2vw;width:min(95vw,1220px);align-items:center">
-    <svg id="nvSvg" viewBox="0 0 640 330" style="width:100%;height:auto"></svg>
-    <div class="card" style="max-width:none">
-      <div class="knob"><div class="kl">Your order <b id="nvQv"></b></div><input type="range" id="nvQ" min="50" max="100" step="1" value="70"></div>
-      <div class="kstats" style="margin:10px 0">
-        <div class="kstat"><div class="kn" id="nvU" style="color:var(--copper)"></div><div class="kt">lost to missed sales, per day</div></div>
-        <div class="kstat"><div class="kn" id="nvO" style="color:var(--green)"></div><div class="kt">lost to leftovers, per day</div></div>
-      </div>
-      <div class="kstat"><div class="kn" id="nvT"></div><div class="kt">total money left on the table, per day</div></div>
-      <p id="nvMsg" style="margin-top:10px;min-height:3.2em"></p>
+  <ul class="list">
+    <li><span class="vote">A</span>0 · wait and see</li>
+    <li><span class="vote">B</span>2</li>
+    <li><span class="vote">C</span>4</li>
+    <li><span class="vote">D</span>5 · fill the truck</li>
+  </ul>
+  <p class="sub">Hold that thought. Your code answers it in <b>Notebook Part 3</b>.</p>
+  <aside class="notes">Have everyone type A, B, C or D in the chat. <b>Don't reveal.</b> Say: "Your own code will answer this in about an hour." Most people pick 2 or 5. The answer is B (order 2).</aside>
+</section><section class="slide">
+  <div class="kicker">Round 1 · Five Words · Click To Reveal</div>
+  <h2>Five words <span class="grad">run every decision over time</span></h2>
+  <div class="words">
+    <div class="word build"><div class="ic">📍</div><div class="w">State</div><div class="q">Where am I right now?</div><div class="ex">Units on the shelf this morning: <b>0 to 10</b></div></div>
+    <div class="word build"><div class="ic">🕹️</div><div class="w">Action</div><div class="q">What can I do?</div><div class="ex">Order <b>0 to 5</b> units</div></div>
+    <div class="word build"><div class="ic">🎲</div><div class="w">Chance</div><div class="q">What happens next?</div><div class="ex"><b>0–3 customers</b> show up. Tomorrow's shelf depends on them <b>and</b> on my order.</div></div>
+    <div class="word build"><div class="ic">💵</div><div class="w">Reward</div><div class="q">What is today worth?</div><div class="ex"><b>+$10</b> a sale, <b>−$8</b> a unit bought, <b>−$15</b> a customer turned away</div></div>
+    <div class="word build"><div class="ic">📒</div><div class="w">Policy</div><div class="q">What do I do in <i>every</i> state?</div><div class="ex">A playbook: "<b>1 on the shelf → order ?</b>", one line for each state. <b>This is the answer we solve for.</b></div></div>
+  </div>
+  <p class="take build">State and chance you met in Session 9. <span class="accent-gold">Action, reward and policy are new: they let you steer.</span></p>
+  <aside class="notes">Click one word at a time. Stress <b>policy</b>: we are not solving for one number but for a <b>whole playbook</b>, one move for every state. State and chance are from Session 9; action, reward and policy are new.</aside>
+</section><section class="slide">
+  <div class="kicker">The Gift Problem · Notebook Part 1</div>
+  <h2>A chain has one table. A decision has <span class="grad">one table per choice.</span></h2>
+  <div class="cards" style="max-width:1200px">
+    <div class="card"><div class="label">Choice 1 · Leave them alone · $0</div>
+      <table class="mini"><tr><th>From ↓ To →</th><th>😊 Happy</th><th>😟 Unhappy</th></tr>
+        <tr><td>😊 Happy</td><td>0.8</td><td>0.2</td></tr><tr><td>😟 Unhappy</td><td>0.2</td><td>0.8</td></tr></table></div>
+    <div class="card hl"><div class="label">Choice 2 · Send a $4 gift</div>
+      <table class="mini"><tr><th>From ↓ To →</th><th>😊 Happy</th><th>😟 Unhappy</th></tr>
+        <tr><td>😊 Happy</td><td>0.9</td><td>0.1</td></tr><tr><td>😟 Unhappy</td><td><b class="accent-g">0.6</b></td><td>0.4</td></tr></table></div>
+    <div class="card"><div class="label">Each month they pay</div><p>😊 Happy customer: <b>$10</b><br>😟 Unhappy customer: <b>$2</b><br><br>The gift <b>changes the odds</b>. That is the whole idea of an action.</p></div>
+  </div>
+  <p class="take">Who should get the gift? Everyone? Nobody? <span class="accent-gold">Only the unhappy ones?</span> Write down your guess.</p>
+  <aside class="notes">Key idea: <b>an action changes the odds.</b> Point at the green 0.6. Ask the room to <b>write down a guess</b>: gift everyone, nobody, or only the unhappy? We'll check it after Part 2.</aside>
+</section><section class="slide">
+  <div class="kicker">What We Solve For · A Policy</div>
+  <h2>A policy is a <span class="grad">GPS</span>, not printed directions</h2>
+  <div class="cards">
+    <div class="card"><div class="label">Printed directions</div><div class="title">🗺️ One plan</div><p>"Turn left, then right, then exit 14." Miss one turn and the paper is useless. That's a <b>plan</b>.</p></div>
+    <div class="card hl"><div class="label">A GPS</div><div class="title">📱 An answer for every corner</div><p>Wherever you end up, it knows the next move. That's a <b>policy</b>: a rule for <b>every state</b>.</p></div>
+    <div class="card"><div class="label">Why we need it</div><div class="title">🎲 Chance moves you</div><p>You can't know tomorrow's shelf. So you can't write tomorrow's order today. You <b>can</b> write "if 1 on the shelf, order …".</p></div>
+  </div>
+  <p class="take">Optimization so far gave us <b>one best plan</b>. Tonight gives us <span class="accent-gold">a best move for every situation</span>.</p>
+  <aside class="notes">The GPS analogy usually lands. Printed directions = one plan. GPS = an answer from every corner = a policy. Link back: <b>LP gave us one best plan; tonight we get a best move for every situation.</b></aside>
+</section><section class="slide">
+  <div class="kicker">Discounting · γ (gamma) · Drag The Patience Dial</div>
+  <h2>A dollar tomorrow is worth <span class="grad">a bit less</span> than a dollar today</h2>
+  <div class="row interactive">
+    <svg id="patSvg" viewBox="0 0 700 280" style="width:min(52vw,640px);height:auto"></svg>
+    <div class="card" style="max-width:380px">
+      <div class="label">Patience dial · γ = <span id="patG">0.95</span> per day</div>
+      <input type="range" id="patR" min="0.5" max="0.99" step="0.01" value="0.95">
+      <p id="patMsg" style="margin-top:8px"></p>
     </div>
   </div>
-  <p class="sub">Demand averages 70 and is typically off by about 15 either way. (An illustration with a bell curve. The Colab uses messier data.)</p>
-  <aside class="notes">Ask a student to call out an order, then drag to it. At 70 (ordering the forecast) you leave about $54 a day on the table: $36 from missed sales and $18 from leftovers. Drag right: missed sales fall faster than leftovers grow. The lowest point is at 76, about $49 a day. Past that, leftovers take over. Punch line: the best order is ABOVE the best forecast, because the two mistakes do not cost the same.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">The Rule Behind The Slider · Click To Reveal</div>
-  <h2>Cover demand on <span class="grad">2 days out of 3</span></h2>
-  <div class="eq build">
-    cost of being short ÷ (cost of being short + cost of being over)<br>
-    = <b>$6 ÷ ($6 + $3)</b> = <b>2/3</b> ≈ 0.667 &nbsp; <i>real name: the critical ratio</i>
+  <p class="take">γ says <b>how far ahead the business looks</b>. Rule of thumb: <span class="accent-gold">it looks about 1 ÷ (1 − γ) steps ahead.</span></p>
+  <aside class="notes">Drag the slider live. At 0.95: $1 next week is about 70¢, and the business looks about 20 days ahead. Drag to 0.5: it only cares about tomorrow. Drag to 0.99: very patient. <b>γ = how far ahead the business looks.</b></aside>
+</section><section class="slide">
+  <div class="kicker">Round 2 · The Big Idea Of Tonight</div>
+  <h2>Put a <span class="grad">price tag</span> on every situation</h2>
+  <div class="tags">
+    <div class="tagcard build"><div class="ic">🏷️</div><div class="t">1 · Price every situation</div><p>What is it worth to <b>be here</b>, if you play well from now on?<br><span class="pricetag">😊 $73.66</span><span class="pricetag">😟 $59.02</span><span class="pricetag">shelf of 3: $72</span><br>That price tag is <b>V(state)</b>.</p></div>
+    <div class="tagcard build"><div class="ic">🧭</div><div class="t">2 · Then deciding is easy</div><p>For each choice: <b>cash now + the price tag of where it lands you</b>. Pick the biggest. No crystal ball needed.</p></div>
+    <div class="tagcard build"><div class="ic">🔁</div><div class="t">3 · Tags must agree</div><p>A situation's tag = the best of (cash now + γ × the tags it leads to). That one rule is the <b>Bellman equation</b>. It lets us compute all the tags.</p></div>
   </div>
-  <div class="two">
-    <div class="card build"><div class="label">What it says</div><p>Order the amount that is enough on <b>two days out of three</b>. Statisticians call that amount the <b>0.667 quantile</b> of demand.</p></div>
-    <div class="card build"><div class="label">Check it against your instinct</div><p>If both mistakes cost the same, the ratio is 1/2: order the middle. If running out is a disaster, the ratio climbs toward 1: order a lot.</p></div>
+  <p class="take build">A chess master doesn't calculate 40 moves ahead. <span class="accent-gold">She knows which positions are good.</span> Tonight we compute "which positions are good" for a business.</p>
+  <aside class="notes"><b>This is the most important slide of the night.</b> Say it slowly: if every situation had a price tag, deciding would be easy: take cash now plus the tag of where you land, pick the biggest. Bellman is just the rule that makes the tags consistent. Chess master line to close.</aside>
+</section><section class="slide">
+  <div class="kicker">Round 2 · Price Tags From The End · Click To Reveal</div>
+  <h2>The fastest way to drive to New York? <span class="grad">Start at New York.</span></h2>
+  <svg viewBox="0 0 760 330" style="width:min(80vw,1000px);height:auto">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b6459"/></marker>
+          <marker id="ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker></defs>
+    <g stroke="#4a443b" stroke-width="2.4" fill="none" marker-end="url(#ah)">
+      <line x1="118" y1="160" x2="240" y2="88"/><line x1="118" y1="174" x2="240" y2="246"/>
+      <line x1="330" y1="78" x2="452" y2="78"/><line x1="330" y1="88" x2="452" y2="232"/>
+      <line x1="330" y1="242" x2="452" y2="92"/><line x1="330" y1="252" x2="452" y2="252"/>
+      <line x1="540" y1="88" x2="646" y2="156"/><line x1="540" y1="246" x2="646" y2="178"/>
+    </g>
+    <g font-family="JetBrains Mono, monospace" font-size="15" fill="#a8a196" text-anchor="middle">
+      <text x="165" y="112">1.0h</text><text x="165" y="226">1.5h</text>
+      <text x="391" y="68">1.5h</text><text x="458" y="196">2.0h</text><text x="458" y="140">1.5h</text><text x="391" y="272">2.0h</text>
+      <text x="610" y="108">2.5h</text><text x="610" y="232">1.5h</text>
+    </g>
+    <g class="build"><g stroke="#34d399" stroke-width="5" fill="none" marker-end="url(#ahG)" opacity="0.9">
+      <line x1="118" y1="160" x2="240" y2="88"/><line x1="330" y1="88" x2="452" y2="232"/><line x1="540" y1="246" x2="646" y2="178"/></g></g>
+    <g font-family="Space Grotesk, sans-serif" text-anchor="middle">
+      <rect x="18" y="140" width="100" height="54" rx="12" fill="#161412" stroke="#f2b135" stroke-width="2"/><text x="68" y="173" fill="#f5f2ec" font-size="17" font-weight="700">Boston</text>
+      <rect x="240" y="56" width="90" height="46" rx="12" fill="#161412" stroke="#6b6459"/><text x="285" y="85" fill="#f5f2ec" font-size="15" font-weight="700">Worcester</text>
+      <rect x="240" y="226" width="90" height="46" rx="12" fill="#161412" stroke="#6b6459"/><text x="285" y="255" fill="#f5f2ec" font-size="15" font-weight="700">Providence</text>
+      <rect x="452" y="56" width="90" height="46" rx="12" fill="#161412" stroke="#6b6459"/><text x="497" y="85" fill="#f5f2ec" font-size="15" font-weight="700">Hartford</text>
+      <rect x="452" y="226" width="90" height="46" rx="12" fill="#161412" stroke="#6b6459"/><text x="497" y="255" fill="#f5f2ec" font-size="15" font-weight="700">New Haven</text>
+      <rect x="646" y="140" width="96" height="54" rx="12" fill="#161412" stroke="#34d399" stroke-width="2"/><text x="694" y="173" fill="#f5f2ec" font-size="17" font-weight="700">NYC</text>
+    </g>
+    <g font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle" font-size="17">
+      <g class="build"><text x="694" y="218" fill="#34d399">0h</text>
+        <text x="497" y="44" fill="#ffd166">2.5h to go</text><text x="497" y="298" fill="#ffd166">1.5h to go</text></g>
+      <g class="build"><text x="285" y="44" fill="#ffd166">3.5h</text><text x="285" y="298" fill="#ffd166">3.5h</text></g>
+      <g class="build"><text x="68" y="128" fill="#34d399">4.5h</text></g>
+    </g>
+  </svg>
+  <p class="sub build">Each town's price tag = <b>best next leg + the tag already written at the next town</b>. Made-up drive times.</p>
+  <p class="take build">The greedy driver grabs the shortest first leg every time: Worcester → Hartford → NYC = <span class="accent-r">5.0h</span>. Planning backward finds <span class="accent-g">4.5h</span>.</p>
+  <aside class="notes">Click 1: NYC is 0. Click 2: Hartford and New Haven, one leg each. Click 3: Worcester and Providence each pick their better leg. Click 4: Boston = 1.0 + 3.5 = 4.5. Then the greedy driver: he grabs the shortest first leg (Worcester), then the shortest next (Hartford), and pays 5.0h. <b>Greedy = the one-month manager.</b></aside>
+</section><section class="slide">
+  <div class="kicker">Richard Bellman · RAND Corporation · 1950s</div>
+  <h2>The Bellman equation, <span class="grad">in plain English</span></h2>
+  <div class="eq"><span class="v">V(state)</span> = <span class="m">best over choices</span> [ <span class="r">reward now</span> + <span class="g">γ</span> × <span class="n">average V(next state)</span> ]</div>
+  <div class="eqkey">
+    <div><b class="accent-gold">V(state)</b>What it's worth to be here, if I play well from now on</div>
+    <div><b class="accent-r">best over choices</b>Try every choice, keep the best one</div>
+    <div><b class="accent-g">reward now</b>Today's cash from that choice</div>
+    <div><b style="color:var(--blue)">γ ×</b>Tomorrow counts a little less</div>
+    <div><b style="color:var(--copper)">average V(next)</b>The value of where chance may take me, weighted by the odds</div>
   </div>
-  <p class="take build">The decision doesn't need the average demand. <span class="accent-gold">It needs the 2-out-of-3 level.</span></p>
-  <aside class="notes">Connect to the slider: order 76 was the point where demand is at or below your order two days out of three. The general formula is underage / (underage + overage), which equals (price − cost) / (price − salvage) = 6/9. A quantile is just "the level that demand stays under X% of the time." Median = 0.5 quantile.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">The Pipeline · Two Stages</div>
-  <h2>Predict, then optimize, <span class="grad">then count the money</span></h2>
+  <p class="take">Read it out loud: <span class="accent-gold">"How good is it to be here? The best of: what I get now, plus what my next spot is worth."</span></p>
+  <aside class="notes">Read the equation <b>out loud, twice</b>, using the plain words in the boxes. Make them say it with you once: "How good is it to be here? The best of: what I get now, plus what my next spot is worth."</aside>
+</section><section class="slide">
+  <div class="kicker">One Bellman Step By Hand · An Unhappy Customer · Click To Reveal</div>
+  <h2>Should we gift <span class="grad">an unhappy customer?</span></h2>
+  <p class="sub">Suppose we already know: a 😊 Happy customer is worth <b>$73.66</b>, a 😟 Unhappy one <b>$59.02</b>. γ = 0.9 per month.</p>
+  <div class="calc build"><span class="lab">Leave alone:</span> $2 + 0.9 × (0.2 × 73.66 + 0.8 × 59.02) ≈ <b>$57.75</b></div>
+  <div class="calc build"><span class="lab">Send the gift:</span> $2 − $4 + 0.9 × (<b class="accent-g">0.6</b> × 73.66 + 0.4 × 59.02) ≈ <b class="accent-g">$59.02</b></div>
+  <p class="take build">The gift loses $4 <b>today</b> but wins <span class="accent-gold">$1.27 overall</span>. It buys a better tomorrow.</p>
+  <p class="sub build">And look: <b>$59.02</b> is the number we started with. The values agree with themselves. <b>That's how we find them.</b></p>
+  <aside class="notes">Click through slowly. Work the leave line on the board if you like: 0.2 × 73.66 + 0.8 × 59.02 = 61.95; × 0.9 = 55.75; + 2 = 57.75. Then: <b>the gift costs $4 today and still wins $1.27.</b> Last click: 59.02 comes back out. The tags agree with themselves. That's the hook for value iteration.</aside>
+</section><section class="slide">
+  <div class="kicker">Value Iteration · Guess, Apply Bellman, Repeat · Click The Buttons</div>
+  <h2>Start from zero. <span class="grad">Each sweep looks one month further.</span></h2>
+  <div class="row interactive">
+    <div class="card" style="max-width:640px;flex:2">
+      <div class="label" id="viH">Sweep 0 · the manager sees 0 months ahead</div>
+      <table class="mini" id="viTable"></table>
+      <div class="ctrl" style="margin-top:14px;justify-content:flex-start">
+        <button class="btn sm" id="vi1">1 sweep</button>
+        <button class="btn ghost sm" id="vi10">+10 sweeps</button>
+        <button class="btn ghost sm" id="viAll">Run to the end</button>
+        <button class="btn ghost sm" id="viReset">Reset</button>
+      </div>
+    </div>
+    <div class="card" style="max-width:330px">
+      <div class="label">The rule each sweep</div>
+      <p>For each state, try both choices with the Bellman equation, using <b>last sweep's</b> values. Keep the best.</p>
+      <p style="margin-top:10px">Stop when the numbers <b>stop changing</b>.</p>
+    </div>
+  </div>
+  <p class="take build">Sweeps 1–2: "never gift, it costs $4." <span class="accent-gold">Sweep 3: gifting the unhappy starts to pay.</span> Looking further ahead changes the answer.</p>
+  <aside class="notes">Press <b>1 sweep</b> three times, slowly. Sweep 1: "the one-month manager: never gift." Sweep 2: same. <b>Sweep 3: the unhappy column flips to gift</b> (highlighted). Then Run to the end: 151 sweeps, $73.66 and $59.02, the tags from the last slide.</aside>
+</section><section class="slide">
+  <div class="kicker">Who Gets The Gift? · Click To Reveal · Value Of A Happy Customer</div>
+  <h2>Three playbooks, <span class="grad">one winner</span></h2>
+  <div class="answers">
+    <div class="ans wrong build"><div class="who">Gift everyone</div><div class="num">$50.14</div><div class="verdict">✗ Generous, and broke</div><p>Happy customers would mostly stay happy anyway. You pay $4 a month for <b>a tiny change in odds</b>.</p></div>
+    <div class="ans wrong build"><div class="who">Gift nobody</div><div class="num">$68.70</div><div class="verdict">✗ The one-month manager</div><p>Saves $4 today. Leaves unhappy customers stuck at <b>$2 a month</b>, 8 times in 10.</p></div>
+    <div class="ans right build"><div class="who">Gift the unhappy</div><div class="num">$73.66</div><div class="verdict">✓ The Bellman answer</div><p>Help at the moment it changes the odds most: <b>0.2 → 0.6</b> chance of becoming happy.</p></div>
+  </div>
+  <p class="take build">Same lesson as Session 9's $2 twist: <span class="accent-gold">targeted help beats perks for everyone.</span> Now the math picks the target for you.</p>
+  <aside class="notes">Reveal one by one. Ask: <b>"Who guessed 'only the unhappy'?"</b> Connect to Session 9's $2 twist: targeted help beats perks for everyone. Then break.</aside>
+</section><section class="slide">
+  <div class="kicker">Round 3 · Run The Shop · Notebook Part 3</div>
+  <h2>Meet the shop: <span class="grad">one decision every morning</span></h2>
+  <svg viewBox="0 0 900 250" style="width:min(80vw,960px);height:auto">
+    <g font-family="Space Grotesk, sans-serif">
+      <text x="10" y="24" fill="#f2b135" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">STATE · THE SHELF (HOLDS 10)</text>
+      <rect x="10" y="40" width="380" height="96" rx="12" fill="#14120f" stroke="#4a443b"/>
+      <g id="shelfBoxes"></g>
+      <text x="200" y="166" fill="#a8a196" font-size="16" text-anchor="middle">This morning: <tspan fill="#f5f2ec" font-weight="700">1 unit</tspan></text>
+      <text x="440" y="24" fill="#f2b135" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">ACTION · THE TRUCK</text>
+      <text x="470" y="105" font-size="60">🚚</text>
+      <text x="505" y="166" fill="#a8a196" font-size="16" text-anchor="middle">Order <tspan fill="#f5f2ec" font-weight="700">0–5</tspan>, arrives now</text>
+      <text x="650" y="24" fill="#f2b135" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">CHANCE · CUSTOMERS</text>
+      <g font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" text-anchor="middle">
+        <rect x="652" y="52" width="48" height="48" rx="10" fill="#161412" stroke="#f2b135"/><text x="676" y="84" fill="#f5f2ec">0</text>
+        <rect x="710" y="52" width="48" height="48" rx="10" fill="#161412" stroke="#f2b135"/><text x="734" y="84" fill="#f5f2ec">1</text>
+        <rect x="768" y="52" width="48" height="48" rx="10" fill="#161412" stroke="#f2b135"/><text x="792" y="84" fill="#f5f2ec">2</text>
+        <rect x="826" y="52" width="48" height="48" rx="10" fill="#161412" stroke="#f2b135"/><text x="850" y="84" fill="#f5f2ec">3</text>
+      </g>
+      <text x="763" y="130" fill="#a8a196" font-size="16" text-anchor="middle">each 25% likely</text>
+      <text x="763" y="166" fill="#a8a196" font-size="16" text-anchor="middle">leftovers stay for tomorrow</text>
+    </g>
+    <g font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" text-anchor="middle">
+      <rect x="10" y="196" width="280" height="46" rx="12" fill="#161412" stroke="#34d399"/><text x="150" y="225" fill="#34d399">+$10 per sale</text>
+      <rect x="310" y="196" width="280" height="46" rx="12" fill="#161412" stroke="#e08e3c"/><text x="450" y="225" fill="#e08e3c">−$8 per unit bought</text>
+      <rect x="610" y="196" width="280" height="46" rx="12" fill="#161412" stroke="#e2725b"/><text x="750" y="225" fill="#e2725b">−$15 per customer missed</text>
+    </g>
+  </svg>
+  <p class="take">State 0–10 · action 0–5 · chance 0–3 · γ = 0.95 a day. <span class="accent-gold">Five numbers and a list. That's the whole model.</span></p>
+  <aside class="notes">Back from the break. Walk left to right: state (the shelf), action (the truck), chance (customers). Then the money row. Say: <b>"Five numbers and a list. That's the whole model."</b></aside>
+</section><section class="slide">
+  <div class="kicker">One Day In The Shop · Click To Reveal</div>
+  <h2>1 on the shelf, order 2, and <span class="grad">3 customers walk in</span></h2>
+  <div class="calc build"><span class="lab">On the shelf after the truck:</span> 1 + 2 = <b>3</b></div>
+  <div class="calc build"><span class="lab">Sold:</span> 3 × $10 = <b class="accent-g">+$30</b> &nbsp;·&nbsp; <span class="lab">Bought:</span> 2 × $8 = <b style="color:var(--copper)">−$16</b> &nbsp;·&nbsp; <span class="lab">Missed:</span> 0 × $15 = <b>$0</b></div>
+  <div class="calc build"><span class="lab">Today's reward:</span> <b class="accent-gold">+$14</b> &nbsp;·&nbsp; <span class="lab">Tomorrow starts with:</span> <b>0 units</b></div>
+  <p class="take build">Bellman does this for <b>every</b> shelf level, <b>every</b> order, <b>every</b> number of customers, then adds <span class="accent-gold">γ × the value of tomorrow's shelf.</span></p>
+  <aside class="notes">One day by hand so the code isn't magic: 3 sold, 2 bought, nobody turned away, +$14, tomorrow starts at 0. Bellman does this for every shelf, every order, every number of customers.</aside>
+</section><section class="slide">
+  <div class="kicker">See It Before You Code It · Value Iteration On The Shop · Click Play</div>
+  <h2>Watch the shop's <span class="grad">price tags fill in</span></h2>
+  <div class="row interactive" style="align-items:flex-start">
+    <svg id="fillSvg" viewBox="0 0 760 330" style="width:min(60vw,760px);height:auto"></svg>
+    <div class="card" style="max-width:330px">
+      <div class="label" id="fillLab">Sweep 0</div>
+      <p id="fillMsg">Every price tag starts at $0. Press play.</p>
+      <div class="ctrl" style="margin-top:14px;justify-content:flex-start">
+        <button class="btn sm" id="fill1">1 sweep</button>
+        <button class="btn ghost sm" id="fillPlay">Play</button>
+        <button class="btn ghost sm" id="fillReset">Reset</button>
+      </div>
+    </div>
+  </div>
+  <p class="take build">Sweep 1 tops up to only <b>2</b>: a third unit might not sell today. <span class="accent-gold">Look one more day ahead and it's 3: an unsold unit sells tomorrow.</span></p>
+  <aside class="notes">Press <b>1 sweep</b> once: the one-day manager tops up to only 2, and the empty shelf is worth −$7.25. Press it again: top up to 3. Ask: <b>"Why did it change?"</b> An unsold unit isn't wasted; it sells tomorrow, and the manager now sees tomorrow. Then Play to the end: 292 sweeps.</aside>
+</section><section class="slide">
+  <div class="kicker">Vote Answer · The Scoreboard At 1 Unit · Click To Reveal</div>
+  <h2>Every order gets a score. <span class="grad">Order 2 wins.</span></h2>
+  <div class="scores" id="qScores"></div>
+  <p class="sub build">Each score = today's reward + γ × the value of tomorrow's shelf, averaged over customers. Its name is <b>Q(state, action)</b>: you'll meet it again in reinforcement learning.</p>
+  <p class="take build">Answer <b>B</b>. Order 0 throws away <span class="accent-r">$12.25</span> of value (turned-away customers). Order 3 or more pays too early: <span class="accent-gold">close, but not best.</span></p>
+  <aside class="notes">Click the bars in. Order 2 wins at $56.00. Introduce the name <b>Q(state, action)</b>: the score of a move. It comes back in Session 12 (reinforcement learning).</aside>
+</section><section class="slide">
+  <div class="kicker">The Playbook Your Code Wrote · Nobody Told It This Rule</div>
+  <h2>"Top up to 3." <span class="grad">Enough for your busiest day.</span></h2>
+  <div class="playbook" id="pbGrid"></div>
+  <p class="sub">Green number = <b>V</b>, what the shop is worth with that much on the shelf. Below 3, each extra unit is worth <b>exactly $8</b>: the price you'd otherwise pay.</p>
+  <p class="take">Inventory theorists call this an <b>order-up-to</b> (base-stock) rule. <span class="accent-gold">Your code found it by itself, from five numbers.</span></p>
+  <aside class="notes">"Top up to 3, enough for the busiest day." <b>Nobody told the code this rule.</b> Point at the green numbers: below 3, each unit adds exactly $8, the price you'd otherwise pay. Nice sanity check.</aside>
+</section><section class="slide">
+  <div class="kicker">Round 4 · Turn The Knobs · Value Iteration Runs Live As You Drag</div>
+  <h2>The costs <span class="grad">write the playbook</span></h2>
+  <div class="knobs interactive">
+    <div class="card" style="max-width:none">
+      <div class="knob"><div class="kl">Missed-customer penalty <b id="kPenV">$15</b></div><input type="range" id="kPen" min="0" max="40" step="5" value="15"></div>
+      <div class="knob"><div class="kl">Holding cost, per unit per night <b id="kHoldV">$0</b></div><input type="range" id="kHold" min="0" max="6" step="0.5" value="0"></div>
+      <div class="knob"><div class="kl">Truck fee, per delivery <b id="kFeeV">$0</b></div><input type="range" id="kFee" min="0" max="20" step="1" value="0"></div>
+      <div class="knob"><div class="kl">Customers per day</div>
+        <div class="ctrl" style="justify-content:flex-start;margin-top:6px"><button class="btn sm on" id="kNorm">Normal · 0–3</button><button class="btn ghost sm" id="kBusy">Busy · 0–5</button></div></div>
+      <div class="ctrl" style="justify-content:flex-start;margin-top:10px"><button class="btn ghost sm" id="kReset">Back to tonight's shop</button></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="rule" id="kRule"></div>
+      <svg id="kSvg" viewBox="0 0 720 250" style="width:100%;height:auto"></svg>
+      <div class="kstats">
+        <div class="kstat"><div class="kn" id="kProfit"></div><div class="kt">profit per day, long run</div></div>
+        <div class="kstat"><div class="kn" id="kTrucks"></div><div class="kt">trucks per week</div></div>
+        <div class="kstat"><div class="kn" id="kLeft"></div><div class="kt">units left on the shelf at night</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Do the three experiments from the next slide <b>live</b>: (1) penalty 15 → 40: nothing moves; (2) truck fee to $5: the wait-then-fill pattern from the game; (3) Busy + holding $4, then penalty 15 → 40: top-up moves 4 → 5. Then Back to tonight's shop.</aside>
+</section><section class="slide">
+  <div class="kicker">Now Do It · Lab 1 · 15 Minutes</div>
+  <h2>Your turn: <span class="grad">write the playbook in code</span></h2>
   <div class="steps">
-    <div class="step"><div class="n">1</div><div class="t">History</div><p>2,000 days: day of week, price, promotion, and what sold.</p></div>
-    <div class="step"><div class="n">2</div><div class="t">Predict</div><p>A small neural network turns tomorrow's features into a demand number.</p></div>
-    <div class="step"><div class="n">3</div><div class="t">Optimize</div><p>Gurobi takes that number and returns the order.</p></div>
-    <div class="step"><div class="n">4</div><div class="t">Score in dollars</div><p>Real demand arrives. How much did we leave on the table?</p></div>
+    <div class="step"><div class="n">1</div><div class="t">Part 1</div><p>The gift problem: five words, one table per choice, the patience dial.</p></div>
+    <div class="step"><div class="n">2</div><div class="t">Part 2</div><p>Value iteration: watch the price tags climb and the answer flip at sweep 3.</p></div>
+    <div class="step"><div class="n">3</div><div class="t">Part 3</div><p>Run the shop. Your code should print the playbook <b>top up to 3</b>.</p></div>
+    <div class="step"><div class="n">4</div><div class="t">If you have time</div><p>Part 4: turn one knob (the truck fee or the penalty). Did the playbook move?</p></div>
   </div>
-  <div class="two">
-    <div class="card"><div class="label">Old scoreboard · RMSE</div><p>How far off was the <b>forecast</b>, in units? It treats too high and too low the same.</p></div>
-    <div class="card hl"><div class="label">Tonight's scoreboard · Regret</div><p>How many <b>dollars</b> did the decision lose, compared with knowing demand in advance?</p></div>
-  </div>
-  <aside class="notes">Stage 2 is deliberately simple tonight so the idea is visible: given one number, the optimizer orders that number. In your projects stage 2 is a full model (routes, schedules, portfolios). The key point: the handoff between the stages is where money leaks. Regret = profit with perfect foresight − profit we actually made. Zero regret is impossible; lower is better.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">The One Line That Changes · The Loss</div>
-  <h2>What do we <span class="grad">punish</span> the network for?</h2>
-  <div class="two">
-    <div class="card"><div class="label">Forecaster A · squared error (MSE)</div><svg viewBox="0 0 400 190" style="width:100%;height:auto"><line x1="20" y1="165" x2="380" y2="165" stroke="#4a443b"/><line x1="200" y1="15" x2="200" y2="165" stroke="#4a443b" stroke-dasharray="4 4"/><path d="M 60 25 Q 200 305 340 25" fill="none" stroke="#a8a196" stroke-width="4"/><text x="70" y="185" fill="#a8a196" font-size="13" text-anchor="middle">forecast too low</text><text x="330" y="185" fill="#a8a196" font-size="13" text-anchor="middle">forecast too high</text><text x="200" y="185" fill="#f2b135" font-size="13" text-anchor="middle">spot on</text></svg><p>Too high or too low: <b>same punishment</b>. It learns to aim for the average.</p></div>
-    <div class="card hl"><div class="label">Forecaster B · the store's real costs</div><svg viewBox="0 0 400 190" style="width:100%;height:auto"><line x1="20" y1="165" x2="380" y2="165" stroke="#4a443b"/><line x1="200" y1="15" x2="200" y2="165" stroke="#4a443b" stroke-dasharray="4 4"/><path d="M 60 25 L 200 165" fill="none" stroke="#e2725b" stroke-width="4"/><path d="M 200 165 L 340 95" fill="none" stroke="#34d399" stroke-width="4"/><text x="95" y="80" fill="#e2725b" font-size="14" font-weight="700" text-anchor="end">$6 a unit</text><text x="330" y="85" fill="#34d399" font-size="14" font-weight="700" text-anchor="middle">$3 a unit</text><text x="70" y="185" fill="#a8a196" font-size="13" text-anchor="middle">forecast too low</text><text x="330" y="185" fill="#a8a196" font-size="13" text-anchor="middle">forecast too high</text><text x="200" y="185" fill="#f2b135" font-size="13" text-anchor="middle">spot on</text></svg><p>Too low is punished <b>twice as hard</b>. It learns to aim for the 2-out-of-3 level.</p></div>
-  </div>
-  <p class="take">Real name: the <span class="accent-gold">quantile loss</span> (also called pinball loss). Three lines of code.</p>
-  <aside class="notes">From the Studio: a network learns whatever the loss rewards. Forecaster A is trained on mean squared error, the default in every tutorial, so it learns the average demand. Forecaster B is trained on a loss shaped like the store's real costs, so it deliberately forecasts high. B's RMSE gets worse because it is no longer trying to hit the average. Its decisions get better because that is what it was trained for.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Now Do It · Lab 1 · 20 Minutes</div>
-  <h2>Build both forecasters. <span class="grad">Watch the leaderboard flip.</span></h2>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><div class="t">Run Parts 1 to 3</div><p>Data, Forecaster A, and the Gurobi order.</p></div>
-    <div class="step"><div class="n">2</div><div class="t">Part 4</div><p>Score A in dollars. Write down its regret.</p></div>
-    <div class="step"><div class="n">3</div><div class="t">Bet, then Part 5</div><p>Train Forecaster B. Did the leaderboard flip?</p></div>
-    <div class="step"><div class="n">4</div><div class="t">Your turn</div><p>Make both mistakes cost the same. What happens to B's edge?</p></div>
-  </div>
-  <div class="ctrl"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-11/ISOM839_Session11_Predict_Then_Decide.ipynb">Open the Colab →</a></div>
-  <p class="sub">Press Shift + Enter on each cell. The first cell installs Gurobi and takes about a minute. Every cell has a "what you should see" check.</p>
-  <aside class="notes">Walk the room. Common snag: the first cell prints a pip note and "Restricted license" from Gurobi. Both are normal. Expected numbers: A has RMSE 16.71 and regret $53.37 a day; B has RMSE 18.85 and regret $49.43 a day. In the "your turn" cell (price $8, salvage $0, so both mistakes cost $4) the two models tie within a few cents. Fast finishers: the optional extension at the bottom.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Debrief · What You Just Saw</div>
-  <h2>Worse forecast, <span class="grad">better decision</span></h2>
-  <table class="tbl">
-    <tr><th>Trained on</th><th>Forecast error</th><th>Profit / day</th><th>Regret / day</th></tr>
-    <tr><td>A · squared error</td><td class="win">16.71</td><td>$358.90</td><td class="lose">$53.37</td></tr>
-    <tr><td>B · the store's costs</td><td class="lose">18.85</td><td>$362.84</td><td class="win">$49.43</td></tr>
-  </table>
-  <div class="two">
-    <div class="card"><div class="label">Is it luck?</div><p>No. On 20 different random datasets, B won on money <b>20 times out of 20</b>, by $2.40 to $7.60 a day.</p></div>
-    <div class="card"><div class="label">When does it not matter?</div><p>When both mistakes cost the same, A and B tie. <b>The more lopsided the costs, the bigger B's edge.</b></p></div>
-  </div>
-  <p class="take">💬 A VP spent a year and $2M making the forecast 5% more accurate. <span class="accent-gold">What do you ask her first?</span></p>
-  <aside class="notes">Discussion, five minutes. Good answers to the VP question: "Accurate in which direction?" "What does it cost when we are short versus over?" "Did profit go up?" The point is not that accuracy is bad. It is that accuracy is the wrong scoreboard when mistakes are lopsided: perishables, staffing, hospital beds, spare parts, airline seats. Ask for an example from their own workplace.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">The Frontier · Click To Reveal</div>
-  <h2>What if the decision <span class="grad">has no neat formula?</span></h2>
-  <div class="big3">
-    <div class="card build"><div class="label">Tonight's store</div><p>The best order has a formula (the 2/3 rule), so we could bake it into the loss by hand.</p></div>
-    <div class="card build"><div class="label">Your project</div><p>Routes, schedules, portfolios. The "best decision" comes out of a solver. No formula to bake in.</p></div>
-    <div class="card hl build"><div class="label">Decision-focused learning</div><p>Put the <b>solver inside the training loop</b>: guess, solve, measure the lost dollars, nudge the forecast.</p></div>
-  </div>
-  <p class="take build">Same loop you know. <span class="accent-gold">The "miss" is measured in dollars after the optimizer runs.</span></p>
-  <p class="sub build">Start with the two-stage pipeline: it is simple and often good enough. Reach for decision-focused training when mistakes are lopsided and the money is big. Survey on the session page: Mandi et al., 2024.</p>
-  <aside class="notes">This is an active research area; the survey by Mandi and co-authors (Journal of Artificial Intelligence Research, 2024) is the standard reference and is linked on the session page. The math of pushing a nudge backward through a solver is hard; the business idea is exactly tonight's lab. For the final project, nobody needs this. What they need is the habit: score the decision in dollars, not the forecast in units.</aside>
+  <div class="ctrl"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-10/ISOM839_Session10_MDP_Deciding_Over_Time.ipynb">Open the Colab →</a></div>
+  <p class="sub">This is the Session 10 notebook. Press Shift + Enter on each cell; every cell has a "what you should see" check. Stop at Part 4 if time runs out.</p>
+  <aside class="notes">Fifteen minutes. Parts 1 and 2 are the gift problem from the first half of the slides; Part 3 is the shop. Expected: the gift problem's answer flips at sweep 3 and settles after 151 sweeps; the shop takes 292 sweeps and prints the playbook 3, 2, 1, 0, … (top up to 3), with order 2 at 1 unit scoring $56.00. Part 4 is optional tonight. Students who chose Homework #7 Option A will recognize this notebook.</aside>
 </section>
 
 <section class="slide">
   <div class="kicker">Break · 10 Minutes</div>
-  <h1>☕ <span class="grad">Back at 8:50</span></h1>
-  <p class="take">Chew on this: Act 1 needed a forecast. <span class="accent-gold">What if the machine never forecasts at all, and just learns what to do?</span></p>
-  <aside class="notes">Break. Before restarting, pull up the next slide so the shop is on screen when they sit down.</aside>
+  <h1>☕ <span class="grad">Back at 8:55</span></h1>
+  <p class="take">Chew on this: the playbook needed the demand odds (25% each). <span class="accent-gold">A new manager is never told the odds. Could a machine still find "top up to 3"?</span></p>
+  <aside class="notes">Break. Before restarting, have the next two slides ready.</aside>
 </section>
 
 <section class="slide">
-  <div class="act">ACT 2</div>
+  <div class="act">PART 2</div>
   <h1>Learn <span class="grad">by doing</span></h1>
   <p class="sub">No forecast. No demand odds. Just try, see what happens, and remember. Real name: <b>reinforcement learning</b>.</p>
-  <aside class="notes">Act 2 runs from about 8:50 to 9:50.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Remember The Shop? · November 18</div>
-  <h2>Last time, <span class="grad">we were handed the odds</span></h2>
+  <aside class="notes">Part 2 runs from about 8:55 to 10:00.</aside>
+</section><section class="slide">
+  <div class="kicker">Remember The Shop? · Before The Break</div>
+  <h2>Before the break, <span class="grad">we were handed the odds</span></h2>
   <div class="two">
     <div class="card"><div class="label">The shop</div><p>Buy at <b>$8</b>, sell at <b>$10</b>. A customer you can't serve costs <b>$15</b>. The shelf holds 10. The truck brings up to 5 overnight.</p><p style="margin-top:8px">Demand is 0, 1, 2 or 3 a day, <b>each with a 25% chance</b>.</p></div>
     <div class="card hl"><div class="label">What value iteration gave us</div><p>A price tag for every shelf level, and the playbook:</p><div class="num" style="margin:6px 0">top up to 3</div><p>With 1 on the shelf, ordering 2 scored best: <b>$56.00</b>.</p></div>
   </div>
   <p class="take">That worked because we <b>knew the 25%s</b>. <span class="accent-gold">Tonight you are a new manager. Nobody tells you the odds.</span></p>
-  <aside class="notes">Quick recall, one minute. Value iteration (the Bellman equation) needs the full rule book: every probability, every reward. In real life you rarely have that. What you do have is the ability to try something and see what happens. The question for Act 2: can a machine find "top up to 3" from experience alone?</aside>
-</section>
-
-<section class="slide">
+  <aside class="notes">One minute: this is exactly where Part 1 ended. Value iteration (the Bellman equation) needs the full rule book: every probability, every reward. In real life you rarely have that. What you do have is the ability to try something and see what happens. The question for Act 2: can a machine find "top up to 3" from experience alone?</aside>
+</section><section class="slide">
   <div class="kicker">The Idea · Click To Reveal</div>
   <h2>How a new manager <span class="grad">actually learns</span></h2>
   <div class="steps">
@@ -411,11 +550,9 @@
     <div class="step build"><div class="n">4</div><div class="t">Remember</div><p>Update your notebook: "with 1 on the shelf, ordering 2 works out to about $56."</p></div>
   </div>
   <p class="take build">The notebook is a table: one row per shelf level, one column per order. <span class="accent-gold">Real name: the Q-table.</span></p>
-  <p class="sub build">Q(state, action) is the same scoreboard you voted on last time. Then we <b>calculated</b> it from the odds. Now the machine <b>estimates</b> it from experience. This method is called <b>Q-learning</b>.</p>
-  <aside class="notes">Same five words as November 18: state, action, chance, reward, policy. The only thing missing is the odds. Q(state, action) means "if I am in this state and take this action, then play well afterwards, how many dollars do I expect in total?" On November 18 the scoreboard at shelf 1 read: order 2 = $56.00. Watch for that number to reappear.</aside>
-</section>
-
-<section class="slide">
+  <p class="sub build">Q(state, action) is the same scoreboard you voted on before the break. Then we <b>calculated</b> it from the odds. Now the machine <b>estimates</b> it from experience. This method is called <b>Q-learning</b>.</p>
+  <aside class="notes">Same five words as before the break: state, action, chance, reward, policy. The only thing missing is the odds. Q(state, action) means "if I am in this state and take this action, then play well afterwards, how many dollars do I expect in total?" Before the break the scoreboard at shelf 1 read: order 2 = $56.00. Watch for that number to reappear.</aside>
+</section><section class="slide">
   <div class="kicker">The Update, By Hand · Click To Reveal</div>
   <h2>Nudge the score <span class="grad">toward what just happened</span></h2>
   <p class="sub">Shelf has 1. You order 2. Your notebook says this move is worth <b>$40.00</b>.</p>
@@ -426,11 +563,9 @@
     <span class="build">New score = 40 + <b>0.1</b> × 2 = <b>$40.20</b> &nbsp; <i>move one tenth of the way</i></span>
   </div>
   <p class="take build">new score = old score + step × <span class="accent-gold">(what I just saw − what I expected)</span></p>
-  <p class="sub build">The step (0.1) is the <b>learning rate</b>. The 0.95 is the patience dial from last time (<b>discount factor</b>). That one line is the whole algorithm.</p>
-  <aside class="notes">Do this slowly; it is the only formula tonight. Why only one tenth of the way? Because today might have been a lucky or unlucky day. One day is weak evidence, so we move a little. Thousands of small nudges average out the luck. Notice it uses "the best score in tomorrow's row": that is the Bellman idea from November 18, applied to one experienced day instead of all possible days.</aside>
-</section>
-
-<section class="slide">
+  <p class="sub build">The step (0.1) is the <b>learning rate</b>. The 0.95 is the patience dial from earlier tonight (<b>discount factor</b>). That one line is the whole algorithm.</p>
+  <aside class="notes">Do this slowly; it is the only formula tonight. Why only one tenth of the way? Because today might have been a lucky or unlucky day. One day is weak evidence, so we move a little. Thousands of small nudges average out the luck. Notice it uses "the best score in tomorrow's row": that is the Bellman idea from earlier tonight, applied to one experienced day instead of all possible days.</aside>
+</section><section class="slide">
   <div class="kicker">The Dilemma · Click To Reveal</div>
   <h2>Order your usual, <span class="grad">or try something new?</span></h2>
   <div class="two">
@@ -440,9 +575,7 @@
   <p class="take build">Our agent explores half the time at first, then settles down to <span class="accent-gold">1 day in 10</span>.</p>
   <p class="sub build">Real name: <b>epsilon-greedy</b>. Epsilon is the share of days you experiment. Explore a lot when you know little. Explore less as you learn.</p>
   <aside class="notes">Everyone knows this from restaurants, commutes and hiring. Too little exploring: you lock in on an early lucky guess. Too much: you keep paying for experiments after you already know the answer. Ask: where does your company explore too little?</aside>
-</section>
-
-<section class="slide">
+</section><section class="slide">
   <div class="kicker">Live · The Shop, With The Odds Hidden · Press The Buttons</div>
   <h2>Watch it <span class="grad">learn the playbook</span></h2>
   <div class="qwrap interactive">
@@ -453,29 +586,25 @@
       </div>
       <div class="kstats" style="margin:10px 0">
         <div class="kstat"><div class="kn" id="qDays"></div><div class="kt">days of experience</div></div>
-        <div class="kstat"><div class="kn" id="qTag"></div><div class="kt">its score for shelf 1, order 2<br>(Nov 18 answer: $56.00)</div></div>
+        <div class="kstat"><div class="kn" id="qTag"></div><div class="kt">its score for shelf 1, order 2<br>(value iteration: $56.00)</div></div>
       </div>
       <div class="kstat"><div class="kn" id="qMatch"></div><div class="kt">shelf levels where it agrees with the exact playbook</div></div>
       <p id="qMsg" style="margin-top:10px;min-height:4.2em"></p>
     </div>
   </div>
-  <aside class="notes">Run it in this order. (1) Press +1 day four or five times and read the line under the table aloud: the shelf, the order, whether it was an experiment, the profit, and how one score moved. Early days are ugly, with losses of $20 or more. (2) Press +1,000 days: about 7 of 11 rows agree and the shelf-1 score is in the mid 40s. Press it four more times (about 5,000 days, 14 years): rows 0, 1 and 2 already read 3, 2, 1. (3) Press +50,000 days: 11 of 11, and its score for shelf 1, order 2 lands within about 40 cents of the exact $56.00. It rebuilt the November 18 playbook from profit alone. Gold cell = its best move in the row. A dot = a move it has never tried; an untried move still counts as 0, which beats a loss, so early on it keeps reaching for untried moves. Reset replays exactly the same sequence, so you can rehearse it.</aside>
-</section>
-
-<section class="slide">
+  <aside class="notes">Run it in this order. (1) Press +1 day four or five times and read the line under the table aloud: the shelf, the order, whether it was an experiment, the profit, and how one score moved. Early days are ugly, with losses of $20 or more. (2) Press +1,000 days: about 7 of 11 rows agree and the shelf-1 score is in the mid 40s. Press it four more times (about 5,000 days, 14 years): rows 0, 1 and 2 already read 3, 2, 1. (3) Press +50,000 days: 11 of 11, and its score for shelf 1, order 2 lands within about 40 cents of the exact $56.00. It rebuilt the value iteration playbook from profit alone. Gold cell = its best move in the row. A dot = a move it has never tried; an untried move still counts as 0, which beats a loss, so early on it keeps reaching for untried moves. Reset replays exactly the same sequence, so you can rehearse it.</aside>
+</section><section class="slide">
   <div class="kicker">What The Demo Teaches · Click To Reveal</div>
   <h2>It works. <span class="grad">Now the fine print.</span></h2>
   <div class="big3">
-    <div class="card build"><div class="label">It found the playbook</div><div class="num green">top up to 3</div><p>From profit alone. Nobody gave it the odds or the Bellman equation.</p></div>
+    <div class="card build"><div class="label">It found the playbook</div><div class="num green">top up to 3</div><p>From profit alone. Nobody gave it the odds or a value iteration table.</p></div>
     <div class="card build"><div class="label">It needed a lot of days</div><div class="num red">137 years</div><p>50,000 days of experience, most of the early ones full of bad orders.</p></div>
     <div class="card build"><div class="label">Good where the data is</div><div class="num">52¢</div><p>At an empty shelf, ordering 3 beats ordering 4 by only 52 cents. Close calls take longest to learn.</p></div>
   </div>
   <p class="take build">No shop can afford 137 years of mistakes. <span class="accent-gold">So real systems practice in a simulator first.</span></p>
   <p class="sub build">Or they learn across millions of products at once, where every day brings millions of lessons. Research teams at Amazon and Alibaba have published inventory systems built this way (papers on the Session 12 page).</p>
   <aside class="notes">50,000 days ÷ 365 = 137 years. This is the most important practical fact about reinforcement learning: it is hungry for experience. That is why it wins in games and simulators (unlimited free practice) and in very high-volume operations, and why it is the wrong tool for a decision you make once. The 52 cents comes from the exact scores at an empty shelf: order 3 = $48.00, order 4 = $47.48.</aside>
-</section>
-
-<section class="slide">
+</section><section class="slide">
   <div class="kicker">Now Do It · Lab 2 · 25 Minutes</div>
   <h2>Teach an agent <span class="grad">to run a stockroom</span></h2>
   <div class="steps">
@@ -487,46 +616,40 @@
   <div class="ctrl"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-12/ISOM839_Session12_RL_and_the_AI_Frontier.ipynb">Open the Colab →</a></div>
   <p class="sub">Stop after Part 2. Part 3 (the AI copilot that writes a model with two bugs) is next week.</p>
   <aside class="notes">Part 0 is the slide demo as 20 lines of Python: expect the playbook 3, 2, 1, 0… and a score near $55.76. Its 'your turn' cell shows that 100 and 1,000 days are not enough, and that by 5,000 days the first four shelf levels are right. Parts 1 and 2 use a shelf of 20 with busier demand; training takes well under a minute. Expect about 7 units ordered at an empty shelf, falling to 0 near a shelf of 7: close to the exact answer, not identical. The stress test (storage at $4) makes it order less everywhere. Stop them before Part 3: that is next week.</aside>
-</section>
-
-<section class="slide">
+</section><section class="slide">
   <div class="kicker">Which Tool, When · Click To Reveal</div>
   <h2>Three ways to decide <span class="grad">under uncertainty</span></h2>
   <table class="tbl" style="width:min(94vw,1150px)">
     <tr><th>If you have…</th><th style="text-align:left">Use</th><th style="text-align:left">You saw it</th></tr>
-    <tr class="build"><td>The odds and the rules</td><td style="text-align:left;font-family:'Space Grotesk',sans-serif">Solve it exactly: <b>value iteration</b></td><td style="text-align:left;font-family:'Space Grotesk',sans-serif;color:var(--text2)">Nov 18, the shop</td></tr>
-    <tr class="build"><td>History, and a model for the decision</td><td style="text-align:left;font-family:'Space Grotesk',sans-serif"><b>Predict, then optimize</b>. Score it in dollars.</td><td style="text-align:left;font-family:'Space Grotesk',sans-serif;color:var(--text2)">Tonight, Act 1</td></tr>
-    <tr class="build"><td>Cheap practice: a simulator, or huge volume</td><td style="text-align:left;font-family:'Space Grotesk',sans-serif"><b>Reinforcement learning</b></td><td style="text-align:left;font-family:'Space Grotesk',sans-serif;color:var(--text2)">Tonight, Act 2</td></tr>
+    <tr class="build"><td>The odds and the rules</td><td style="text-align:left;font-family:'Space Grotesk',sans-serif">Solve it exactly: <b>value iteration</b></td><td style="text-align:left;font-family:'Space Grotesk',sans-serif;color:var(--text2)">Tonight, Part 1</td></tr>
+    <tr class="build"><td>History, and a model for the decision</td><td style="text-align:left;font-family:'Space Grotesk',sans-serif"><b>Predict, then optimize</b>. Score it in dollars.</td><td style="text-align:left;font-family:'Space Grotesk',sans-serif;color:var(--text2)">Next week</td></tr>
+    <tr class="build"><td>Cheap practice: a simulator, or huge volume</td><td style="text-align:left;font-family:'Space Grotesk',sans-serif"><b>Reinforcement learning</b></td><td style="text-align:left;font-family:'Space Grotesk',sans-serif;color:var(--text2)">Tonight, Part 2</td></tr>
     <tr class="build"><td>One big decision, made once</td><td style="text-align:left;font-family:'Space Grotesk',sans-serif">Optimize, then test what-ifs. <b>Not</b> trial and error.</td><td style="text-align:left;font-family:'Space Grotesk',sans-serif;color:var(--text2)">Sessions 1 to 8</td></tr>
   </table>
   <p class="take build">For your project: most of you are in row 2 or row 4. <span class="accent-gold">Either way, report the answer in dollars.</span></p>
   <aside class="notes">This is the slide to photograph. Ask each team which row their project is in. Row 2 teams: if you have a forecast feeding a model, show regret or profit, not only forecast accuracy. Row 4 teams: your sensitivity analysis is your protection against a wrong input.</aside>
-</section>
-
-<section class="slide">
+</section><section class="slide">
   <div class="kicker">What To Take Home</div>
   <h2>Three sentences <span class="grad">for your next meeting</span></h2>
   <div class="big3">
-    <div class="card"><div class="label">1</div><p><b>The best forecast is not always the best decision.</b> When mistakes are lopsided, score the decision in dollars (regret), not the forecast in units.</p></div>
-    <div class="card"><div class="label">2</div><p><b>A network learns what you punish it for.</b> Shape the loss like the business's real costs.</p></div>
-    <div class="card"><div class="label">3</div><p><b>A machine can learn a playbook from experience alone</b>, but it needs a mountain of practice. No simulator and no volume: no reinforcement learning.</p></div>
+    <div class="card"><div class="label">1</div><p><b>Put a price tag on every situation.</b> A situation's price tag = today's reward + a bit less than tomorrow's price tag. That is the Bellman equation.</p></div>
+    <div class="card"><div class="label">2</div><p><b>The costs write the playbook.</b> Change a truck fee or a penalty and the best rule moves. Value iteration finds the new one in seconds.</p></div>
+    <div class="card"><div class="label">3</div><p><b>A machine can learn the playbook from experience alone</b>, but it needs a mountain of practice. No simulator and no volume: no reinforcement learning.</p></div>
   </div>
-  <aside class="notes">Read them aloud. If time allows, ask for one real example of sentence 1 from someone's workplace.</aside>
+  <aside class="notes">Read them aloud. Ask one student to explain "price tag" in their own words.</aside>
 </section>
 
 <section class="slide">
   <div class="kicker">Next Wednesday · December 9</div>
-  <h2>The AI copilot, the whole course, <span class="grad">and your project</span></h2>
+  <h2>Predict then decide, the AI copilot, <span class="grad">and your project</span></h2>
   <div class="big3">
     <div class="card"><div class="label">Due 7:40 PM</div><div class="title">📌 Project milestone</div><p>First working result and a rough five-beat deck. Complete / incomplete.</p></div>
-    <div class="card"><div class="label">First half</div><div class="title">🤖 It writes, you verify</div><p>An AI drafts an optimization model. It runs. It is wrong twice. You find the bugs.</p></div>
+    <div class="card"><div class="label">First half</div><div class="title">📉 The forecast that lied</div><p>The more accurate forecaster makes less money. Then an AI drafts a model that runs and is wrong twice.</p></div>
     <div class="card hl"><div class="label">Second half</div><div class="title">🛠️ Project clinic</div><p>Bring what is broken. We fix it together before presentation night.</p></div>
   </div>
   <div class="ctrl"><a class="btn ghost" style="text-decoration:none" href="/sessions/session-11">Tonight's page →</a><a class="btn ghost" style="text-decoration:none" href="/project">Project kit →</a></div>
-  <aside class="notes">Close on time at 10:00. Remind them the project kit (starter notebook, memo template, defense question bank) is on the Project page of the class site.</aside>
-</section>
-
-<script>
+  <aside class="notes">Close on time at 10:00. Next week opens with predict-then-decide, which builds on the deep learning from November 18. Remind them the project kit (starter notebook, memo template, defense question bank) is on the Project page of the class site.</aside>
+</section><script>
   const slides = [...document.querySelectorAll('.slide')];
   const hud = document.getElementById('hud'), bar = document.getElementById('bar');
   let i = 0;
@@ -554,36 +677,273 @@
 
   const NS = 'http://www.w3.org/2000/svg';
   function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
-  function txt(parent, x, y, str, fill, size, anchor, weight, fam) { const t = el('text', { x, y, fill, 'font-size': size || 14, 'text-anchor': anchor || 'middle', 'font-weight': weight || 400, 'font-family': fam || 'Space Grotesk, sans-serif' }, parent); t.textContent = str; return t; }
+  function txt(parent, x, y, str, fill, size, anchor, fam, weight) { const t = el('text', { x, y, fill, 'font-size': size || 14, 'text-anchor': anchor || 'middle', 'font-family': fam || 'Space Grotesk, sans-serif', 'font-weight': weight || 400 }, parent); t.textContent = str; return t; }
+  const money = v => (v < 0 ? '−$' : '$') + Math.abs(v).toFixed(2);
 
-  // ---------- you place the order ----------
+  // ---------- patience dial ----------
   (function () {
-    const MU = 70, SD = 15, SHORT = 6, OVER = 3, svg = document.getElementById('nvSvg'), S = document.getElementById('nvQ');
-    const ds = [], ps = []; let tot = 0;
-    for (let d = 0; d <= 160; d++) { const p = Math.exp(-0.5 * ((d - MU) / SD) ** 2); ds.push(d); ps.push(p); tot += p; }
-    for (let k = 0; k < ps.length; k++) ps[k] /= tot;
-    function costs(q) { let u = 0, o = 0; for (let k = 0; k < ds.length; k++) { if (ds[k] > q) u += ps[k] * (ds[k] - q); else o += ps[k] * (q - ds[k]); } return [SHORT * u, OVER * o]; }
-    let best = 50, bestC = 1e9; for (let q = 50; q <= 100; q++) { const c = costs(q); if (c[0] + c[1] < bestC) { bestC = c[0] + c[1]; best = q; } }
-    window.nvBest = [best, bestC, costs(70)];
-    const X = d => 40 + (d - 20) / 100 * 570, PM = Math.max(...ps), Y = p => 250 - p / PM * 190;
-    function area(from, to, fill) { let dd = 'M ' + X(from) + ' 250'; for (let d = from; d <= to; d++) dd += ' L ' + X(d) + ' ' + Y(ps[d]); dd += ' L ' + X(to) + ' 250 Z'; el('path', { d: dd, fill, opacity: 0.55 }, svg); }
+    const svg = document.getElementById('patSvg'), r = document.getElementById('patR');
     function draw() {
-      const q = +S.value, c = costs(q); svg.innerHTML = '';
-      area(20, q, '#34d399'); area(q, 120, '#e2725b');
-      el('line', { x1: 40, y1: 250, x2: 610, y2: 250, stroke: '#4a443b' }, svg);
-      for (let d = 30; d <= 110; d += 20) txt(svg, X(d), 270, d, '#a8a196', 13, 'middle', 400, 'JetBrains Mono, monospace');
-      txt(svg, 325, 292, 'customers who show up tomorrow', '#a8a196', 14);
-      el('line', { x1: X(MU), y1: 44, x2: X(MU), y2: 250, stroke: '#a8a196', 'stroke-dasharray': '5 5' }, svg); txt(svg, X(MU) - 7, 60, 'forecast 70', '#a8a196', 13, 'end');
-      el('line', { x1: X(q), y1: 14, x2: X(q), y2: 250, stroke: '#f2b135', 'stroke-width': 4 }, svg); txt(svg, X(q) + (q > 88 ? -8 : 8), 20, 'your order ' + q, '#ffd166', 15, q > 88 ? 'end' : 'start', 700);
-      txt(svg, 110, 225, 'leftovers', '#34d399', 15, 'middle', 700); txt(svg, 110, 243, '$3 each', '#34d399', 13);
-      txt(svg, 545, 225, 'missed sales', '#e2725b', 15, 'middle', 700); txt(svg, 545, 243, '$6 each', '#e2725b', 13);
-      txt(svg, 325, 318, 'the best order here is ' + best + ' (lowest total: $' + bestC.toFixed(2) + ' a day)', q === best ? '#34d399' : '#6b655c', 13);
-      document.getElementById('nvQv').textContent = q; document.getElementById('nvU').textContent = '$' + c[0].toFixed(2); document.getElementById('nvO').textContent = '$' + c[1].toFixed(2);
-      const T = document.getElementById('nvT'); T.textContent = '$' + (c[0] + c[1]).toFixed(2); T.style.color = q === best ? '#34d399' : '#ffd166';
-      document.getElementById('nvMsg').innerHTML = q === 70 ? 'You ordered the forecast. Right on average, and <b>most of the loss is missed sales</b>.' : q === best ? '<b>The sweet spot.</b> You run out about 1 day in 3, and that is the right amount of running out.' : q < 70 ? 'Below the forecast: missed sales at $6 each pile up fast.' : q < best ? 'Better. Each extra unit saves more in missed sales than it costs in leftovers.' : 'Too far. Now leftovers cost more than the sales you rescue.';
+      const g = +r.value; svg.innerHTML = '';
+      document.getElementById('patG').textContent = g.toFixed(2);
+      el('line', { x1: 40, y1: 230, x2: 690, y2: 230, stroke: '#4a443b' }, svg);
+      txt(svg, 40, 254, 'today', '#a8a196', 13, 'start', 'JetBrains Mono, monospace');
+      txt(svg, 690, 254, 'day 30', '#a8a196', 13, 'end', 'JetBrains Mono, monospace');
+      txt(svg, 40, 22, 'What $1 on each future day is worth today', '#a8a196', 14, 'start');
+      const half = Math.log(0.5) / Math.log(g);
+      for (let t = 0; t <= 30; t++) {
+        const w = Math.pow(g, t), h = w * 190, x = 44 + t * 21.2;
+        el('rect', { x, y: 230 - h, width: 15, height: h, rx: 3, fill: t <= half ? '#f2b135' : '#5a4a2a' }, svg);
+      }
+      const look = 1 / (1 - g), c7 = Math.pow(g, 7) * 100;
+      document.getElementById('patMsg').innerHTML =
+        '$1 one week from now counts as <b>' + Math.round(c7) + '¢</b> today.<br>A dollar loses half its weight after <b>' + half.toFixed(1) + ' days</b> (gold bars).<br>The business looks about <b>' + look.toFixed(0) + ' days</b> ahead.';
     }
-    S.addEventListener('input', draw); draw();
+    r.addEventListener('input', draw); draw();
   })();
+
+  // ---------- value iteration, the gift problem ----------
+  (function () {
+    const R = { H: { leave: 10, gift: 6 }, U: { leave: 2, gift: -2 } };
+    const P = { H: { leave: [0.8, 0.2], gift: [0.9, 0.1] }, U: { leave: [0.2, 0.8], gift: [0.6, 0.4] } };
+    const g = 0.9;
+    let V = [0, 0], k = 0, rows = [], done = false;
+    function sweep() {
+      const pol = [], Vn = [];
+      ['H', 'U'].forEach((s, j) => {
+        let best = -1e9, ba = '';
+        ['leave', 'gift'].forEach(a => { const q = R[s][a] + g * (P[s][a][0] * V[0] + P[s][a][1] * V[1]); if (q > best + 1e-12) { best = q; ba = a; } });
+        Vn.push(best); pol.push(ba);
+      });
+      const ch = Math.max(Math.abs(Vn[0] - V[0]), Math.abs(Vn[1] - V[1]));
+      V = Vn; k++; if (ch < 1e-6) done = true;
+      rows.push({ k, V: [...V], pol });
+    }
+    function render() {
+      const lab = done ? 'Sweep ' + k + ' · converged: nothing changes any more' : 'Sweep ' + k + ' · the manager sees ' + k + ' month' + (k === 1 ? '' : 's') + ' ahead';
+      document.getElementById('viH').textContent = lab;
+      let show = rows.filter(r => r.k <= 4);
+      if (rows.length > 4) { const last = rows[rows.length - 1]; if (last.k > 5) show.push({ gap: true }); if (last.k > 4) show.push(last); }
+      const icon = a => a === 'gift' ? '🎁 gift' : '— leave';
+      let html = '<tr><th>Sweep</th><th>V(😊 Happy)</th><th>V(😟 Unhappy)</th><th>😊 do</th><th>😟 do</th></tr>';
+      html += '<tr><td>0</td><td>$0.00</td><td>$0.00</td><td>·</td><td>·</td></tr>';
+      let prev = null;
+      show.forEach(r => {
+        if (r.gap) { html += '<tr><td colspan="5" style="text-align:center;color:#6b6459">⋮</td></tr>'; return; }
+        const flip = prev && prev.pol[1] !== r.pol[1];
+        html += '<tr' + (flip ? ' class="flip"' : '') + '><td>' + r.k + '</td><td>' + money(r.V[0]) + '</td><td>' + money(r.V[1]) + '</td><td>' + icon(r.pol[0]) + '</td><td' + (r.pol[1] === 'gift' ? ' style="color:#34d399"' : '') + '>' + icon(r.pol[1]) + '</td></tr>';
+        prev = r;
+      });
+      document.getElementById('viTable').innerHTML = html;
+    }
+    function run(n) { for (let t = 0; t < n && !done; t++) sweep(); render(); }
+    document.getElementById('vi1').onclick = () => run(1);
+    document.getElementById('vi10').onclick = () => run(10);
+    document.getElementById('viAll').onclick = () => run(100000);
+    document.getElementById('viReset').onclick = () => { V = [0, 0]; k = 0; rows = []; done = false; render(); };
+    render();
+  })();
+
+  // ---------- the shop: shelf picture ----------
+  (function () {
+    const g = document.getElementById('shelfBoxes');
+    for (let k = 0; k < 10; k++) el('rect', { x: 22 + k * 36.5, y: 62, width: 30, height: 52, rx: 6, fill: k < 1 ? '#f2b135' : '#221f1a', stroke: '#4a443b' }, g);
+  })();
+
+  // ---------- inventory MDP solver (same model as the notebook) ----------
+  function solveShop(o) {
+    const shop = Object.assign({ shelf: 10, maxOrder: 5, demand: [0, 1, 2, 3], prob: [0.25, 0.25, 0.25, 0.25], price: 10, cost: 8, penalty: 15, gamma: 0.95, hold: 0, fee: 0, tol: 1e-6 }, o || {});
+    const N = shop.shelf; let V = new Array(N + 1).fill(0), pol = [], Q = [], sweeps = 0;
+    for (let it = 1; it < 100000; it++) {
+      const Vn = [], pn = [], Qn = [];
+      for (let s = 0; s <= N; s++) {
+        let best = -1e18, ba = 0; const qs = [];
+        for (let a = 0; a <= Math.min(shop.maxOrder, N - s); a++) {
+          const st = s + a; let q = 0;
+          for (let j = 0; j < shop.demand.length; j++) {
+            const d = shop.demand[j], p = shop.prob[j], sold = Math.min(st, d), left = st - sold;
+            const r = shop.price * sold - shop.cost * a - shop.penalty * (d - sold) - shop.hold * left - (a > 0 ? shop.fee : 0);
+            q += p * (r + shop.gamma * V[left]);
+          }
+          qs.push(q); if (q > best + 1e-12) { best = q; ba = a; }
+        }
+        Vn.push(best); pn.push(ba); Qn.push(qs);
+      }
+      let ch = 0; for (let s = 0; s <= N; s++) ch = Math.max(ch, Math.abs(Vn[s] - V[s]));
+      V = Vn; pol = pn; Q = Qn; sweeps = it;
+      if (ch < shop.tol) break;
+    }
+    // long-run behaviour: run the playbook as a Markov chain (Session 9) and read its steady state
+    let x = new Array(N + 1).fill(0); x[0] = 1;
+    const step = (x) => { const y = new Array(N + 1).fill(0); for (let s = 0; s <= N; s++) { if (!x[s]) continue; const st = s + pol[s]; for (let j = 0; j < shop.demand.length; j++) y[st - Math.min(st, shop.demand[j])] += x[s] * shop.prob[j]; } return y; };
+    for (let t = 0; t < 3000; t++) x = step(x);
+    let profit = 0, trucks = 0, left = 0;
+    for (let s = 0; s <= N; s++) {
+      const a = pol[s], st = s + a; if (a > 0) trucks += x[s];
+      for (let j = 0; j < shop.demand.length; j++) {
+        const d = shop.demand[j], p = shop.prob[j], sold = Math.min(st, d), lf = st - sold;
+        profit += x[s] * p * (shop.price * sold - shop.cost * a - shop.penalty * (d - sold) - shop.hold * lf - (a > 0 ? shop.fee : 0));
+        left += x[s] * p * lf;
+      }
+    }
+    return { V, pol, Q, sweeps, profit, trucksWeek: 7 * trucks, left };
+  }
+  window.solveShop = solveShop;
+
+  // ---------- scoreboard at 1 unit ----------
+  (function () {
+    const res = solveShop(), q = res.Q[1], box = document.getElementById('qScores');
+    const lo = 40, hi = Math.max(...q), best = q.indexOf(hi);
+    q.forEach((v, a) => {
+      const row = document.createElement('div'); row.className = 'srow build' + (a === best ? ' best' : '');
+      row.innerHTML = '<div>order ' + a + '</div><div class="strack"><div class="sfill" style="width:' + ((v - lo) / (hi - lo) * 92 + 8).toFixed(1) + '%"></div></div><div>' + money(v) + (a === best ? ' ✓' : '') + '</div>';
+      box.appendChild(row);
+    });
+  })();
+
+  // ---------- the playbook grid ----------
+  (function () {
+    const res = solveShop(), box = document.getElementById('pbGrid');
+    res.pol.forEach((a, s) => {
+      const c = document.createElement('div'); c.className = 'pb' + (a === 0 ? ' zero' : '');
+      c.innerHTML = '<div class="s">shelf<b>' + s + '</b></div><div class="a">' + (a ? '+' + a : '0') + '</div><div class="u">' + (a ? '→ ' + (s + a) : 'wait') + '</div><div class="v">$' + res.V[s].toFixed(0) + '</div>';
+      box.appendChild(c);
+    });
+  })();
+
+  // ---------- the knobs ----------
+  (function () {
+    const ids = ['kPen', 'kHold', 'kFee'], svg = document.getElementById('kSvg');
+    let busy = false;
+    function rule(pol) {
+      const N = pol.length - 1; let r = -1; for (let s = 0; s <= N; s++) if (pol[s] > 0) r = s;
+      if (r < 0) return 'Never order. <span class="x">Close the shop.</span>';
+      const tops = []; for (let s = 0; s <= r; s++) tops.push(s + pol[s]);
+      const contiguous = pol.slice(0, r + 1).every(a => a > 0);
+      if (contiguous && tops.every(t => t === tops[0])) return 'Top up to <span class="x">' + tops[0] + '</span> whenever the shelf has ' + (r === 0 ? '0' : r + ' or fewer') + '.';
+      if (contiguous && pol.slice(0, r + 1).every(a => a === 5)) return 'Wait until the shelf is at <span class="x">' + r + ' or fewer</span>, then order a <span class="x">full truck (5)</span>.';
+      return 'At ' + r + ' or fewer, order: <span class="x">' + pol.slice(0, r + 1).join(' · ') + '</span> (shelf 0, 1, 2, …)';
+    }
+    function draw() {
+      const pen = +document.getElementById('kPen').value, hold = +document.getElementById('kHold').value, fee = +document.getElementById('kFee').value;
+      document.getElementById('kPenV').textContent = '$' + pen;
+      document.getElementById('kHoldV').textContent = '$' + hold.toFixed(hold % 1 ? 2 : 0);
+      document.getElementById('kFeeV').textContent = '$' + fee;
+      const dem = busy ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3], pr = dem.map(() => 1 / dem.length);
+      const res = solveShop({ penalty: pen, hold, fee, demand: dem, prob: pr, tol: 1e-5 });
+      document.getElementById('kRule').innerHTML = rule(res.pol);
+      document.getElementById('kProfit').textContent = money(res.profit);
+      document.getElementById('kTrucks').textContent = res.trucksWeek.toFixed(2);
+      document.getElementById('kLeft').textContent = res.left.toFixed(1);
+      svg.innerHTML = '';
+      el('line', { x1: 30, y1: 200, x2: 710, y2: 200, stroke: '#4a443b' }, svg);
+      txt(svg, 370, 244, 'units on the shelf this morning', '#a8a196', 14);
+      res.pol.forEach((a, s) => {
+        const x = 40 + s * 61, h = a * 30;
+        el('rect', { x, y: 200 - h, width: 46, height: Math.max(h, 2), rx: 6, fill: a ? '#f2b135' : '#3a352d' }, svg);
+        txt(svg, x + 23, 222, String(s), '#f5f2ec', 15, 'middle', 'JetBrains Mono, monospace', 700);
+        if (a) txt(svg, x + 23, 192 - h, '+' + a, '#ffd166', 15, 'middle', 'JetBrains Mono, monospace', 700);
+      });
+      txt(svg, 710, 18, 'bar = units to order', '#a8a196', 13, 'end');
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input', draw));
+    const nb = document.getElementById('kNorm'), bb = document.getElementById('kBusy');
+    function setBusy(b) { busy = b; nb.classList.toggle('ghost', b); nb.classList.toggle('on', !b); bb.classList.toggle('ghost', !b); bb.classList.toggle('on', b); draw(); }
+    nb.onclick = () => setBusy(false); bb.onclick = () => setBusy(true);
+    document.getElementById('kReset').onclick = () => { document.getElementById('kPen').value = 15; document.getElementById('kHold').value = 0; document.getElementById('kFee').value = 0; setBusy(false); };
+    draw();
+  })();
+
+
+  // ---------- watch the shop's price tags fill in ----------
+  (function () {
+    const svg = document.getElementById('fillSvg');
+    const D = [0, 1, 2, 3], N = 10;
+    let V = new Array(N + 1).fill(0), pol = new Array(N + 1).fill(0), k = 0, done = false, timer = null;
+    const y = v => 250 - (v + 20) * 1.38;   // value -20..130 -> pixels
+    function sweep() {
+      const Vn = [], pn = [];
+      for (let s = 0; s <= N; s++) {
+        let best = -1e18, ba = 0;
+        for (let a = 0; a <= Math.min(5, N - s); a++) {
+          let q = 0; const st = s + a;
+          for (const d of D) { const sold = Math.min(st, d), left = st - sold; q += 0.25 * (10 * sold - 8 * a - 15 * (d - sold) + 0.95 * V[left]); }
+          if (q > best + 1e-12) { best = q; ba = a; }
+        }
+        Vn.push(best); pn.push(ba);
+      }
+      let ch = 0; for (let s = 0; s <= N; s++) ch = Math.max(ch, Math.abs(Vn[s] - V[s]));
+      V = Vn; pol = pn; k++; if (ch < 1e-6) done = true;
+    }
+    function draw() {
+      svg.innerHTML = '';
+      el('line', { x1: 40, y1: y(0), x2: 750, y2: y(0), stroke: '#6b6459' }, svg);
+      [0, 50, 100].forEach(v => { el('line', { x1: 40, y1: y(v), x2: 750, y2: y(v), stroke: '#2a2621', 'stroke-dasharray': '4 4' }, svg); txt(svg, 34, y(v) + 5, '$' + v, '#6b6459', 12, 'end', 'JetBrains Mono, monospace'); });
+      for (let s = 0; s <= N; s++) {
+        const x = 52 + s * 63, v = V[s], top = Math.min(y(v), y(0)), h = Math.max(Math.abs(y(v) - y(0)), 1.5);
+        el('rect', { x, y: top, width: 46, height: h, rx: 5, fill: v >= 0 ? '#34d399' : '#e2725b', opacity: 0.85 }, svg);
+        if (k > 0) txt(svg, x + 23, (v >= 0 ? top - 6 : top + h + 14), '$' + Math.round(v), '#f5f2ec', 12, 'middle', 'JetBrains Mono, monospace', 700);
+        txt(svg, x + 23, 284, String(s), '#f5f2ec', 15, 'middle', 'JetBrains Mono, monospace', 700);
+        if (k > 0) txt(svg, x + 23, 314, pol[s] ? '→' + (s + pol[s]) : 'wait', pol[s] ? '#ffd166' : '#6b6459', 13, 'middle', 'JetBrains Mono, monospace', 700);
+      }
+      txt(svg, 40, 20, 'Green bars = price tag V(shelf)', '#a8a196', 13, 'start');
+      txt(svg, 750, 20, 'gold = fill the shelf up to', '#a8a196', 13, 'end');
+      document.getElementById('fillLab').textContent = done ? 'Sweep ' + k + ' · converged' : 'Sweep ' + k + (k ? ' · looks ' + k + ' day' + (k === 1 ? '' : 's') + ' ahead' : '');
+      let msg = 'Every price tag starts at $0. Press play.';
+      if (k === 1) msg = 'The <b>one-day manager</b> tops up to only <b>2</b>. Empty shelf: <b>−$7.25</b>.';
+      else if (k >= 2 && k < 20) msg = 'Two days of sight: top up to <b>3</b>. The tags keep rising as the manager sees further.';
+      else if (k >= 20 && !done) msg = 'The playbook stopped changing long ago. The tags are still settling.';
+      if (done) msg = 'Done in <b>' + k + ' sweeps</b>. Empty shelf: <b>$' + V[0].toFixed(2) + '</b>. Three units: <b>$' + V[3].toFixed(2) + '</b>.';
+      document.getElementById('fillMsg').innerHTML = msg;
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; document.getElementById('fillPlay').textContent = 'Play'; } }
+    document.getElementById('fill1').onclick = () => { stop(); if (!done) sweep(); draw(); };
+    document.getElementById('fillPlay').onclick = () => {
+      if (timer) return stop();
+      document.getElementById('fillPlay').textContent = 'Pause';
+      timer = setInterval(() => { if (done) return stop(); const n = k < 10 ? 1 : k < 60 ? 3 : 12; for (let t = 0; t < n && !done; t++) sweep(); draw(); }, k < 10 ? 450 : 120);
+    };
+    document.getElementById('fillReset').onclick = () => { stop(); V = new Array(N + 1).fill(0); pol = new Array(N + 1).fill(0); k = 0; done = false; draw(); };
+    draw();
+  })();
+
+  try { // class game slide not used tonight
+  // ---------- class game ----------
+  (function () {
+    const FEE = 5, DAYS = 10, playbook = s => (s <= 2 ? 5 : 0);
+    let day, you, pb, tYou, tPb, rows, dice, over;
+    const fmt = v => (v < 0 ? '−$' : '$') + Math.abs(v);
+    function dayMoney(stock, order, d) { const st = stock + order, sold = Math.min(st, d); return [10 * sold - 8 * order - 15 * (d - sold) - (order > 0 ? FEE : 0), st - sold, d - sold]; }
+    function render() {
+      document.getElementById('gDay').textContent = over ? 'Game over · 10 days played' : 'Day ' + day + ' of ' + DAYS + ' · this morning';
+      document.getElementById('gStock').textContent = you + (you === 1 ? ' unit' : ' units') + ' on your shelf';
+      document.getElementById('gShelf').innerHTML = Array.from({ length: 10 }, (_, k) => '<span class="' + (k < you ? 'full' : '') + '"></span>').join('');
+      const b = document.getElementById('gBtns'); b.innerHTML = '';
+      for (let a = 0; a <= 5; a++) { const bt = document.createElement('button'); bt.className = 'btn sm'; bt.textContent = 'Order ' + a; bt.disabled = over || you + a > 10; bt.onclick = () => play(a); b.appendChild(bt); }
+      document.getElementById('gYou').textContent = fmt(tYou); document.getElementById('gPb').textContent = fmt(tPb);
+      let h = '<tr><th>Day</th><th>Customers</th><th>You ordered</th><th>You $</th><th>Playbook ordered</th><th>Playbook $</th></tr>';
+      rows.slice(-6).forEach(r => { h += '<tr><td>' + r.day + '</td><td>' + r.d + '</td><td>' + r.a + (r.missY ? ' <span class="accent-r">(' + r.missY + ' turned away)</span>' : '') + '</td><td>' + fmt(r.mY) + '</td><td>' + (over ? r.b : '?') + '</td><td>' + fmt(r.mP) + '</td></tr>'; });
+      if (over) h += '<tr><td colspan="3">Buy-back of leftovers at $8</td><td>' + fmt(8 * you) + '</td><td></td><td>' + fmt(8 * pb) + '</td></tr>';
+      document.getElementById('gLog').innerHTML = h;
+      let m = 'The playbook\'s orders stay hidden until the end.';
+      if (over) {
+        const fy = tYou + 8 * you, fp = tPb + 8 * pb;
+        document.getElementById('gYou').textContent = fmt(fy); document.getElementById('gPb').textContent = fmt(fp);
+        m = (fy > fp ? 'You won this time! 🎉 ' : fy === fp ? 'A tie! ' : 'The playbook wins. ') + 'Its rule: <span class="accent-gold">at 2 or fewer, order a full truck; otherwise wait.</span> Over 20,000 simulated games it averages about <b>$38</b>; topping up to 3 daily averages <b>$20</b>.';
+      }
+      document.getElementById('gMsg').innerHTML = m;
+    }
+    function play(a) {
+      if (over) return;
+      const d = dice[day - 1], b = playbook(pb);
+      const [mY, nY, missY] = dayMoney(you, a, d), [mP, nP] = dayMoney(pb, b, d);
+      rows.push({ day, d, a, b, mY, mP, missY }); tYou += mY; tPb += mP; you = nY; pb = nP;
+      day++; if (day > DAYS) over = true; render();
+    }
+    function reset() { day = 1; you = 3; pb = 3; tYou = 0; tPb = 0; rows = []; over = false; dice = Array.from({ length: DAYS }, () => Math.floor(Math.random() * 4)); render(); }
+    document.getElementById('gNew').onclick = reset; reset();
+  })();
+  } catch (e) {}
 
   // ---------- live Q-learning on the Nov 18 shop ----------
   (function () {
@@ -623,7 +983,7 @@
       g.innerHTML = h;
       document.getElementById('qDays').textContent = t.toLocaleString('en-US'); document.getElementById('qTag').textContent = '$' + Q[1][2].toFixed(2);
       const M = document.getElementById('qMatch'); M.textContent = match + ' of 11'; M.style.color = match === 11 ? '#34d399' : '#ffd166';
-      const tops = [0, 1, 2].map(k => k + pol[k]), rule = t === 0 ? 'No experience yet.' : (tops[0] === 3 && tops[1] === 3 && tops[2] === 3 && pol[3] === 0) ? 'Its rule right now: <b style="color:var(--green)">top up to 3</b>. The same playbook as November 18.' : 'Its rule right now: at shelf 0, 1, 2 it orders <b>' + pol[0] + ', ' + pol[1] + ', ' + pol[2] + '</b>. (Exact answer: 3, 2, 1.)';
+      const tops = [0, 1, 2].map(k => k + pol[k]), rule = t === 0 ? 'No experience yet.' : (tops[0] === 3 && tops[1] === 3 && tops[2] === 3 && pol[3] === 0) ? 'Its rule right now: <b style="color:var(--green)">top up to 3</b>. The same playbook value iteration found.' : 'Its rule right now: at shelf 0, 1, 2 it orders <b>' + pol[0] + ', ' + pol[1] + ', ' + pol[2] + '</b>. (Exact answer: 3, 2, 1.)';
       document.getElementById('qMsg').innerHTML = rule + '<br><span style="color:var(--text2)">Gold = its best move in each row. A dot = never tried. That is ' + (t / 365 < 1 ? 'under a year' : Math.round(t / 365) + ' years') + ' of running the shop.</span>';
       window.qState = { t, match, tag: Q[1][2], pol, exact, q0: Q[0].slice() };
     }
