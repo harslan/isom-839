@@ -41,48 +41,41 @@
       "isBreak": false
     },
     {
-      "time": "7:45 PM - 8:00 PM",
+      "time": "7:45 PM - 8:05 PM",
       "title": "Round 1: Five Words for Every Decision Over Time",
-      "duration": "15 minutes",
+      "duration": "20 minutes",
       "description": "From watching (Markov chains) to steering. State, action, chance, reward, policy. The gift problem: should we send an unhappy customer a $4 gift? A policy is a GPS, not printed directions, and the patience dial (γ) says how far ahead the business looks.",
       "bulletPoints": [
         "Businesses make the same decision again and again",
         "Chat vote: you run a tiny shop, how many do you order?",
-        "The patience dial: a dollar tomorrow is worth a bit less than a dollar today"
+        "The patience dial: a dollar tomorrow is worth a bit less than a dollar today",
+        "Now you do it: notebook Part 1 (5 minutes)"
       ],
       "isBreak": false
     },
     {
-      "time": "8:00 PM - 8:15 PM",
+      "time": "8:05 PM - 8:25 PM",
       "title": "Round 2: Price Tags and the Bellman Equation",
-      "duration": "15 minutes",
+      "duration": "20 minutes",
       "description": "Put a price tag on every situation. The fastest way to New York starts at New York. The Bellman equation in plain English, one step by hand, then live value iteration: the answer flips at sweep 3, and gifting the unhappy wins at $73.66.",
       "bulletPoints": [
         "Bellman: price tag = best over choices of (reward now + γ × average next price tag)",
         "Value iteration: start from zero, each sweep looks one month further",
-        "Three playbooks, one winner"
+        "Three playbooks, one winner",
+        "Now you do it: notebook Part 2 (8 minutes)"
       ],
       "isBreak": false
     },
     {
-      "time": "8:15 PM - 8:30 PM",
+      "time": "8:25 PM - 8:45 PM",
       "title": "Round 3: Run the Shop",
-      "duration": "15 minutes",
+      "duration": "20 minutes",
       "description": "One decision every morning. Watch the shop's price tags fill in, answer the class vote (order 2 at one unit, worth $56.00), and read the playbook the code wrote: top up to 3. Then turn the knobs live and watch the costs rewrite the playbook.",
       "bulletPoints": [
         "One day in the shop by hand",
         "The scoreboard at one unit: every order gets a score",
-        "Turn the knobs: penalty, holding cost, truck fee"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "8:30 PM - 8:45 PM",
-      "title": "Lab 1: Write the Playbook in Code",
-      "duration": "15 minutes",
-      "description": "The Session 10 Colab: Part 1 (the gift problem), Part 2 (value iteration) and Part 3 (the shop, which prints 'top up to 3'). Part 4 if time allows.",
-      "bulletPoints": [
-        "Every cell has a 'what you should see' check"
+        "Turn the knobs: penalty, holding cost, truck fee",
+        "Now you do it: notebook Part 3 (8 minutes). Your code prints the playbook: top up to 3"
       ],
       "isBreak": false
     },
@@ -110,7 +103,7 @@
     },
     {
       "time": "9:20 PM - 9:45 PM",
-      "title": "Lab 2: Teach an Agent to Run a Stockroom",
+      "title": "Notebook 2: Teach an Agent to Run a Stockroom",
       "duration": "25 minutes",
       "description": "Part 0: the shop with the odds hidden, in 20 lines of Python. Parts 1 and 2: a bigger Gymnasium stockroom, the learning curve, a comparison with the exact answer, and a stress test with a higher storage cost.",
       "bulletPoints": [
@@ -134,25 +127,25 @@
     {
       "title": "Tonight's Slides — Deciding Over Time, and a Machine That Learns the Playbook",
       "url": "/session-11/slides.html",
-      "description": "34 slides in two parts with presenter notes (press N). Part 1: five words, the gift problem, the patience dial, the Bellman equation by hand, live value iteration, the shop's price tags and its playbook, live knobs. Part 2: Q-learning on the same shop, live, with the demand odds hidden.",
+      "description": "36 slides in two parts with presenter notes (press N). Part 1: five words, the gift problem, the patience dial, the Bellman equation by hand, live value iteration, the shop's price tags and its playbook, live knobs. Part 2: Q-learning on the same shop, live, with the demand odds hidden.",
       "icon": "presentation",
       "badge": "Slides",
       "badgeType": "interactive",
       "linkText": "Open slides"
     },
     {
-      "title": "Lab 1 — Deciding Over Time (Session 10 Colab)",
+      "title": "Notebook 1 — Deciding Over Time (Colab)",
       "url": "https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-10/ISOM839_Session10_MDP_Deciding_Over_Time.ipynb",
-      "description": "Part 1: the gift problem. Part 2: the Bellman equation and value iteration (the answer flips at sweep 3). Part 3: the shop, where your code writes the playbook 'top up to 3'. Part 4: turn the knobs. Every cell has a 'what you should see' check. This notebook is also the scaffold for Homework #7 Option A.",
+      "description": "Used in three short bursts before the break, each right after its slides. Part 1: the gift problem. Part 2: the Bellman equation and value iteration. Part 3: the shop, where your code writes the playbook 'top up to 3'. Part 4 (turn the knobs) is optional. Every cell has a 'what you should see' check.",
       "icon": "code",
       "badge": "Hands-On",
       "badgeType": "interactive",
       "linkText": "Open in Colab"
     },
     {
-      "title": "Lab 2 — Teach an Agent to Run a Stockroom (Colab)",
+      "title": "Notebook 2 — Teach an Agent to Run a Stockroom (Colab)",
       "url": "https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-12/ISOM839_Session12_RL_and_the_AI_Frontier.ipynb",
-      "description": "Part 2's lab. Part 0: Q-learning on the same shop in 20 lines; it rediscovers 'top up to 3' without being told the demand odds. Parts 1 and 2: a bigger Gymnasium stockroom, the learning curve, and a comparison with the exact answer. Stop after Part 2; Part 3 is for December 9.",
+      "description": "After the break. Part 0: Q-learning on the same shop in 20 lines; it rediscovers 'top up to 3' without being told the demand odds. Parts 1 and 2: a bigger stockroom, the learning curve, and a comparison with the exact answer. A stop sign marks where tonight ends; Part 3 is for December 9.",
       "icon": "code",
       "badge": "Hands-On",
       "badgeType": "interactive",

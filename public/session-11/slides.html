@@ -225,7 +225,7 @@
     <b>Wed Dec 16</b><span><i>Presentations</i> and the individual model defense.</span>
   </div>
   <p class="take">Next week: predict, then decide, the AI copilot that writes your model, <span class="accent-gold">and a project clinic.</span></p>
-  <aside class="notes">Keep this to two minutes. The milestone is graded complete/incomplete: rough is fine, complete is required. Mention that the Session 10 notebook (tonight's Part 1 lab) is the one we use first. Tell them next week's second half is a clinic, so they should bring whatever is broken.</aside>
+  <aside class="notes">Keep this to two minutes. The milestone is graded complete/incomplete: rough is fine, complete is required. Rhythm for Part 1: a few slides, then a short burst in the Session 10 notebook, three times (Parts 1, 2 and 3). The link is on the first 'Now you do it' slide. Tell them next week's second half is a clinic, so they should bring whatever is broken.</aside>
 </section><section class="slide">
   <div class="kicker">From Watching To Steering</div>
   <h2>Session 9 was the weather report. <span class="grad">Tonight you sail.</span></h2>
@@ -312,6 +312,17 @@
   </div>
   <p class="take">γ says <b>how far ahead the business looks</b>. Rule of thumb: <span class="accent-gold">it looks about 1 ÷ (1 − γ) steps ahead.</span></p>
   <aside class="notes">Drag the slider live. At 0.95: $1 next week is about 70¢, and the business looks about 20 days ahead. Drag to 0.5: it only cares about tomorrow. Drag to 0.99: very patient. <b>γ = how far ahead the business looks.</b></aside>
+</section><section class="slide">
+  <div class="kicker">Your Turn · Notebook Part 1</div>
+  <h2>Now you do it: <span class="grad">Part 1</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">1.1</div><div class="t">Write the two tables</div><p>One per choice, plus what each state pays.<br><span class="accent-g">✅ Every row adds to 1</span></p></div>
+    <div class="step"><div class="n">1.2</div><div class="t">The one-month manager</div><p>Only looks at this month's cash.<br><span class="accent-g">✅ Gift nobody: it "costs $4"</span></p></div>
+    <div class="step"><div class="n">1.3</div><div class="t">The patience dial</div><p>What is $10 a month forever worth?<br><span class="accent-g">✅ γ = 0.9 → $100</span></p></div>
+  </div>
+  <div class="ctrl"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-10/ISOM839_Session10_MDP_Deciding_Over_Time.ipynb">Open the Colab →</a></div>
+  <p class="take">The one-month manager is <span class="accent-gold">wrong</span>. To see why, we need to look past this month. That's Bellman.</p>
+  <aside class="notes"><b>About 5 minutes.</b> Walk the room. Common question in 1.2: "so the gift is bad?" Answer: "That's what a manager who only sees this month thinks. Hold on."</aside>
 </section><section class="slide">
   <div class="kicker">Round 2 · The Big Idea Of Tonight</div>
   <h2>Put a <span class="grad">price tag</span> on every situation</h2>
@@ -404,6 +415,17 @@
   <p class="take build">Sweeps 1–2: "never gift, it costs $4." <span class="accent-gold">Sweep 3: gifting the unhappy starts to pay.</span> Looking further ahead changes the answer.</p>
   <aside class="notes">Press <b>1 sweep</b> three times, slowly. Sweep 1: "the one-month manager: never gift." Sweep 2: same. <b>Sweep 3: the unhappy column flips to gift</b> (highlighted). Then Run to the end: 151 sweeps, $73.66 and $59.02, the tags from the last slide.</aside>
 </section><section class="slide">
+  <div class="kicker">Your Turn · Notebook Part 2</div>
+  <h2>Now you do it: <span class="grad">Part 2</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">2.1</div><div class="t">One step by hand</div><p>The slide you just saw, in code.<br><span class="accent-g">✅ Leave $57.75 · Gift $59.02</span></p></div>
+    <div class="step"><div class="n">2.2</div><div class="t">Value iteration</div><p>A loop around 2.1.<br><span class="accent-g">✅ 151 sweeps · $73.66 · $59.02</span></p></div>
+    <div class="step"><div class="n">2.3</div><div class="t">Check all 4 playbooks</div><p>The brute-force way, to be sure.<br><span class="accent-g">✅ "Gift the unhappy" wins</span></p></div>
+    <div class="step"><div class="n">🔧</div><div class="t">Your turn</div><p>Change the gift's price.<br><span class="accent-g">✅ Answer flips near $0.99 and $6.26</span></p></div>
+  </div>
+  <p class="take">Then we compare <span class="accent-gold">your guess from the gift slide</span> with the math.</p>
+  <aside class="notes"><b>About 8 minutes.</b> The your-turn cell is the fun one: the answer flips near $0.99 (gift everyone) and $6.26 (gift nobody). Ask early finishers why a very cheap gift goes to happy customers too.</aside>
+</section><section class="slide">
   <div class="kicker">Who Gets The Gift? · Click To Reveal · Value Of A Happy Customer</div>
   <h2>Three playbooks, <span class="grad">one winner</span></h2>
   <div class="answers">
@@ -469,6 +491,18 @@
   <p class="take build">Sweep 1 tops up to only <b>2</b>: a third unit might not sell today. <span class="accent-gold">Look one more day ahead and it's 3: an unsold unit sells tomorrow.</span></p>
   <aside class="notes">Press <b>1 sweep</b> once: the one-day manager tops up to only 2, and the empty shelf is worth −$7.25. Press it again: top up to 3. Ask: <b>"Why did it change?"</b> An unsold unit isn't wasted; it sells tomorrow, and the manager now sees tomorrow. Then Play to the end: 292 sweeps.</aside>
 </section><section class="slide">
+  <div class="kicker">Your Turn · Notebook Part 3</div>
+  <h2>Now you do it: <span class="grad">Part 3</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">3.1</div><div class="t">Describe the shop</div><p>One dictionary of numbers.<br><span class="accent-g">✅ Demand odds add to 1</span></p></div>
+    <div class="step"><div class="n">3.2</div><div class="t">One day</div><p>The slide you just saw.<br><span class="accent-g">✅ Reward $14, tomorrow 0</span></p></div>
+    <div class="step"><div class="n">3.3</div><div class="t">Value iteration</div><p>Same loop as Part 2, bigger table.<br><span class="accent-g">✅ 292 sweeps + the playbook</span></p></div>
+    <div class="step"><div class="n">3.4</div><div class="t">The vote answer</div><p>Score every order at 1 unit.<br><span class="accent-g">✅ Best order: 2 · $56.00</span></p></div>
+    <div class="step"><div class="n">3.5</div><div class="t">Watch it run</div><p>A month in the shop, day by day.<br><span class="accent-g">✅ Zero customers turned away</span></p></div>
+  </div>
+  <p class="take">Shift + Enter, top to bottom. <span class="accent-gold">If your output matches the ✅ box, move on.</span></p>
+  <aside class="notes"><b>About 8 minutes.</b> 3.4 answers the vote; let them discover it before the next slide. 3.5 shows why 'order the average' fails: on busy days you run out.</aside>
+</section><section class="slide">
   <div class="kicker">Vote Answer · The Scoreboard At 1 Unit · Click To Reveal</div>
   <h2>Every order gets a score. <span class="grad">Order 2 wins.</span></h2>
   <div class="scores" id="qScores"></div>
@@ -506,20 +540,6 @@
   </div>
   <aside class="notes">Do the three experiments from the next slide <b>live</b>: (1) penalty 15 → 40: nothing moves; (2) truck fee to $5: the wait-then-fill pattern from the game; (3) Busy + holding $4, then penalty 15 → 40: top-up moves 4 → 5. Then Back to tonight's shop.</aside>
 </section><section class="slide">
-  <div class="kicker">Now Do It · Lab 1 · 15 Minutes</div>
-  <h2>Your turn: <span class="grad">write the playbook in code</span></h2>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><div class="t">Part 1</div><p>The gift problem: five words, one table per choice, the patience dial.</p></div>
-    <div class="step"><div class="n">2</div><div class="t">Part 2</div><p>Value iteration: watch the price tags climb and the answer flip at sweep 3.</p></div>
-    <div class="step"><div class="n">3</div><div class="t">Part 3</div><p>Run the shop. Your code should print the playbook <b>top up to 3</b>.</p></div>
-    <div class="step"><div class="n">4</div><div class="t">If you have time</div><p>Part 4: turn one knob (the truck fee or the penalty). Did the playbook move?</p></div>
-  </div>
-  <div class="ctrl"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-10/ISOM839_Session10_MDP_Deciding_Over_Time.ipynb">Open the Colab →</a></div>
-  <p class="sub">This is the Session 10 notebook. Press Shift + Enter on each cell; every cell has a "what you should see" check. Stop at Part 4 if time runs out.</p>
-  <aside class="notes">Fifteen minutes. Parts 1 and 2 are the gift problem from the first half of the slides; Part 3 is the shop. Expected: the gift problem's answer flips at sweep 3 and settles after 151 sweeps; the shop takes 292 sweeps and prints the playbook 3, 2, 1, 0, … (top up to 3), with order 2 at 1 unit scoring $56.00. Part 4 is optional tonight. Students who chose Homework #7 Option A will recognize this notebook.</aside>
-</section>
-
-<section class="slide">
   <div class="kicker">Break · 10 Minutes</div>
   <h1>☕ <span class="grad">Back at 8:55</span></h1>
   <p class="take">Chew on this: the playbook needed the demand odds (25% each). <span class="accent-gold">A new manager is never told the odds. Could a machine still find "top up to 3"?</span></p>
@@ -605,7 +625,7 @@
   <p class="sub build">Or they learn across millions of products at once, where every day brings millions of lessons. Research teams at Amazon and Alibaba have published inventory systems built this way (papers on the Session 12 page).</p>
   <aside class="notes">50,000 days ÷ 365 = 137 years. This is the most important practical fact about reinforcement learning: it is hungry for experience. That is why it wins in games and simulators (unlimited free practice) and in very high-volume operations, and why it is the wrong tool for a decision you make once. The 52 cents comes from the exact scores at an empty shelf: order 3 = $48.00, order 4 = $47.48.</aside>
 </section><section class="slide">
-  <div class="kicker">Now Do It · Lab 2 · 25 Minutes</div>
+  <div class="kicker">Now Do It · Notebook 2 · 25 Minutes</div>
   <h2>Teach an agent <span class="grad">to run a stockroom</span></h2>
   <div class="steps">
     <div class="step"><div class="n">1</div><div class="t">Part 0</div><p>Tonight's shop in 20 lines of Python. Does it find "top up to 3"?</p></div>
@@ -614,7 +634,7 @@
     <div class="step"><div class="n">4</div><div class="t">Stress test</div><p>Make storage 4 times dearer and retrain. What does it do differently?</p></div>
   </div>
   <div class="ctrl"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-12/ISOM839_Session12_RL_and_the_AI_Frontier.ipynb">Open the Colab →</a></div>
-  <p class="sub">Stop after Part 2. Part 3 (the AI copilot that writes a model with two bugs) is next week.</p>
+  <p class="sub">Stop at the 🛑 sign after Part 2. Part 3 (the AI copilot that writes a model with two bugs) is next week.</p>
   <aside class="notes">Part 0 is the slide demo as 20 lines of Python: expect the playbook 3, 2, 1, 0… and a score near $55.76. Its 'your turn' cell shows that 100 and 1,000 days are not enough, and that by 5,000 days the first four shelf levels are right. Parts 1 and 2 use a shelf of 20 with busier demand; training takes well under a minute. Expect about 7 units ordered at an empty shelf, falling to 0 near a shelf of 7: close to the exact answer, not identical. The stress test (storage at $4) makes it order less everywhere. Stop them before Part 3: that is next week.</aside>
 </section><section class="slide">
   <div class="kicker">Which Tool, When · Click To Reveal</div>
