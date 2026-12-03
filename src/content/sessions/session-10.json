@@ -1,68 +1,43 @@
 {
   "number": 10,
   "slug": "session-10",
-  "title": "Markov Decision Processes: Deciding Over Time",
-  "subtitle": "Last session's chains told us what happens. Tonight we take the wheel: states, actions, rewards, and policies. The Bellman equation, value iteration, and a tiny shop whose ordering playbook your code writes on its own.",
+  "title": "Deep Learning Studio: One Recipe, Five Senses",
+  "subtitle": "How a neural network learns (guess, measure the miss, nudge the knobs, repeat), and five models you can build yourself: classification, regression, pictures, music and video.",
   "duration": "140 Minutes",
-  "icon": "clock",
+  "icon": "brain",
   "tags": [
-    "MDPs",
-    "Dynamic Programming",
-    "Sequential Decisions"
+    "Deep Learning",
+    "Neural Networks",
+    "Hands-On"
   ],
   "objectives": [
     {
-      "title": "Extend Markov chains with actions and rewards",
-      "description": "Move from passive prediction (what will happen) to active control (what should we DO): define states, actions, transition probabilities that depend on your choices, and rewards that make some futures worth more than others."
+      "title": "Explain how a neural network learns",
+      "description": "One neuron is a weighted checklist. A network is many neurons in layers. Training is one loop: guess, measure the miss, nudge the knobs, repeat."
     },
     {
-      "title": "Build intuition for the Bellman equation",
-      "description": "Understand the recursive heart of sequential decision-making: the value of a state equals the best immediate reward plus the discounted value of where you land next. One equation that powers inventory systems, AlphaGo, and every RL algorithm."
+      "title": "Build a model for five kinds of data",
+      "description": "Use the same recipe for a table of customers (classification), daily sales (regression), pictures, music and video, in five short Colab notebooks."
     },
     {
-      "title": "Implement value iteration in numpy",
-      "description": "Turn the Bellman equation into a working algorithm: iterate values until they converge, extract the optimal policy, and verify it makes business sense on a small inventory problem."
+      "title": "Train for the business, not only for accuracy",
+      "description": "Measure the miss in dollars instead of units, and use a confidence cutoff to decide when the model answers and when a person should."
     },
     {
-      "title": "Connect OR to reinforcement learning",
-      "description": "Use Warren Powell's 'four classes of policies' framework to see MDPs, stochastic programming, and modern RL as one unified field of sequential decisions — so you can talk to both the operations team and the ML team."
+      "title": "Know when deep learning is the right tool",
+      "description": "On tables, tree models and tabular foundation models such as TabICL are often the best first try. Deep learning earns its place on pictures, sound, video and text."
     }
   ],
   "agenda": [
     {
-      "time": "7:40 PM - 7:50 PM",
-      "title": "From Watching to Steering",
-      "duration": "10 minutes",
-      "description": "Session 9 was the weather report; tonight you sail. Housekeeping, then the same decision businesses make again and again: a situation, a choice, an uncertain tomorrow, and money on the line. Chat vote: a tiny shop has 1 unit on the shelf and the truck is here. How many do you order?",
+      "time": "7:40 PM - 8:40 PM",
+      "title": "How a Neural Network Learns",
+      "duration": "60 minutes",
+      "description": "The Studio deck: one neuron as a weighted checklist, layers, and the four-step training loop, with a live neuron playground. Then the question of the moment: is deep learning still relevant when tabular foundation models exist?",
       "bulletPoints": [
-        "Housekeeping: Homework #6 in tonight, no class Nov 25, Homework #7 (pick one) due Dec 2, milestone Dec 9",
-        "Sequential decisions everywhere: reorders, airline seats, ride-share drivers, retention discounts, watch-and-wait medicine",
-        "Chat vote: 1 unit on the shelf, order 0, 2, 4 or 5? Your code answers it in Part 3"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "7:50 PM - 8:10 PM",
-      "title": "Round 1: Five Words & Notebook Part 1",
-      "duration": "20 minutes",
-      "description": "State, action, chance, reward, policy, plus the patience dial γ. A chain has one transition table; a decision has one table per choice. The gift problem: should a $4 gift go to every customer, none, or only the unhappy ones?",
-      "bulletPoints": [
-        "A policy is a GPS, not printed directions: a best move for every state",
-        "Discounting: γ = 0.95 means a business looks about 1 ÷ (1 − γ) = 20 steps ahead",
-        "Notebook Part 1: write the gift problem down; the one-month manager never sends a gift"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "8:10 PM - 8:40 PM",
-      "title": "Round 2: The Bellman Equation & Value Iteration (Notebook Part 2)",
-      "duration": "30 minutes",
-      "description": "Plan backward: the fastest drive to New York starts at New York. The Bellman equation in plain English, one step by hand, then value iteration live on the slides: each sweep looks one month further, and at sweep 3 gifting the unhappy starts to pay.",
-      "bulletPoints": [
-        "V(state) = best over choices [ reward now + γ × average V(next state) ]",
-        "By hand: gifting an unhappy customer loses $4 today and wins about $1.27 overall",
-        "Why not brute force? The shop has 5,598,720 playbooks; value iteration needs about 300 sweeps",
-        "Notebook Part 2: value iteration converges in 151 sweeps; checking all 4 playbooks confirms 'gift the unhappy' ($73.66)"
+        "Slides: One Recipe, Five Senses",
+        "One recipe: guess, measure the miss, nudge the knobs, repeat",
+        "Where deep learning wins, and where trees or TabICL are the better first try"
       ],
       "isBreak": false
     },
@@ -70,91 +45,46 @@
       "time": "8:40 PM - 8:50 PM",
       "title": "Break",
       "duration": "10 minutes",
-      "description": "Stretch and refuel. You're about to teach a computer to run a shop.",
+      "description": "Stretch and refuel.",
       "bulletPoints": [],
       "isBreak": true
     },
     {
-      "time": "8:50 PM - 9:15 PM",
-      "title": "Round 3 Lab: Run the Shop (Notebook Part 3)",
-      "duration": "25 minutes",
-      "description": "The classic inventory MDP. Each morning the shop decides how many units to order, customers arrive at random, sales earn money, and turned-away customers cost goodwill. Build it, run value iteration, read the playbook, and score every order to answer the class vote.",
+      "time": "8:50 PM - 10:00 PM",
+      "title": "The Studio: Build It Yourself",
+      "duration": "70 minutes",
+      "description": "Five Colab notebooks, one recipe. Each takes about 20 minutes, runs with Shift + Enter, and has a 'what you should see' check after every cell.",
       "bulletPoints": [
-        "State 0–10 units, order 0–5, 0–3 customers a day, +$10 a sale, −$8 a unit bought, −$15 per customer turned away, γ = 0.95",
-        "Value iteration converges in 292 sweeps; the playbook is 'top up to 3', an order-up-to (base-stock) rule nobody told the code",
-        "Vote answer: at 1 unit, order 2 ($56.00), scored with Q(state, action)",
-        "A simulated month: the playbook turns no one away; 'order the average' runs out on busy days"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "9:15 PM - 9:38 PM",
-      "title": "Round 4: Turn the Knobs (Notebook Part 4)",
-      "duration": "23 minutes",
-      "description": "A live slider runs value iteration on the slide. Which costs move the playbook? The penalty alone doesn't (a cost only moves the line when it's in a tug-of-war); a $5 truck fee produces 'wait, then fill the truck', the (s, S) pattern; busy days plus a holding cost make the penalty matter.",
-      "bulletPoints": [
-        "Penalty $15 → $40: nothing moves, like a shadow price of zero on a slack constraint",
-        "Truck fee $5: order 5 when the shelf is at 2 or fewer; trucks per week 5.25 → 2.10, profit per day −$0.75 → +$1.50 (read from the steady state, Session 9's tool)",
-        "Busy days and a $4 holding cost: penalty $15 tops up to 4, penalty $40 to 5",
-        "The patience dial: γ = 0.8 vs 0.99 takes 68 vs 1,485 sweeps, same playbook"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "9:38 PM - 9:48 PM",
-      "title": "Powell's Map: Four Classes of Policies",
-      "duration": "10 minutes",
-      "description": "Warren Powell's framework sorts every method for sequential decisions into four kinds: rules of thumb, plans with a buffer, value functions, and lookahead. Tonight is a value function approximation; deep RL is the same idea when the table gets too big.",
-      "bulletPoints": [
-        "PFA (a rule of thumb), CFA (an optimization plan with a buffer), VFA (tonight's V(state)), DLA (think a few moves ahead)",
-        "AlphaGo mixed a learned value of each board (VFA) with look-ahead search (DLA)",
-        "The curse of dimensionality: 10 products already need 25.9 billion states, so we learn V instead of storing it"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "9:48 PM - 10:00 PM",
-      "title": "Homework #7 Option A, Wrap-Up & Schedule Note",
-      "duration": "12 minutes",
-      "description": "Homework #7 Option A walk-through: a new shop where shelf space costs money. Tonight's words in plain English. No class next Wednesday, November 25 (Thanksgiving); we meet again on December 2.",
-      "bulletPoints": [
-        "Homework #7: pick Option A (inventory MDP with holding costs) or the Session 8 pricing curve, due December 2",
-        "NO CLASS NOV 25 — Thanksgiving. Next class: Wednesday, December 2",
-        "Preview: 'Predict, Then Decide' — feeding machine-learning forecasts into the optimization models you now command"
+        "Classification: which subscribers will leave?",
+        "Regression: how many croissants to bake, trained on dollars",
+        "Pictures: a confidence cutoff, and borrowed 'pretrained eyes'",
+        "Music: turn sound into a picture, then listen",
+        "Video: a door camera that needs to see motion"
       ],
       "isBreak": false
     }
   ],
   "resources": [
     {
-      "title": "Session 10 Slide Deck",
-      "url": "/session-10/slides.html",
-      "description": "Tonight's presentation, built as see it, then do it: five words for decisions over time, a patience dial for γ, the gift problem, the big idea of price tags on situations, planning backward on a road trip, the Bellman equation in plain English, value iteration running sweep by sweep on the slide, the shop's price tags filling in, the class-vote scoreboard, a beat-the-playbook class game, a live knobs panel that re-solves the shop as you drag, Powell's four classes of policies, and a five-step recipe for your own MDP. Arrow keys to navigate, F for fullscreen, N for presenter notes.",
+      "title": "Deep Learning Studio — One Recipe, Five Senses",
+      "url": "/deep-learning-studio",
+      "description": "The hub for this session: the slides and all five Colab notebooks (classification, regression, pictures, music, video), with a checklist to tick off each one you build.",
+      "icon": "brain",
+      "badge": "Studio",
+      "badgeType": "interactive",
+      "linkText": "Open the Studio"
+    },
+    {
+      "title": "Studio Slides — One Recipe, Five Senses",
+      "url": "/deep-learning-studio/slides.html",
+      "description": "16 slides with a live neuron playground: what one neuron does, how layers stack, the four-step training loop, and how the same recipe handles tables, pictures, sound and video.",
       "icon": "presentation",
       "badge": "Slides",
       "badgeType": "interactive",
       "linkText": "Open slides"
     },
     {
-      "title": "You Take the Wheel: MDPs — Colab Notebook",
-      "url": "https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-10/ISOM839_Session10_MDP_Deciding_Over_Time.ipynb",
-      "description": "Plain-language notebook in four parts that match the slides: the gift problem as data, price tags and value iteration (with plots and a brute-force check of every playbook), the shop lab that writes the order-up-to playbook and answers the class vote, and the knobs (penalty, truck fee, holding cost, γ). Every code cell ends with a 'What you should see' check. A bonus solve_mdp() tool for final projects, and the Homework #7 Option A scaffold at the bottom.",
-      "icon": "code",
-      "badge": "Hands-On",
-      "badgeType": "interactive",
-      "linkText": "Open in Colab"
-    },
-    {
-      "title": "MDPs on One Page — Cheat Sheet",
-      "url": "/session-10/cheatsheet.html",
-      "description": "Everything from tonight on one printable page: the five words, price tags and the Bellman equation, value iteration in pseudocode, the patience dial, which costs move the playbook, Powell's four policy classes, a five-step recipe for your own MDP, and the common mistakes. Print it or save it as a PDF.",
-      "icon": "file-text",
-      "badge": "Keep It",
-      "badgeType": "reference",
-      "linkText": "Open the cheat sheet"
-    },
-    {
-      "title": "Bonus Slides — Is Deep Learning Still Relevant?",
+      "title": "Slides — Is Deep Learning Still Relevant?",
       "url": "/session-10/bonus-deep-learning.html",
       "description": "A 12-slide bonus in plain English: why trees ruled business tables, how tabular foundation models like TabICL and TabPFN predict without training (the dataset is the prompt), what their makers claim, the twist that they are deep learning, the three floors of deep learning today, six reasons it still matters, and a 'which tool when' guide for your project. Press N for notes.",
       "icon": "presentation",
@@ -163,7 +93,7 @@
       "linkText": "Open bonus slides"
     },
     {
-      "title": "Bonus Colab — The Great Tabular Race",
+      "title": "Colab — The Great Tabular Race",
       "url": "https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-10/ISOM839_Session10_Bonus_Deep_Learning_Race.ipynb",
       "description": "Race logistic regression, XGBoost, a neural network and the TabICL foundation model on 25,000 synthetic subscribers, test whether the foundation model is 'cheating' by shuffling the answers, and watch who wins as the data grows. Then back to tonight: a small neural network learns the price tags of a two-product shop from just 20 of its 121 situations, and its playbook matches the best one in 97% of them. About 25 minutes; a T4 GPU runtime makes it faster.",
       "icon": "code",
@@ -172,7 +102,7 @@
       "linkText": "Open in Colab"
     },
     {
-      "title": "Bonus Slides — Transformers and TabICL, in Plain English",
+      "title": "Slides — Transformers and TabICL, in Plain English",
       "url": "/deep-learning-studio/transformers-tabicl.html",
       "description": "17 slides in two parts. Part 1: what a transformer is, why we needed it, how attention works (a question, a name tag and a message), and four things a manager can use. Part 2: how TabICL is built in three stages (columns, rows, examples), how it was pretrained on made-up tables, and when to use it. Four live demos. Press N for notes.",
       "icon": "presentation",
@@ -181,94 +111,58 @@
       "linkText": "Open slides"
     },
     {
-      "title": "Bonus Colab — Attention by Hand, and a Baby TabICL",
+      "title": "Colab — Attention by Hand, and a Baby TabICL",
       "url": "https://colab.research.google.com/github/harslan/isom-839/blob/master/public/deep-learning-studio/DL_Studio_Go_Deeper_Attention_and_Baby_TabICL.ipynb",
       "description": "The hands-on partner of the Transformers and TabICL slides. Part 1: compute attention in six lines (multiply, add, share out). Part 2: train a tiny transformer on 20,000 made-up tables, freeze it, and hand it tables it has never seen, including real wine data. You also find the one shape where it loses, and why. About 20 minutes.",
       "icon": "code",
       "badge": "Bonus",
       "badgeType": "code",
       "linkText": "Open in Colab"
-    },
-    {
-      "title": "Powell: Sequential Decision Analytics and Modeling (Free Book)",
-      "url": "https://castle.princeton.edu/sdamodeling/",
-      "description": "Warren Powell's free online book unifying OR, dynamic programming, and reinforcement learning under one framework. Chapter 1 alone will change how you see every 'AI decision-making' headline.",
-      "icon": "download",
-      "badge": "Free Book",
-      "badgeType": "reference",
-      "linkText": "Read it free"
-    },
-    {
-      "title": "Grid World MDP Visualization",
-      "url": "https://cs.stanford.edu/people/karpathy/reinforcejs/gridworld_dp.html",
-      "description": "Karpathy's interactive grid-world: click through value iteration sweep by sweep and literally watch values propagate backward from rewards. The single best way to make the Bellman equation click.",
-      "icon": "play-circle",
-      "badge": "Must Try",
-      "badgeType": "interactive",
-      "linkText": "Run value iteration live"
-    },
-    {
-      "title": "Sutton & Barto: Reinforcement Learning, Ch. 3-4 (Free)",
-      "url": "http://incompleteideas.net/book/the-book-2nd.html",
-      "description": "The canonical RL textbook, free online. Chapters 3 and 4 cover exactly tonight's material — finite MDPs and dynamic programming — and show you the notation the ML world uses for the same ideas.",
-      "icon": "file-text",
-      "badge": "Deep Dive",
-      "badgeType": "reference",
-      "linkText": "Open the book"
-    },
-    {
-      "title": "Yield Management: Pricing Seats Over Three Periods",
-      "url": "https://colab.research.google.com/github/Gurobi/modeling-examples/blob/master/yield_management/yield_management.ipynb",
-      "description": "An airline sets prices for three booking periods without knowing future demand, then re-plans after each. Decisions over time under uncertainty — the same idea as tonight's MDP, built as a stochastic program. Needs your free Gurobi academic license; it is too large for the pip trial license. From Gurobi's modeling examples (Apache 2.0).",
-      "icon": "trending-up",
-      "badge": "Extra Practice",
-      "badgeType": "reference",
-      "linkText": "Open in Colab"
     }
   ],
   "activities": [
     {
       "number": 1,
-      "icon": "box",
-      "title": "Teach a Computer to Run a Shop",
-      "description": "Implement value iteration on a small inventory MDP: a shop with limited shelf space, random daily customers, a purchase cost, and a goodwill penalty for turning customers away. Converge the values, extract the ordering playbook, and discover that your code independently found a classic rule of inventory theory. Then turn the knobs and see which costs actually move it.",
+      "icon": "brain",
+      "title": "Build Your First Neural Network",
+      "description": "Studio notebook 1: predict which subscribers will leave. Start with one neuron, then a small network, and score both against the best possible answer.",
       "steps": [
         {
-          "title": "Describe the shop",
-          "description": "States: 0–10 units on the shelf. Actions: order 0–5 units, arriving right away (no overfilling the shelf). Customers: 0, 1, 2 or 3 a day, equally likely. Money: +$10 per sale, −$8 per unit bought, −$15 per customer turned away. γ = 0.95."
+          "title": "Open Studio notebook 1",
+          "description": "From the Deep Learning Studio page, open the classification notebook in Colab and run the setup cell."
         },
         {
-          "title": "Write the Bellman update",
-          "description": "For each shelf level and each order, average over the number of customers: today's money plus γ times the value of tomorrow's shelf. Keep the best order."
+          "title": "One neuron first",
+          "description": "Train a single neuron (a weighted checklist) and note how well it ranks customers."
         },
         {
-          "title": "Iterate to convergence",
-          "description": "Sweep all shelf levels until the largest value change drops below 1e-6 (292 sweeps). Score every order at 1 unit to answer the class vote."
+          "title": "Then a small network",
+          "description": "Add a hidden layer, train again, and compare with the one-neuron model."
         },
         {
-          "title": "Read the playbook, then turn the knobs",
-          "description": "The playbook is 'top up to 3'. Raise the penalty to $40 (nothing moves — why?), add a $5 truck fee (wait, then fill the truck), and try busy days with a $4 holding cost (now the penalty matters)."
+          "title": "Turn the scores into money",
+          "description": "Pick who gets the retention offer and count the dollars, then move on to notebooks 2 to 5."
         }
       ],
       "codeBlock": {
         "language": "python",
-        "code": "import numpy as np\n\nshop = dict(shelf=10, max_order=5, demand=[0, 1, 2, 3], prob=[0.25] * 4,\n            price=10, cost=8, penalty=15, gamma=0.95, hold=0, fee=0)\n\ndef one_day(shop, stock, order, customers):\n    on_shelf = stock + order\n    sold = min(on_shelf, customers)\n    left = on_shelf - sold\n    money = (shop['price'] * sold - shop['cost'] * order\n             - shop['penalty'] * (customers - sold) - shop['hold'] * left\n             - (shop['fee'] if order > 0 else 0))\n    return money, left\n\ndef value_iteration(shop, tol=1e-6, **changes):\n    shop = {**shop, **changes}               # e.g. value_iteration(shop, fee=5)\n    V = np.zeros(shop['shelf'] + 1)\n    for sweep in range(1, 100_000):\n        V_new, policy = np.zeros_like(V), np.zeros(len(V), dtype=int)\n        for s in range(len(V)):\n            q = [sum(p * (m + shop['gamma'] * V[left])\n                     for d, p in zip(shop['demand'], shop['prob'])\n                     for m, left in [one_day(shop, s, a, d)])\n                 for a in range(min(shop['max_order'], shop['shelf'] - s) + 1)]\n            V_new[s], policy[s] = max(q), int(np.argmax(q))\n        if np.max(np.abs(V_new - V)) < tol:\n            return V_new, policy, sweep\n        V = V_new\n\nV, policy, sweeps = value_iteration(shop)\nprint(f\"Converged in {sweeps} sweeps\")          # 292\nprint(\"Order at shelf 0..10:\", policy.tolist())  # [3, 2, 1, 0, 0, ...]"
+        "code": "# the shape of every model in the Studio: stack layers, pick what to punish, fit\nmodel = keras.Sequential([\n    layers.Dense(16, activation='relu'),\n    layers.Dense(1, activation='sigmoid'),\n])\nmodel.compile(optimizer='adam', loss='binary_crossentropy')\nmodel.fit(X_train, y_train, epochs=20)"
       },
-      "discussionNote": "Your playbook tops the shelf up to 3, the busiest possible day, so no customer is ever turned away. Inventory theorists call this an order-up-to (base-stock) rule; your code found it from five numbers. Now the manager's question: add a $5 delivery fee per truck and re-run. The playbook becomes 'wait until 2 or fewer, then order a full truck', the (s, S) pattern Herbert Scarf proved optimal in 1960. Shelves look fuller (3.5 units at night instead of 1.5) and the CFO frowns. How do you explain it? Trucks per week drop from 5.25 to 2.10 and profit goes from −$0.75 to +$1.50 a day, about $820 a year."
+      "discussionNote": "Which decision in your organization depends on pictures, sound, video or free text, where a table-based model cannot help?"
     }
   ],
   "takeaways": [
     {
       "icon": "brain",
-      "text": "An MDP = a Markov chain plus actions and rewards. The solution is not a single decision but a policy — a complete state-to-action playbook — and the Bellman equation defines it recursively: best now plus discounted best later."
+      "text": "Every neural network learns the same way: guess, measure the miss, nudge the knobs, repeat."
     },
     {
       "icon": "wrench",
-      "text": "Value iteration is dynamic programming you can write in about 30 lines of numpy: sweep the Bellman update until values converge, take the best action, and the optimal policy falls out. For the shop it rediscovers the classic order-up-to rule on its own, and a truck fee turns it into the (s, S) rule."
+      "text": "A network learns what you punish it for. Measure the miss in dollars when dollars are what matter."
     },
     {
       "icon": "network",
-      "text": "Powell's four classes of policies unify OR and reinforcement learning: deep RL is approximate dynamic programming at scale. When someone says 'we use AI to make decisions,' you now know which of the four policy classes to ask about."
+      "text": "On tables, try trees or a tabular foundation model first. Deep learning earns its place on pictures, sound, video and text."
     }
   ],
   "homework": [
@@ -280,11 +174,11 @@
   ],
   "nextSession": {
     "title": "Deciding Over Time, and a Machine That Learns the Playbook",
-    "description": "December 2 (no class Nov 25 — Thanksgiving). The two halves of analytics finally meet: machine-learning forecasts feeding optimization models. Predict demand, then optimize inventory; predict churn, then optimize retention spend — the predict-then-decide pipeline that runs modern operations.",
+    "description": "December 2 (no class Nov 25, Thanksgiving). Markov decision processes: put a price tag on every situation and let the math write the playbook. Then Q-learning finds the same playbook by trial and error.",
     "tags": [
-      "Deep Learning",
-      "Predict-then-Optimize",
-      "Pipelines"
+      "MDPs",
+      "Value Iteration",
+      "Q-Learning"
     ],
     "slug": "session-11"
   }

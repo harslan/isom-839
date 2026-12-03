@@ -215,12 +215,12 @@
     }
   ],
   "nextSession": {
-    "title": "Markov Decision Processes: Deciding Over Time",
-    "description": "We meet next on November 18 (no class Nov 11, Veterans Day). Chains tell you what will happen; MDPs tell you what to DO about it. States, actions, rewards, the Bellman equation, and value iteration, with inventory management as the classic playground.",
+    "title": "Deep Learning Studio: One Recipe, Five Senses",
+    "description": "We meet next on November 18 (no class Nov 11, Veterans Day). A change of pace: the Deep Learning Studio. How a neural network learns, and five models you build yourself. Markov decision processes follow on December 2.",
     "tags": [
-      "MDPs",
-      "Dynamic Programming",
-      "Sequential Decisions"
+      "Deep Learning",
+      "Neural Networks",
+      "Hands-On"
     ],
     "slug": "session-10"
   }

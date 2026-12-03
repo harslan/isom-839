@@ -177,6 +177,42 @@
       "badge": "Code",
       "badgeType": "code",
       "linkText": "Browse notebooks"
+    },
+    {
+      "title": "Powell: Sequential Decision Analytics and Modeling (Free Book)",
+      "url": "https://castle.princeton.edu/sdamodeling/",
+      "description": "Warren Powell's free online book unifying OR, dynamic programming, and reinforcement learning under one framework. Chapter 1 alone will change how you see every 'AI decision-making' headline.",
+      "icon": "download",
+      "badge": "Free Book",
+      "badgeType": "reference",
+      "linkText": "Read it free"
+    },
+    {
+      "title": "Grid World MDP Visualization",
+      "url": "https://cs.stanford.edu/people/karpathy/reinforcejs/gridworld_dp.html",
+      "description": "Karpathy's interactive grid-world: click through value iteration sweep by sweep and literally watch values propagate backward from rewards. The single best way to make the Bellman equation click.",
+      "icon": "play-circle",
+      "badge": "Must Try",
+      "badgeType": "interactive",
+      "linkText": "Run value iteration live"
+    },
+    {
+      "title": "Sutton & Barto: Reinforcement Learning, Ch. 3-4 (Free)",
+      "url": "http://incompleteideas.net/book/the-book-2nd.html",
+      "description": "The canonical RL textbook, free online. Chapters 3 and 4 cover exactly tonight's material — finite MDPs and dynamic programming — and show you the notation the ML world uses for the same ideas.",
+      "icon": "file-text",
+      "badge": "Deep Dive",
+      "badgeType": "reference",
+      "linkText": "Open the book"
+    },
+    {
+      "title": "Yield Management: Pricing Seats Over Three Periods",
+      "url": "https://colab.research.google.com/github/Gurobi/modeling-examples/blob/master/yield_management/yield_management.ipynb",
+      "description": "An airline sets prices for three booking periods without knowing future demand, then re-plans after each. Decisions over time under uncertainty — the same idea as tonight's MDP, built as a stochastic program. Needs your free Gurobi academic license; it is too large for the pip trial license. From Gurobi's modeling examples (Apache 2.0).",
+      "icon": "trending-up",
+      "badge": "Extra Practice",
+      "badgeType": "reference",
+      "linkText": "Open in Colab"
     }
   ],
   "activities": [
@@ -213,7 +249,7 @@
       "number": 2,
       "icon": "bot",
       "title": "Learn by Doing: Q-Learning Finds the Playbook",
-      "description": "The same shop as Lab 1 (buy at $8, sell at $10, $15 for a customer you can't serve), but the agent is never told that demand is 0 to 3 with equal odds. It keeps a table of scores, tries orders, watches the profit, and nudges its scores toward what it sees.",
+      "description": "The same shop as Notebook 1 (buy at $8, sell at $10, $15 for a customer you can't serve), but the agent is never told that demand is 0 to 3 with equal odds. It keeps a table of scores, tries orders, watches the profit, and nudges its scores toward what it sees.",
       "steps": [
         {
           "title": "Run the shop with the odds hidden",
