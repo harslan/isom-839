@@ -127,7 +127,7 @@
     {
       "title": "Tonight's Slides — Deciding Over Time, and a Machine That Learns the Playbook",
       "url": "/session-11/slides.html",
-      "description": "36 slides in two parts with presenter notes (press N). Part 1: five words, the gift problem, the patience dial, the Bellman equation by hand, live value iteration, the shop's price tags and its playbook, live knobs. Part 2: Q-learning on the same shop, live, with the demand odds hidden.",
+      "description": "37 slides in two parts with presenter notes (press N). Opens with a one-slide map of the whole course. Part 1: five words, the gift problem, the patience dial, the Bellman equation by hand, live value iteration, the shop's price tags and its playbook, live knobs. Part 2: Q-learning on the same shop, live, with the demand odds hidden.",
       "icon": "presentation",
       "badge": "Slides",
       "badgeType": "interactive",
