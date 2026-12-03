@@ -152,6 +152,15 @@
       "linkText": "Open in Colab"
     },
     {
+      "title": "MDPs on One Page — Cheat Sheet",
+      "url": "/session-10/cheatsheet.html",
+      "description": "A printable one-page summary of tonight's first half: the five words, the Bellman equation in plain English, value iteration, the shop and its playbook, and which knobs move it.",
+      "icon": "file-text",
+      "badge": "Cheat Sheet",
+      "badgeType": "reference",
+      "linkText": "Open the cheat sheet"
+    },
+    {
       "title": "Deep Learning Studio — One Recipe, Five Senses",
       "url": "/deep-learning-studio",
       "description": "Build five neural networks in Colab with the same five steps (numbers, shape, train, test, decide): a churn classifier, a croissant-demand forecaster trained on dollars, a clothing-photo sorter with borrowed pretrained eyes, an instrument listener that turns sound into a picture, and a door-camera video model. Includes a 16-slide explainer with a live neuron playground. About 20 minutes per notebook; press Shift + Enter and watch each one learn.",
