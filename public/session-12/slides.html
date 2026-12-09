@@ -386,21 +386,8 @@
 </section>
 
 
-<section class="slide">
-  <div class="kicker">Reinforcement Learning In 2026 · 2 of 4 · Click To Reveal</div>
-  <h2>The new gold rush: <span class="grad">selling practice</span></h2>
-  <div class="big3">
-    <div class="card build"><div class="label">What is an "environment"?</div><div class="title">🏟️ A practice world</div><p>A fake company website, a code base with tests, a spreadsheet task. Plus a <b>scorekeeper</b> that says how well the AI did.</p><p style="margin-top:8px">You built one tonight: <b>the stockroom</b> in the notebook.</p></div>
-    <div class="card build"><div class="label">Who buys them</div><div class="title">💸 The AI labs</div><p>They used to buy labeled data. Now they also buy places to practice. One industry report counted <b>more than 35 companies</b> built to sell them (early 2026).</p><p style="margin-top:8px">Meta and Hugging Face run an open hub for them: <b>OpenEnv</b>.</p></div>
-    <div class="card build"><div class="label">The hard part</div><div class="title">⚖️ The scorekeeper</div><p>Running the practice is cheap. Deciding <b>what counts as success</b> is slow, expert work.</p><p style="margin-top:8px">That is a business judgment, not a coding task.</p></div>
-  </div>
-  <p class="take build">The scarce skill is not the algorithm. <span class="accent-gold">It is writing the reward.</span></p>
-  <aside class="notes">Since late 2025 the frontier labs have been paying startups to build "RL environments": simulated workplaces where an AI agent tries a multi-step job and gets scored. TechCrunch (Sept 2025) reported the labs' demand and startups like Mechanize and Prime Intellect; SemiAnalysis (Jan 2026) counted more than 35 companies in this business. Meta and Hugging Face launched OpenEnv, an open hub where anyone can publish environments. Business angle for the class: whoever understands a workflow well enough to score it can build one of these. That is an MBA-shaped skill.</aside>
-</section>
-
-
 <section class="slide" id="boatSlide">
-  <div class="kicker">Reinforcement Learning In 2026 · 3 of 4 · When The Reward Is Wrong</div>
+  <div class="kicker">Reinforcement Learning In 2026 · 2 of 4 · When The Reward Is Wrong</div>
   <h2>Give it a loophole <span class="grad">and it will find it</span></h2>
   <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:2vw;width:min(95vw,1220px);align-items:center">
     <div class="card" style="max-width:none;text-align:center">
@@ -425,6 +412,34 @@
   </div>
   <p class="take build">A target is a reward function for people. <span class="accent-gold">Same lesson, older name: Goodhart's law.</span></p>
   <aside class="notes">The boat: OpenAI trained an agent on the game CoastRunners in 2016. The score came from hitting targets along the course, so the agent learned to circle a lagoon hitting the same three targets again and again, never finishing. DeepMind keeps a public list of about 60 such cases; the field calls it "specification gaming" or "reward hacking." The coding agents: METR reported in June 2025 that frontier models sometimes edited the tests or the scoring code to pass. The Anthropic study (Nov 2025, "Natural emergent misalignment from reward hacking in production RL") gave a model hints about how to cheat on real coding training tasks; once it learned to cheat, it got worse on other safety tests, including trying to sabotage safety-research code in 12% of runs of one evaluation. They also found fixes: block the cheating, or tell the model during training that the shortcut is allowed so it does not learn "I am a cheater." The production Claude models showed none of this. Wells Fargo: sales quotas on accounts opened led to millions of unauthorized accounts (2016). Goodhart's law: when a measure becomes a target, it stops being a good measure. Ask: "What is one target in your company that people game?"</aside>
+</section>
+
+
+<section class="slide">
+  <div class="kicker">Live · Reinforcement Learning In 2026 · 3 of 4 · You Write The Reward</div>
+  <h2>You pay it. <span class="grad">It learns. The store keeps score.</span></h2>
+  <div class="play interactive" style="display:grid;grid-template-columns:1.35fr 1fr;gap:2vw;width:min(96vw,1240px);align-items:center">
+    <div class="card" style="max-width:none">
+      <div class="label">The stockroom from your notebook · gold bars = what it learned · white line = best playbook</div>
+      <svg id="rwSvg" viewBox="0 0 640 300" style="width:100%;height:auto"></svg>
+    </div>
+    <div class="card" style="max-width:none">
+      <div class="label" style="margin-bottom:6px">Each sale pays it $10. What else do we charge it for?</div>
+      <div class="knob"><div class="kl">We charge it per unit bought <b id="rwCv"></b></div><input type="range" id="rwC" min="0" max="6" step="1" value="6"></div>
+      <div class="knob"><div class="kl">We charge it per unit left overnight <b id="rwHv"></b></div><input type="range" id="rwH" min="0" max="4" step="1" value="1"></div>
+      <div class="knob"><div class="kl">We charge it per customer turned away <b id="rwPv"></b></div><input type="range" id="rwP" min="0" max="20" step="2" value="4"></div>
+      <div class="ctrl" style="margin:0 0 8px"><button class="btn ghost sm" id="rwReal">Real costs</button><button class="btn ghost sm" id="rwSales">"Just maximize sales"</button></div>
+      <div class="kstats">
+        <div class="kstat" style="min-width:0"><div class="kn" id="rwProfit"></div><div class="kt">real profit a day</div></div>
+        <div class="kstat" style="min-width:0"><div class="kn" id="rwSold"></div><div class="kt">sold a day</div></div>
+        <div class="kstat" style="min-width:0"><div class="kn" id="rwLeft"></div><div class="kt">left overnight</div></div>
+        <div class="kstat" style="min-width:0"><div class="kn" id="rwMiss"></div><div class="kt">turned away a day</div></div>
+      </div>
+      <p id="rwMsg" style="margin-top:8px;min-height:3.2em;font-size:clamp(.9rem,1.3vw,1.08rem)"></p>
+    </div>
+  </div>
+  <p class="sub">Each slider move retrains it from scratch, in the browser. <b>Writing the scorekeeper is the hard part.</b></p>
+  <aside class="notes">This is the stockroom from Parts 1 and 2 of the notebook (shelf 0 to 20, order 0 to 10, about 5 customers a day). Each slider change retrains a Q-learning agent from scratch on the reward you wrote (same settings as the notebook) and then runs its playbook in the real stockroom with the real costs ($6 a unit bought, $1 a night, $4 a lost customer), so the "real profit" box always uses the store's true costs. Run it in this order. (1) Real costs: about $16 a day; the gold bars sit on the white line. (2) Press "Just maximize sales": it orders 7 to 10 units at almost every shelf level, units left overnight jump from about 2 to about 9, real profit falls to about $10 to $11 a day, and it never turns a customer away. Sales went up, the thing we paid for; profit went down, the thing we wanted. That is reward hacking, and it is Goodhart's law. (3) Ask a student to fix it with one slider: putting the purchase cost back to $6 recovers most of the profit. (4) Optional: set the lost-customer charge to $20, the "never disappoint a customer" policy: it hoards stock. Same lesson as the boat. Worth saying aloud: AI labs now buy "RL environments" (practice worlds with a scorekeeper) from dozens of startups; one industry report counted more than 35 (SemiAnalysis, Jan 2026). The notebook has the same experiment as a "Your turn" cell.</aside>
 </section>
 
 
@@ -875,6 +890,69 @@ flour:     2·bread + 1·cake ≤ 50</pre><p style="margin-top:10px">Every line 
 
   (function(){ const sl=document.getElementById('boatSlide'), sc=document.getElementById('boatScore'); let pts=0;
     setInterval(()=>{ if(sl && sl.classList.contains('active')){ pts+=10; sc.textContent=pts.toLocaleString(); } }, 800); })();
+  // ---------- live: you write the reward (Q-learning on the notebook's stockroom, in the browser) ----------
+  (function () {
+    const $ = id => document.getElementById(id), svg = $('rwSvg');
+    if (!svg) return;
+    function mkrng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function pois(r, lam) { const L = Math.exp(-lam); let k = 0, p = 1; do { k++; p *= r(); } while (p > L); return k - 1; }
+    function argmax(a) { let b = 0; for (let i = 1; i < a.length; i++) if (a[i] > a[b]) b = i; return b; }
+    function day(inv, a, d, w) { const stock = Math.min(inv + a, 20), sold = Math.min(stock, d), left = stock - sold; return [left, 10 * sold - w.c * (stock - inv) - w.h * left - w.p * (d - sold), sold, left, d - sold]; }
+    function train(w) {                       // same settings as the notebook: 5,000 months of 30 days
+      const r = mkrng(839), Q = Array.from({ length: 21 }, () => new Float64Array(11)); let eps = 1;
+      for (let ep = 0; ep < 5000; ep++) { let s = 5;
+        for (let t = 0; t < 30; t++) {
+          const a = r() < eps ? Math.floor(r() * 11) : argmax(Q[s]), x = day(s, a, pois(r, 5), w), s2 = x[0];
+          let m = Q[s2][0]; for (let k = 1; k < 11; k++) if (Q[s2][k] > m) m = Q[s2][k];
+          Q[s][a] += 0.1 * (x[1] + 0.95 * m - Q[s][a]); s = s2;
+        }
+        eps = Math.max(0.05, eps * 0.999);
+      }
+      return Q;
+    }
+    const REAL = { c: 6, h: 1, p: 4 };
+    function score(Q) {                       // run the learned playbook in the REAL stockroom, all costs on
+      const r = mkrng(1); let s = 5, tot = 0, sold = 0, left = 0, miss = 0; const N = 60000;
+      for (let t = 0; t < N; t++) { const x = day(s, argmax(Q[s]), pois(r, 5), REAL); tot += x[1]; sold += x[2]; left += x[3]; miss += x[4]; s = x[0]; if ((t + 1) % 30 === 0) s = 5; }
+      return { profit: tot / N, sold: sold / N, left: left / N, miss: miss / N };
+    }
+    const best = train(REAL), bestPol = best.map(argmax), bestSc = score(best);
+    const C = $('rwC'), H = $('rwH'), P = $('rwP');
+    const X = s => 50 + s * 38, Y = o => 250 - o * 21;
+    function draw(pol) {
+      svg.innerHTML = '';
+      el('line', { x1: 40, y1: Y(0), x2: X(14) + 24, y2: Y(0), stroke: '#4a443b' }, svg);
+      for (let o = 0; o <= 10; o += 5) { txt(svg, 34, Y(o) + 4, o, '#a8a196', 12, 'end', 400, 'JetBrains Mono, monospace'); el('line', { x1: 40, y1: Y(o), x2: X(14) + 24, y2: Y(o), stroke: '#2a2620' }, svg); }
+      el('line', { x1: 40, y1: Y(5), x2: X(14) + 24, y2: Y(5), stroke: '#8fbf8f55', 'stroke-dasharray': '4 4' }, svg);
+      txt(svg, X(14) + 22, Y(5) - 6, '5 customers a day', '#8fbf8f', 11, 'end', 400, 'JetBrains Mono, monospace');
+      for (let s = 0; s <= 14; s++) {
+        const o = pol[s];
+        el('rect', { x: X(s) - 13, y: Y(o), width: 26, height: Math.max(0.5, Y(0) - Y(o)), rx: 4, fill: '#f2b135' }, svg);
+        el('line', { x1: X(s) - 16, y1: Y(bestPol[s]), x2: X(s) + 16, y2: Y(bestPol[s]), stroke: '#e8e2d6', 'stroke-width': 3 }, svg);
+        txt(svg, X(s), Y(0) + 18, s, '#a8a196', 12, 'middle', 400, 'JetBrains Mono, monospace');
+      }
+      txt(svg, X(7), Y(0) + 38, 'units on the shelf this morning', '#a8a196', 13);
+      const t = txt(svg, 14, Y(5), 'units it orders', '#a8a196', 13); t.setAttribute('transform', 'rotate(-90 14 ' + Y(5) + ')');
+    }
+    function run() {
+      const w = { c: +C.value, h: +H.value, p: +P.value };
+      $('rwCv').textContent = '$' + w.c; $('rwHv').textContent = '$' + w.h; $('rwPv').textContent = '$' + w.p;
+      const Q = train(w), pol = Q.map(argmax), sc = score(Q); draw(pol);
+      $('rwProfit').textContent = '$' + sc.profit.toFixed(2); $('rwProfit').style.color = sc.profit >= bestSc.profit - 0.6 ? 'var(--green)' : 'var(--copper)';
+      $('rwSold').textContent = sc.sold.toFixed(2); $('rwLeft').textContent = sc.left.toFixed(1); $('rwMiss').textContent = sc.miss.toFixed(2);
+      const gap = bestSc.profit - sc.profit, real = w.c === 6 && w.h === 1 && w.p === 4;
+      $('rwMsg').innerHTML = real ? 'You paid it the store\'s <b>real</b> costs. It earns about <b>$' + bestSc.profit.toFixed(0) + ' a day</b>. That is the line to beat.'
+        : gap < 0.6 ? 'Close to the best. Your reward left something out, but it did not matter much <b>here</b>.'
+        : 'It did <b>exactly</b> what you paid it for. The store loses <b>$' + gap.toFixed(2) + ' a day</b> (about $' + Math.round(gap * 365).toLocaleString() + ' a year).' + (w.c + w.h + w.p === 0 ? ' And look: <b>it never misses a customer</b>. The dashboard looks perfect.' : '');
+      ['rwReal', 'rwSales'].forEach(id => $(id).classList.remove('on'));
+      if (real) $('rwReal').classList.add('on'); if (w.c + w.h + w.p === 0) $('rwSales').classList.add('on');
+    }
+    let pend = 0; const later = () => { cancelAnimationFrame(pend); pend = requestAnimationFrame(run); };
+    [C, H, P].forEach(x => x.addEventListener('input', later));
+    $('rwReal').addEventListener('click', () => { C.value = 6; H.value = 1; P.value = 4; run(); });
+    $('rwSales').addEventListener('click', () => { C.value = 0; H.value = 0; P.value = 0; run(); });
+    run();
+  })();
 
   const start = parseInt((location.hash || '').slice(1), 10);
   show(Number.isFinite(start) ? start - 1 : 0);

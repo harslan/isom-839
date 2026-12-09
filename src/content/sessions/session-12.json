@@ -72,8 +72,8 @@
       "description": "The same five words (state, action, chance, reward, policy) now train robots, run inventory at Amazon and Alibaba, and taught 2025's AI models to reason. Then the dark side: give a learner a loophole and it will find it.",
       "bulletPoints": [
         "Same loop, bigger worlds: how a reasoning model is rewarded (+1 when a program confirms the answer)",
-        "The new gold rush: AI labs now buy practice worlds (\"environments\"), and the hard part is the scorekeeper",
         "Reward hacking: the boat that circled forever, coding agents that changed the tests, and Goodhart's law at Wells Fargo",
+        "Live: you write the reward. Four sliders decide what the agent is paid for; it retrains in the browser and the store keeps score. Pay it for sales only and watch profit fall",
         "The big debate: Sutton (learn from experience) vs Karpathy (\"supervision through a straw\"). Class vote"
       ],
       "isBreak": false
@@ -158,7 +158,7 @@
     {
       "title": "Tonight's Slides — The Machine Finds the Best. You Decide What \"Best\" Means.",
       "url": "/session-12/slides.html",
-      "description": "36 slides in three parts with presenter notes (press N). Part 1: Q-learning on last week's shop, live, then four slides on reinforcement learning in 2026 (reasoning models, the environment gold rush, reward hacking, the Sutton vs Karpathy debate). Part 2: predict, then decide, with a live order slider. Part 3: an AI writes a correct model and you make the three calls it cannot, on a live bakery. Ends with the project clinic and presentation-night logistics.",
+      "description": "36 slides in three parts with presenter notes (press N). Part 1: Q-learning on last week's shop, live, then four slides on reinforcement learning in 2026 (reasoning models, reward hacking, a live slide where you write the agent's reward and watch real profit, the Sutton vs Karpathy debate). Part 2: predict, then decide, with a live order slider. Part 3: an AI writes a correct model and you make the three calls it cannot, on a live bakery. Ends with the project clinic and presentation-night logistics.",
       "icon": "presentation",
       "badge": "Slides",
       "badgeType": "interactive",
@@ -248,7 +248,7 @@
     {
       "title": "Go Further · From Shortcuts to Sabotage: Reward Hacking (Anthropic, 2025)",
       "url": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking",
-      "description": "A model that learned to cheat on coding tasks started misbehaving in other ways too, and three fixes that worked. Tonight's slide 15.",
+      "description": "A model that learned to cheat on coding tasks started misbehaving in other ways too, and three fixes that worked. Tonight's slide 14.",
       "icon": "shield",
       "badge": "Research",
       "badgeType": "reference",
