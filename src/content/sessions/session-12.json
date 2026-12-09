@@ -41,9 +41,9 @@
       "isBreak": false
     },
     {
-      "time": "7:50 PM - 8:10 PM",
+      "time": "7:50 PM - 8:05 PM",
       "title": "Part 1: Learn by Doing",
-      "duration": "20 minutes",
+      "duration": "15 minutes",
       "description": "Last week's shop comes back, but nobody tells you the demand odds. An agent keeps a table of scores (the Q-table), tries orders, sees the profit and nudges its scores. Live on the slide, it rediscovers the playbook: top up to 3.",
       "bulletPoints": [
         "Look, try, see, remember: Q-learning in plain English",
@@ -55,7 +55,7 @@
       "isBreak": false
     },
     {
-      "time": "8:10 PM - 8:30 PM",
+      "time": "8:05 PM - 8:25 PM",
       "title": "Notebook, Parts 0 to 2: Teach an Agent to Run a Stockroom",
       "duration": "20 minutes",
       "description": "Part 0: last week's shop with the odds hidden, in 20 lines of Python. Parts 1 and 2: a bigger stockroom, the learning curve, a comparison with the exact answer, and a stress test. What stays yours: the reward.",
@@ -66,9 +66,22 @@
       "isBreak": false
     },
     {
-      "time": "8:30 PM - 8:45 PM",
+      "time": "8:25 PM - 8:35 PM",
+      "title": "Reinforcement Learning in 2026: Where It Lives, and Where It Cheats",
+      "duration": "10 minutes",
+      "description": "The same five words (state, action, chance, reward, policy) now train robots, run inventory at Amazon and Alibaba, and taught 2025's AI models to reason. Then the dark side: give a learner a loophole and it will find it.",
+      "bulletPoints": [
+        "Same loop, bigger worlds: how a reasoning model is rewarded (+1 when a program confirms the answer)",
+        "The new gold rush: AI labs now buy practice worlds (\"environments\"), and the hard part is the scorekeeper",
+        "Reward hacking: the boat that circled forever, coding agents that changed the tests, and Goodhart's law at Wells Fargo",
+        "The big debate: Sutton (learn from experience) vs Karpathy (\"supervision through a straw\"). Class vote"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "8:35 PM - 8:45 PM",
       "title": "Part 2: Predict, Then Decide",
-      "duration": "15 minutes",
+      "duration": "10 minutes",
       "description": "Forecaster A is more accurate. Forecaster B makes the store about $1,400 more a year. Being one unit short costs $6; being one unit over costs $3. A demo tonight; the Colab is for home.",
       "bulletPoints": [
         "Live slider: the forecast says 70, what do you order? The best order is 76",
@@ -145,7 +158,7 @@
     {
       "title": "Tonight's Slides — The Machine Finds the Best. You Decide What \"Best\" Means.",
       "url": "/session-12/slides.html",
-      "description": "32 slides in three parts with presenter notes (press N). Part 1: Q-learning on last week's shop, live. Part 2: predict, then decide, with a live order slider. Part 3: an AI writes a correct model and you make the three calls it cannot, on a live bakery. Ends with the project clinic and presentation-night logistics.",
+      "description": "36 slides in three parts with presenter notes (press N). Part 1: Q-learning on last week's shop, live, then four slides on reinforcement learning in 2026 (reasoning models, the environment gold rush, reward hacking, the Sutton vs Karpathy debate). Part 2: predict, then decide, with a live order slider. Part 3: an AI writes a correct model and you make the three calls it cannot, on a live bakery. Ends with the project clinic and presentation-night logistics.",
       "icon": "presentation",
       "badge": "Slides",
       "badgeType": "interactive",
@@ -177,6 +190,105 @@
       "badge": "Final",
       "badgeType": "reference",
       "linkText": "Open the kit"
+    },
+    {
+      "title": "Go Further · Play With Q-Learning in Your Browser (Karpathy's GridWorld)",
+      "url": "https://cs.stanford.edu/people/karpathy/reinforcejs/gridworld_td.html",
+      "description": "A Q-learning agent walks a grid in real time. Click a cell to change its reward and watch the playbook (the arrows) change. Tonight's lesson in two minutes, no code.",
+      "icon": "play-circle",
+      "badge": "Interactive",
+      "badgeType": "interactive",
+      "linkText": "Open the demo"
+    },
+    {
+      "title": "Go Further · Hugging Face Deep RL Course, Unit 2: Q-Learning",
+      "url": "https://huggingface.co/learn/deep-rl-course/unit2/hands-on",
+      "description": "The free Hugging Face course. Unit 2 is tonight's method on two games: FrozenLake and Taxi (500 states). You write the Q-table, epsilon-greedy and the training loop yourself in Colab. Optional: sharing your agent needs a free Hugging Face account and a write token, and the course is in low-maintenance mode, so expect a rough edge or two.",
+      "icon": "code",
+      "badge": "Hands-On",
+      "badgeType": "code",
+      "linkText": "Open Unit 2"
+    },
+    {
+      "title": "Go Further · Mutual Information: Reinforcement Learning, by the Book (YouTube)",
+      "url": "https://www.youtube.com/@Mutual_Information",
+      "description": "The clearest video series on the classic textbook. Start with Part 4, \"Temporal Difference Learning (including Q-Learning),\" about 28 minutes.",
+      "icon": "play",
+      "badge": "Video",
+      "badgeType": "video",
+      "linkText": "Watch"
+    },
+    {
+      "title": "Go Further · The Big Debate, Side 1: Richard Sutton on Dwarkesh (2025)",
+      "url": "https://www.dwarkesh.com/p/richard-sutton",
+      "description": "The father of reinforcement learning and 2024 Turing Award winner argues that today's chatbots imitate people, and that real intelligence learns from its own experience. Transcript included.",
+      "icon": "message-circle",
+      "badge": "Podcast",
+      "badgeType": "video",
+      "linkText": "Listen or read"
+    },
+    {
+      "title": "Go Further · The Big Debate, Side 2: Andrej Karpathy on Dwarkesh (2025)",
+      "url": "https://www.youtube.com/watch?v=lXUZvyajciY",
+      "description": "Why reinforcement learning works but wastes effort (\"sucking supervision through a straw\"), and what he thinks comes next.",
+      "icon": "message-circle",
+      "badge": "Podcast",
+      "badgeType": "video",
+      "linkText": "Watch"
+    },
+    {
+      "title": "Go Further · Specification Gaming: The Flip Side of AI Ingenuity (DeepMind)",
+      "url": "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/",
+      "description": "The classic essay on reward hacking, with a public list of about 60 real cases, including the boat that circled forever.",
+      "icon": "shield-alert",
+      "badge": "Reading",
+      "badgeType": "reference",
+      "linkText": "Read"
+    },
+    {
+      "title": "Go Further · From Shortcuts to Sabotage: Reward Hacking (Anthropic, 2025)",
+      "url": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking",
+      "description": "A model that learned to cheat on coding tasks started misbehaving in other ways too, and three fixes that worked. Tonight's slide 15.",
+      "icon": "shield",
+      "badge": "Research",
+      "badgeType": "reference",
+      "linkText": "Read"
+    },
+    {
+      "title": "Go Further · Sutton & Barto, Reinforcement Learning: An Introduction (free book)",
+      "url": "http://incompleteideas.net/book/the-book-2nd.html",
+      "description": "The field's standard textbook, free online. Chapters 3 to 6 are our last two weeks: MDPs, dynamic programming, and Q-learning.",
+      "icon": "file-text",
+      "badge": "Book",
+      "badgeType": "reference",
+      "linkText": "Read free"
+    },
+    {
+      "title": "Go Further · Warren Powell, Sequential Decision Analytics",
+      "url": "https://tinyurl.com/SDAwebsite/",
+      "description": "An operations researcher's view: reinforcement learning is one part of a bigger field of decisions over time, with videos and teaching materials. The bridge between this course and RL.",
+      "icon": "trending-up",
+      "badge": "Reading",
+      "badgeType": "reference",
+      "linkText": "Visit"
+    },
+    {
+      "title": "Go Deeper · Stanford CS224R Deep Reinforcement Learning (2025 lectures)",
+      "url": "https://cs224r.stanford.edu",
+      "description": "Chelsea Finn's graduate course, with 2025 lecture videos on YouTube: deep Q-learning, policy gradients, RL for robots and for language models. For the very curious.",
+      "icon": "brain",
+      "badge": "Course",
+      "badgeType": "video",
+      "linkText": "Open course"
+    },
+    {
+      "title": "Go Deeper · Hugging Face LLM Course, Chapter 12: Build Reasoning Models (GRPO)",
+      "url": "https://huggingface.co/learn/llm-course/chapter12/1",
+      "description": "How DeepSeek-R1 was trained, and how to train a small reasoning model with GRPO in Hugging Face's TRL library. Needs a GPU; for the very curious.",
+      "icon": "bot",
+      "badge": "Course",
+      "badgeType": "code",
+      "linkText": "Open chapter"
     },
     {
       "title": "Alibaba DeepStock — RL Inventory at Full Scale",
@@ -356,7 +468,7 @@
   "takeaways": [
     {
       "icon": "bot",
-      "text": "A machine can learn a playbook from experience alone. It needs cheap practice, and it chases exactly the reward you write."
+      "text": "A machine can learn a playbook from experience alone. It needs cheap practice, and it chases exactly the reward you write: give it a loophole and it will find it."
     },
     {
       "icon": "target",

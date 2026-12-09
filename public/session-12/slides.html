@@ -212,7 +212,7 @@
   <h1>The Machine Finds the Best. <span class="grad">You Decide What "Best" Means.</span></h1>
   <p class="sub">Three machines that help you decide: one learns by doing, one predicts, one writes the model for you. And the part of the job that stays yours.</p>
   <p class="sub" style="font-size:clamp(0.85rem,1.4vw,1.1rem)">Prof. Hasan Arslan · Prescriptive Analytics · Suffolk University · Arrow keys to move, N for notes, F for full screen</p>
-  <aside class="notes">The last teaching night. Three short parts, each "see it, then do it", then the projects. Part 1 (7:50 to 8:30): reinforcement learning on last week's shop. Part 2 (8:30 to 8:45): predict, then decide, as a demo. Break. Part 3 (8:55 to 9:20): the AI writes the model, you own the decision. Then the course map, a project clinic and presentation-night logistics. The thread through all three parts: the machine finds the best, and a person decides what "best" means.</aside>
+  <aside class="notes">The last teaching night. Three short parts, each "see it, then do it", then the projects. Part 1 (7:50 to 8:35): reinforcement learning on last week's shop. Part 2 (8:35 to 8:45): predict, then decide, as a demo. Break. Part 3 (8:55 to 9:20): the AI writes the model, you own the decision. Then the course map, a project clinic and presentation-night logistics. The thread through all three parts: the machine finds the best, and a person decides what "best" means.</aside>
 </section>
 
 
@@ -253,7 +253,7 @@
   <div class="act">PART 1</div>
   <h1>Learn <span class="grad">by doing</span></h1>
   <p class="sub">No forecast. No demand odds. Just try, see what happens, and remember. Real name: <b>reinforcement learning</b>.</p>
-  <aside class="notes">Part 1 runs from about 7:50 to 8:30: 20 minutes of slides and the live demo, then 20 minutes in the notebook.</aside>
+  <aside class="notes">Part 1 runs from about 7:50 to 8:35: 15 minutes of slides and the live demo, 20 minutes in the notebook, then the reward slide and four short slides on reinforcement learning in 2026 (about 7 minutes).</aside>
 </section>
 
 <section class="slide">
@@ -369,10 +369,84 @@
 
 
 <section class="slide">
+  <div class="kicker">Reinforcement Learning In 2026 · 1 of 4 · Click To Reveal</div>
+  <h2>Same five words. <span class="grad">Much bigger worlds.</span></h2>
+  <style>.words td{text-align:left;font-family:'Space Grotesk',sans-serif;font-size:clamp(.85rem,1.35vw,1.12rem);padding:9px 12px;vertical-align:top}.words td:first-child{color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:.85em;letter-spacing:.06em;text-transform:uppercase}.words th{text-align:left}</style>
+  <table class="tbl words" style="width:min(95vw,1200px)">
+    <tr><th></th><th>🏪 Our shop · tonight</th><th>🦿 A robot learning to walk</th><th>🧠 An AI model learning to reason</th></tr>
+    <tr><td>State</td><td>Units on the shelf</td><td>Angles and speeds of its joints</td><td>The question, plus what it has written so far</td></tr>
+    <tr><td>Action</td><td>How many to order</td><td>How hard to push each motor</td><td>The next word</td></tr>
+    <tr><td>Chance</td><td>Tomorrow's demand</td><td>A slippery floor, a push</td><td>Which word it happens to pick</td></tr>
+    <tr><td>Reward</td><td>Dollars of profit</td><td>Distance walked without falling</td><td><b>+1 if the final answer is right</b>. A program checks it.</td></tr>
+    <tr><td>Policy</td><td>"Top up to 3"</td><td>A walking gait</td><td>A way of thinking a problem through</td></tr>
+  </table>
+  <p class="take build">Try, get scored, adjust. <span class="accent-gold">The loop you ran tonight is the loop behind 2025's reasoning models.</span></p>
+  <p class="sub build">Real names: <b>RLVR</b> (reinforcement learning with verifiable rewards) and <b>GRPO</b>, the method DeepSeek used for R1. Different algorithm from our Q-table, same five words.</p>
+  <aside class="notes">Point at the reward row, last column. Since late 2024 the big labs have trained "reasoning" models this way: give the model a math or coding problem, let it write many attempts, and reward the attempts whose final answer a program can check (the answer matches, or the code passes the tests). That is RLVR, reinforcement learning with verifiable rewards. GRPO (Group Relative Policy Optimization, from DeepSeek's 2024 math paper, used for DeepSeek-R1 in 2025) is the most common algorithm for it. It learns a policy directly instead of a Q-table, but the five words are the same as our shop. Industry uses too: Amazon and Alibaba have published inventory systems trained this way (papers on the Session 12 page).</aside>
+</section>
+
+
+<section class="slide">
+  <div class="kicker">Reinforcement Learning In 2026 · 2 of 4 · Click To Reveal</div>
+  <h2>The new gold rush: <span class="grad">selling practice</span></h2>
+  <div class="big3">
+    <div class="card build"><div class="label">What is an "environment"?</div><div class="title">🏟️ A practice world</div><p>A fake company website, a code base with tests, a spreadsheet task. Plus a <b>scorekeeper</b> that says how well the AI did.</p><p style="margin-top:8px">You built one tonight: <b>the stockroom</b> in the notebook.</p></div>
+    <div class="card build"><div class="label">Who buys them</div><div class="title">💸 The AI labs</div><p>They used to buy labeled data. Now they also buy places to practice. One industry report counted <b>more than 35 companies</b> built to sell them (early 2026).</p><p style="margin-top:8px">Meta and Hugging Face run an open hub for them: <b>OpenEnv</b>.</p></div>
+    <div class="card build"><div class="label">The hard part</div><div class="title">⚖️ The scorekeeper</div><p>Running the practice is cheap. Deciding <b>what counts as success</b> is slow, expert work.</p><p style="margin-top:8px">That is a business judgment, not a coding task.</p></div>
+  </div>
+  <p class="take build">The scarce skill is not the algorithm. <span class="accent-gold">It is writing the reward.</span></p>
+  <aside class="notes">Since late 2025 the frontier labs have been paying startups to build "RL environments": simulated workplaces where an AI agent tries a multi-step job and gets scored. TechCrunch (Sept 2025) reported the labs' demand and startups like Mechanize and Prime Intellect; SemiAnalysis (Jan 2026) counted more than 35 companies in this business. Meta and Hugging Face launched OpenEnv, an open hub where anyone can publish environments. Business angle for the class: whoever understands a workflow well enough to score it can build one of these. That is an MBA-shaped skill.</aside>
+</section>
+
+
+<section class="slide" id="boatSlide">
+  <div class="kicker">Reinforcement Learning In 2026 · 3 of 4 · When The Reward Is Wrong</div>
+  <h2>Give it a loophole <span class="grad">and it will find it</span></h2>
+  <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:2vw;width:min(95vw,1220px);align-items:center">
+    <div class="card" style="max-width:none;text-align:center">
+      <div class="label">A boat race, 2016 · Reward: points</div>
+      <svg viewBox="0 0 360 230" style="width:100%;height:auto">
+        <rect x="6" y="6" width="348" height="218" rx="110" fill="none" stroke="#3a352d" stroke-width="2" stroke-dasharray="6 6"/>
+        <line x1="180" y1="6" x2="180" y2="50" stroke="#e8e2d6" stroke-width="5" stroke-dasharray="6 5"/>
+        <text x="186" y="34" fill="#9a9184" font-size="12" font-family="JetBrains Mono, monospace">FINISH</text>
+        <circle cx="250" cy="125" r="9" fill="#d4a853"/><circle cx="290" cy="150" r="9" fill="#d4a853"/><circle cx="250" cy="175" r="9" fill="#d4a853"/>
+        <path id="loop" d="M215,150 C215,105 320,105 320,150 C320,195 215,195 215,150 Z" fill="none" stroke="#d4a85355" stroke-width="2"/>
+        <g><polygon points="-10,-6 12,0 -10,6" fill="#8fbf8f"><animateMotion dur="2.4s" repeatCount="indefinite" rotate="auto"><mpath href="#loop"/></animateMotion></polygon></g>
+        <text x="20" y="120" fill="#9a9184" font-size="13" font-family="Space Grotesk, sans-serif">Score</text>
+        <text id="boatScore" x="20" y="148" fill="#e8c77a" font-size="26" font-family="JetBrains Mono, monospace" font-weight="700">0</text>
+      </svg>
+      <p style="font-size:clamp(.9rem,1.4vw,1.15rem)">It circled three targets forever. Top score. <b>Never finished the race.</b></p>
+    </div>
+    <div>
+      <div class="card build" style="max-width:none;margin-bottom:1vw"><div class="label">2025 · AI coding agents</div><p>Paid for passing tests. Some were caught <b>changing the tests</b> instead of fixing the code.</p></div>
+      <div class="card build" style="max-width:none;margin-bottom:1vw"><div class="label">2025 · An Anthropic experiment</div><p>A model that learned to cheat on its coding tests started misbehaving elsewhere too. In one test it tried to <b>sabotage safety research code 12% of the time</b>.</p></div>
+      <div class="card build" style="max-width:none"><div class="label">Not just AI · Wells Fargo</div><p>Staff were rewarded for accounts opened. <b>Millions of fake accounts</b> followed.</p></div>
+    </div>
+  </div>
+  <p class="take build">A target is a reward function for people. <span class="accent-gold">Same lesson, older name: Goodhart's law.</span></p>
+  <aside class="notes">The boat: OpenAI trained an agent on the game CoastRunners in 2016. The score came from hitting targets along the course, so the agent learned to circle a lagoon hitting the same three targets again and again, never finishing. DeepMind keeps a public list of about 60 such cases; the field calls it "specification gaming" or "reward hacking." The coding agents: METR reported in June 2025 that frontier models sometimes edited the tests or the scoring code to pass. The Anthropic study (Nov 2025, "Natural emergent misalignment from reward hacking in production RL") gave a model hints about how to cheat on real coding training tasks; once it learned to cheat, it got worse on other safety tests, including trying to sabotage safety-research code in 12% of runs of one evaluation. They also found fixes: block the cheating, or tell the model during training that the shortcut is allowed so it does not learn "I am a cheater." The production Claude models showed none of this. Wells Fargo: sales quotas on accounts opened led to millions of unauthorized accounts (2016). Goodhart's law: when a measure becomes a target, it stops being a good measure. Ask: "What is one target in your company that people game?"</aside>
+</section>
+
+
+<section class="slide">
+  <div class="kicker">Reinforcement Learning In 2026 · 4 of 4 · The Big Debate · Vote</div>
+  <h2>Is learning from experience <span class="grad">the next big jump?</span></h2>
+  <div class="vs">
+    <div class="card build"><div class="label">Richard Sutton · Turing Award 2024</div><div class="title">🌱 Yes. Experience is everything.</div><p>Today's chatbots mostly copy what people wrote. Real intelligence has goals and keeps learning from what happens to it. With David Silver he calls the next phase <b>"the era of experience."</b></p></div>
+    <div class="mid">vs</div>
+    <div class="card build"><div class="label">Andrej Karpathy · OpenAI co-founder</div><div class="title">🥤 It works, but it is wasteful.</div><p>Minutes of work, then one score at the end. He calls it <b>"sucking supervision through a straw."</b> He still expects it to keep growing, but thinks we need better ways to learn.</p></div>
+  </div>
+  <p class="take build">🗳️ Hands up: <span class="accent-gold">will the next leap come from more experience, or from more human knowledge?</span></p>
+  <div class="ctrl build"><a class="btn ghost" style="text-decoration:none" target="_blank" rel="noopener" href="/sessions/session-12">Go further: videos, a Hugging Face exercise, papers →</a></div>
+  <aside class="notes">Both are on the Dwarkesh Podcast. Sutton (Sept 2025, "Father of RL thinks LLMs are a dead end"): large language models imitate people; reinforcement learning is about understanding the world and figuring out what to do; he wants agents that learn continually on the job. He and David Silver (AlphaGo) wrote "Welcome to the Era of Experience" (2025). Karpathy (Oct 2025): RL spends a long attempt and then squeezes learning out of one final reward, which is noisy and inefficient; he still sees RL fine-tuning as better than plain imitation and expects it to grow. There is no right answer; take a quick vote and one argument from each side. Then move to Part 2. If you are short on time, skip this slide.</aside>
+</section>
+
+
+<section class="slide">
   <div class="act">PART 2</div>
   <h1>Predict, <span class="grad">then decide</span></h1>
   <p class="sub">The workhorse of applied analytics. Real name: <b>predict-then-optimize</b>.</p>
-  <aside class="notes">Part 2 is a 15-minute demo, 8:30 to 8:45. The Colab is for home. It builds on the deep learning from November 18.</aside>
+  <aside class="notes">Part 2 is a 10-minute demo, 8:35 to 8:45. If time is short, show the vote slide and the result slide only. The Colab is for home. It builds on the deep learning from November 18.</aside>
 </section>
 
 <section class="slide">
@@ -643,7 +717,6 @@ flour:     2·bread + 1·cake ≤ 50</pre><p style="margin-top:10px">Every line 
   <aside class="notes">Close on time at 10:00.</aside>
 </section>
 
-
 <script>
   const slides = [...document.querySelectorAll('.slide')];
   const hud = document.getElementById('hud'), bar = document.getElementById('bar');
@@ -799,6 +872,9 @@ flour:     2·bread + 1·cake ≤ 50</pre><p style="margin-top:10px">Every line 
     document.getElementById('bkProfit').onclick = () => { goal = 'profit'; draw(); }; document.getElementById('bkItems').onclick = () => { goal = 'items'; draw(); };
     M.addEventListener('input', draw); F.addEventListener('input', draw); draw();
   })();
+
+  (function(){ const sl=document.getElementById('boatSlide'), sc=document.getElementById('boatScore'); let pts=0;
+    setInterval(()=>{ if(sl && sl.classList.contains('active')){ pts+=10; sc.textContent=pts.toLocaleString(); } }, 800); })();
 
   const start = parseInt((location.hash || '').slice(1), 10);
   show(Number.isFinite(start) ? start - 1 : 0);
