@@ -1,14 +1,14 @@
 {
   "number": 11,
   "slug": "session-11",
-  "title": "Deciding Over Time, and a Machine That Learns the Playbook",
-  "subtitle": "Markov decision processes and the Bellman equation before the break; Q-learning finds the same playbook by trial and error after it",
+  "title": "Deciding Over Time: Markov Decision Processes",
+  "subtitle": "Put a price tag on every situation and let the math write the playbook: the Bellman equation, value iteration, and a shop whose ordering rule your code writes.",
   "duration": "140 Minutes",
   "icon": "brain",
   "tags": [
     "MDPs",
     "Value Iteration",
-    "Q-Learning"
+    "Bellman Equation"
   ],
   "objectives": [
     {
@@ -22,10 +22,6 @@
     {
       "title": "Let the costs write the playbook",
       "description": "Solve the shop and find 'top up to 3', then turn the knobs (penalty, holding cost, truck fee) and explain to a manager why the playbook moves."
-    },
-    {
-      "title": "Understand how an agent learns from experience",
-      "description": "Explain Q-learning in plain English (look, try, see, remember), run it on the same shop with the demand odds hidden, and say why it needs a simulator or huge volume to be practical."
     }
   ],
   "agenda": [
@@ -41,9 +37,9 @@
       "isBreak": false
     },
     {
-      "time": "7:45 PM - 8:05 PM",
+      "time": "7:45 PM - 8:15 PM",
       "title": "Round 1: Five Words for Every Decision Over Time",
-      "duration": "20 minutes",
+      "duration": "30 minutes",
       "description": "From watching (Markov chains) to steering. State, action, chance, reward, policy. The gift problem: should we send an unhappy customer a $4 gift? A policy is a GPS, not printed directions, and the patience dial (γ) says how far ahead the business looks.",
       "bulletPoints": [
         "Businesses make the same decision again and again",
@@ -54,9 +50,9 @@
       "isBreak": false
     },
     {
-      "time": "8:05 PM - 8:25 PM",
+      "time": "8:15 PM - 8:50 PM",
       "title": "Round 2: Price Tags and the Bellman Equation",
-      "duration": "20 minutes",
+      "duration": "35 minutes",
       "description": "Put a price tag on every situation. The fastest way to New York starts at New York. The Bellman equation in plain English, one step by hand, then live value iteration: the answer flips at sweep 3, and gifting the unhappy wins at $73.66.",
       "bulletPoints": [
         "Bellman: price tag = best over choices of (reward now + γ × average next price tag)",
@@ -67,9 +63,17 @@
       "isBreak": false
     },
     {
-      "time": "8:25 PM - 8:45 PM",
+      "time": "8:50 PM - 9:00 PM",
+      "title": "Break",
+      "duration": "10 minutes",
+      "description": "Stretch and refuel. Next: a computer learns to run a shop.",
+      "bulletPoints": [],
+      "isBreak": true
+    },
+    {
+      "time": "9:00 PM - 9:40 PM",
       "title": "Round 3: Run the Shop",
-      "duration": "20 minutes",
+      "duration": "40 minutes",
       "description": "One decision every morning. Watch the shop's price tags fill in, answer the class vote (order 2 at one unit, worth $56.00), and read the playbook the code wrote: top up to 3. Then turn the knobs live and watch the costs rewrite the playbook.",
       "bulletPoints": [
         "One day in the shop by hand",
@@ -80,72 +84,31 @@
       "isBreak": false
     },
     {
-      "time": "8:45 PM - 8:55 PM",
-      "title": "Break",
-      "duration": "10 minutes",
-      "description": "Chew on this: the playbook needed the demand odds. A new manager is never told the odds. Could a machine still find 'top up to 3'?",
-      "bulletPoints": [],
-      "isBreak": true
-    },
-    {
-      "time": "8:55 PM - 9:20 PM",
-      "title": "Part 2: Learn by Doing",
-      "duration": "25 minutes",
-      "description": "Same shop, odds hidden. An agent keeps a table of scores (the Q-table), tries orders, sees the profit, and nudges its scores. Live on the slide, it rediscovers the playbook: top up to 3.",
+      "time": "9:40 PM - 10:00 PM",
+      "title": "Turn the Knobs & Takeaways",
+      "duration": "20 minutes",
+      "description": "Which costs move the playbook? Raise the truck fee or the penalty and watch value iteration write a new rule. The Q-learning half of the deck moved to December 9.",
       "bulletPoints": [
-        "Look, try, see, remember: Q-learning in plain English",
-        "The update by hand: new score = old score + step × (what I just saw − what I expected)",
-        "Explore or exploit: order your usual, or try something new? (epsilon-greedy)",
-        "Live demo: 1 day, 1,000 days, 50,000 days. It matches value iteration on 11 of 11 shelf levels",
-        "The fine print: 50,000 days is 137 years, so real systems practice in a simulator first"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "9:20 PM - 9:45 PM",
-      "title": "Notebook 2: Teach an Agent to Run a Stockroom",
-      "duration": "25 minutes",
-      "description": "Part 0: the shop with the odds hidden, in 20 lines of Python. Parts 1 and 2: a bigger Gymnasium stockroom, the learning curve, a comparison with the exact answer, and a stress test with a higher storage cost.",
-      "bulletPoints": [
-        "Stop after Part 2. Part 3 (the AI copilot) is next week"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "9:45 PM - 10:00 PM",
-      "title": "Which Tool When, Takeaways & Next Week",
-      "duration": "15 minutes",
-      "description": "Value iteration when you know the odds, reinforcement learning when practice is cheap, predict-then-optimize when you have history (next week), plain optimization with what-ifs for one-time decisions.",
-      "bulletPoints": [
-        "Three sentences to take home",
-        "Next week: the forecast that lied, the AI copilot, and a project clinic"
+        "The costs write the playbook",
+        "Next week: a machine learns the same playbook without being told the odds"
       ],
       "isBreak": false
     }
   ],
   "resources": [
     {
-      "title": "Tonight's Slides — Deciding Over Time, and a Machine That Learns the Playbook",
+      "title": "Slides — Deciding Over Time (MDPs)",
       "url": "/session-11/slides.html",
-      "description": "37 slides in two parts with presenter notes (press N). Opens with a one-slide map of the whole course. Part 1: five words, the gift problem, the patience dial, the Bellman equation by hand, live value iteration, the shop's price tags and its playbook, live knobs. Part 2: Q-learning on the same shop, live, with the demand odds hidden.",
+      "description": "Slides 1 to 24 are the MDP class taught on December 2: the course map, five words, the gift problem, the patience dial, the Bellman equation by hand, live value iteration, and the shop's price tags, playbook and knobs. The Q-learning slides after the break slide were taught on December 9 and are in the Session 12 deck.",
       "icon": "presentation",
       "badge": "Slides",
       "badgeType": "interactive",
       "linkText": "Open slides"
     },
     {
-      "title": "Notebook 1 — Deciding Over Time (Colab)",
+      "title": "Notebook — Deciding Over Time (Colab)",
       "url": "https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-10/ISOM839_Session10_MDP_Deciding_Over_Time.ipynb",
       "description": "Used in three short bursts before the break, each right after its slides. Part 1: the gift problem. Part 2: the Bellman equation and value iteration. Part 3: the shop, where your code writes the playbook 'top up to 3'. Part 4 (turn the knobs) is optional. Every cell has a 'what you should see' check.",
-      "icon": "code",
-      "badge": "Hands-On",
-      "badgeType": "interactive",
-      "linkText": "Open in Colab"
-    },
-    {
-      "title": "Notebook 2 — Teach an Agent to Run a Stockroom (Colab)",
-      "url": "https://colab.research.google.com/github/harslan/isom-839/blob/master/public/session-12/ISOM839_Session12_RL_and_the_AI_Frontier.ipynb",
-      "description": "After the break. Part 0: Q-learning on the same shop in 20 lines; it rediscovers 'top up to 3' without being told the demand odds. Parts 1 and 2: a bigger stockroom, the learning curve, and a comparison with the exact answer. A stop sign marks where tonight ends; Part 3 is for December 9.",
       "icon": "code",
       "badge": "Hands-On",
       "badgeType": "interactive",
@@ -244,35 +207,6 @@
         "code": "import numpy as np\n\nshop = dict(shelf=10, max_order=5, demand=[0, 1, 2, 3], prob=[0.25] * 4,\n            price=10, cost=8, penalty=15, gamma=0.95, hold=0, fee=0)\n\ndef one_day(shop, stock, order, customers):\n    on_shelf = stock + order\n    sold = min(on_shelf, customers)\n    left = on_shelf - sold\n    money = (shop['price'] * sold - shop['cost'] * order\n             - shop['penalty'] * (customers - sold) - shop['hold'] * left\n             - (shop['fee'] if order > 0 else 0))\n    return money, left\n\ndef value_iteration(shop, tol=1e-6, **changes):\n    shop = {**shop, **changes}               # e.g. value_iteration(shop, fee=5)\n    V = np.zeros(shop['shelf'] + 1)\n    for sweep in range(1, 100_000):\n        V_new, policy = np.zeros_like(V), np.zeros(len(V), dtype=int)\n        for s in range(len(V)):\n            q = [sum(p * (m + shop['gamma'] * V[left])\n                     for d, p in zip(shop['demand'], shop['prob'])\n                     for m, left in [one_day(shop, s, a, d)])\n                 for a in range(min(shop['max_order'], shop['shelf'] - s) + 1)]\n            V_new[s], policy[s] = max(q), int(np.argmax(q))\n        if np.max(np.abs(V_new - V)) < tol:\n            return V_new, policy, sweep\n        V = V_new\n\nV, policy, sweeps = value_iteration(shop)\nprint(f\"Converged in {sweeps} sweeps\")          # 292\nprint(\"Order at shelf 0..10:\", policy.tolist())  # [3, 2, 1, 0, 0, ...]"
       },
       "discussionNote": "Your playbook tops the shelf up to 3, the busiest possible day, so no customer is ever turned away. Inventory theorists call this an order-up-to (base-stock) rule; your code found it from five numbers. Now the manager's question: add a $5 delivery fee per truck and re-run. The playbook becomes 'wait until 2 or fewer, then order a full truck', the (s, S) pattern Herbert Scarf proved optimal in 1960. Shelves look fuller (3.5 units at night instead of 1.5) and the CFO frowns. How do you explain it? Trucks per week drop from 5.25 to 2.10 and profit goes from −$0.75 to +$1.50 a day, about $820 a year."
-    },
-    {
-      "number": 2,
-      "icon": "bot",
-      "title": "Learn by Doing: Q-Learning Finds the Playbook",
-      "description": "The same shop as Notebook 1 (buy at $8, sell at $10, $15 for a customer you can't serve), but the agent is never told that demand is 0 to 3 with equal odds. It keeps a table of scores, tries orders, watches the profit, and nudges its scores toward what it sees.",
-      "steps": [
-        {
-          "title": "Run the shop with the odds hidden",
-          "description": "Part 0 of the Lab 2 notebook: 50,000 simulated days of look, try, see, remember."
-        },
-        {
-          "title": "Compare with value iteration",
-          "description": "The learned playbook should read 3, 2, 1, 0, 0, … (top up to 3), and its score for shelf 1, order 2 should be close to value iteration's $56.00."
-        },
-        {
-          "title": "Ask how much practice it needs",
-          "description": "Rerun with 100, 1,000 and 5,000 days. Where does it go wrong, and what does 50,000 days mean in years?"
-        },
-        {
-          "title": "Move to the bigger stockroom",
-          "description": "Parts 1 and 2: train on a shelf of 20, plot the learning curve, compare with value iteration, then raise the storage cost and retrain."
-        }
-      ],
-      "codeBlock": {
-        "language": "python",
-        "code": "# the whole algorithm is one line\nsaw = profit + 0.95 * Q[next_shelf].max()        # today's profit + the best I can do tomorrow\nQ[shelf, order] += step * (saw - Q[shelf, order])  # nudge the score toward what I just saw"
-      },
-      "discussionNote": "50,000 days is 137 years of running a real shop, many of them with bad orders. For which decisions in your organization is practice cheap enough (a simulator, or millions of repetitions) for this to work, and for which would learning by trial cost real money?"
     }
   ],
   "takeaways": [
@@ -285,8 +219,8 @@
       "text": "The costs write the playbook. Change a truck fee or a penalty and the best rule moves; value iteration finds the new one in seconds."
     },
     {
-      "icon": "bot",
-      "text": "A machine can learn the playbook from experience alone, but it needs a mountain of practice. No simulator and no volume: no reinforcement learning."
+      "icon": "network",
+      "text": "The answer to a decision over time is a policy: the best move for every situation, like a GPS, not a printed list of directions."
     }
   ],
   "homework": [
@@ -297,12 +231,12 @@
     }
   ],
   "nextSession": {
-    "title": "Predict, Then Decide — AI Copilots & Project Clinic",
-    "description": "December 9, with the project milestone due at 7:40 PM. The forecast that lied: the more accurate forecaster makes less money. Then the AI copilot that drafts an optimization model (it runs, and it is wrong twice), the whole course in one picture, and a project clinic.",
+    "title": "Reinforcement Learning, Predict-Then-Decide & the AI Copilot",
+    "description": "December 9, with the project milestone due at 7:40 PM. A machine learns last week's playbook by trial and error, a forecast that is more accurate and makes less money, and an AI that writes a correct model and leaves three calls to you. Then a project clinic.",
     "tags": [
+      "Reinforcement Learning",
       "Predict-then-Optimize",
-      "LLM Copilots",
-      "Project Clinic"
+      "AI Copilots"
     ],
     "slug": "session-12"
   }

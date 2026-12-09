@@ -173,12 +173,12 @@
     }
   ],
   "nextSession": {
-    "title": "Deciding Over Time, and a Machine That Learns the Playbook",
-    "description": "December 2 (no class Nov 25, Thanksgiving). Markov decision processes: put a price tag on every situation and let the math write the playbook. Then Q-learning finds the same playbook by trial and error.",
+    "title": "Deciding Over Time: Markov Decision Processes",
+    "description": "December 2 (no class Nov 25, Thanksgiving). Markov decision processes: put a price tag on every situation and let the math write the playbook.",
     "tags": [
       "MDPs",
       "Value Iteration",
-      "Q-Learning"
+      "Bellman Equation"
     ],
     "slug": "session-11"
   }
