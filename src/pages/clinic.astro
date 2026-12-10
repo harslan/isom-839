@@ -1,0 +1,92 @@
+---
+// Project clinic, Session 12: one phone per team. Answers go to Prof. Arslan only.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ISOM 839 · Project Clinic</title>
+<style>
+  :root { --bg:#0d0c0a; --card:#161412; --border:#2e2a24; --text:#f2ede4; --text2:#a8a196; --gold:#f2b135; --green:#5fd38d; --red:#e2725b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 22px 18px 60px; }
+  .kicker { font: 600 12px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 6px 0 6px; }
+  h1 span { color: var(--gold); }
+  .lede { color: var(--text2); margin: 0 0 18px; }
+  .q { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 14px 12px; margin-bottom: 14px; }
+  .q .n { font: 700 13px ui-monospace, Menlo, monospace; color: var(--gold); letter-spacing: .08em; }
+  .q label { display:block; font-weight: 700; font-size: 1.05rem; margin: 2px 0 2px; }
+  .q .hint { color: var(--text2); font-size: .92rem; margin: 0 0 8px; }
+  input, textarea { width: 100%; font: inherit; color: var(--text); background: #0f0e0c; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  textarea { min-height: 84px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--gold); border-color: transparent; }
+  .sub2 { margin-top: 10px; }
+  button { width: 100%; font: 700 1.05rem ui-monospace, Menlo, monospace; letter-spacing: .04em; padding: 15px; border-radius: 999px; border: none; background: var(--gold); color: #0d0c0a; cursor: pointer; margin-top: 6px; }
+  button:disabled { opacity: .5; }
+  .err { color: var(--red); margin: 10px 0 0; min-height: 1.4em; }
+  .done { display:none; text-align:center; padding-top: 40px; }
+  .done .big { font-size: 3rem; }
+  .done a { color: var(--gold); }
+  .note { color: var(--text2); font-size: .85rem; margin-top: 14px; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <form id="f" autocomplete="off">
+    <div class="kicker">ISOM 839 · Project Clinic · One Phone Per Team</div>
+    <h1>The three calls, <span>on your own project</span></h1>
+    <p class="lede">Talk it through as a team, then type. Short plain sentences are perfect. Takes about 10 minutes.</p>
+
+    <div class="q"><label for="team">Team name</label><input id="team" name="team" maxlength="120" required placeholder="e.g. Team Harbor Logistics" />
+      <div class="sub2"><label for="members" style="font-size:.95rem;font-weight:600">Who is on the team? <span style="color:var(--text2);font-weight:400">(first names)</span></label><input id="members" name="members" maxlength="400" placeholder="e.g. Maya, Omar, Priya" /></div></div>
+
+    <div class="q"><div class="n">1 · THE OBJECTIVE</div><label for="objective">What do we want?</label><p class="hint">Your objective in one plain sentence. No symbols.</p><textarea id="objective" name="objective" maxlength="1500" placeholder="e.g. Cover every shift next month at the lowest overtime cost."></textarea></div>
+
+    <div class="q"><div class="n">2 · A CONSTRAINT</div><label for="never_do">What will we never do?</label><p class="hint">Name one constraint you keep, whatever it costs.</p><textarea id="never_do" name="never_do" maxlength="1500" placeholder="e.g. Nobody works more than 5 days in a row."></textarea>
+      <div class="sub2"><label for="never_do_cost" style="font-size:.95rem;font-weight:600">What does it cost you?</label><p class="hint">Remove it, solve again, compare. A number if you have one. "Not tried yet" is fine.</p><textarea id="never_do_cost" name="never_do_cost" maxlength="1000" style="min-height:64px" placeholder="e.g. Without it we save $1,200 a month. We keep it."></textarea></div></div>
+
+    <div class="q"><div class="n">3 · SENSITIVITY</div><label for="what_if">What if we are wrong?</label><p class="hint">Which input, if it is off by 10%, changes your recommendation?</p><textarea id="what_if" name="what_if" maxlength="1500" placeholder="e.g. Demand on Fridays. 10% higher and we need a fourth nurse."></textarea></div>
+
+    <div class="q"><div class="n">4 · ONE WORRY</div><label for="worry">What is most likely to go wrong by presentation night?</label><textarea id="worry" name="worry" maxlength="1500" placeholder="e.g. Our model is infeasible when we add the weekend rule."></textarea></div>
+
+    <div class="q"><div class="n">5 · NEXT STEP</div><label for="next_step">Your one next step</label><p class="hint">Who does what, by when.</p><textarea id="next_step" name="next_step" maxlength="1000" style="min-height:64px" placeholder="e.g. Omar reruns the model without the weekend rule by Friday."></textarea></div>
+
+    <button id="go" type="submit">Send to Prof. Arslan →</button>
+    <p class="err" id="err"></p>
+    <p class="note">Only Prof. Arslan sees your answers. One submission per team is enough. If you send twice, he reads the latest.</p>
+  </form>
+
+  <div class="done" id="done">
+    <div class="big">✅</div>
+    <h1>Sent. <span>Thank you!</span></h1>
+    <p class="lede">Your answers went to Prof. Arslan. Now say the first minute of your talk out loud to each other.</p>
+    <p><a href="/project">Project kit →</a></p>
+    <p class="note"><a href="#" id="again">Send an updated version</a></p>
+  </div>
+</main>
+<script>
+  const f = document.getElementById('f'), go = document.getElementById('go'), err = document.getElementById('err');
+  const fields = ['team','members','objective','never_do','never_do_cost','what_if','worry','next_step'];
+  const KEY = 'isom839-clinic-draft';
+  try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); fields.forEach(k => { if (d[k]) f[k].value = d[k]; }); } catch (e) {}
+  f.addEventListener('input', () => { try { const d = {}; fields.forEach(k => d[k] = f[k].value); localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} });
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); err.textContent = '';
+    if (!f.team.value.trim()) { err.textContent = 'Please enter your team name.'; f.team.focus(); return; }
+    const body = {}; fields.forEach(k => body[k] = f[k].value);
+    go.disabled = true; go.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/clinic', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'Could not send. Please try again.');
+      f.style.display = 'none'; document.getElementById('done').style.display = 'block'; window.scrollTo(0, 0);
+    } catch (x) { err.textContent = x.message + ' Your answers are still here.'; }
+    go.disabled = false; go.textContent = 'Send to Prof. Arslan →';
+  });
+  document.getElementById('again').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('done').style.display = 'none'; f.style.display = 'block'; });
+</script>
+</body>
+</html>
