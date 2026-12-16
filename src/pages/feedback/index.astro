@@ -1,0 +1,219 @@
+---
+// Final presentations, Session 13: students scan a QR and give each presenting team quick, anonymous feedback.
+// The page follows "now presenting" from the live board (/feedback/live) and lets students pick a team by hand too.
+import { finalTeams, beats } from '../../data/final-teams';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ISOM 839 · Peer Feedback</title>
+<style>
+  :root { --bg:#0d0c0a; --card:#161412; --border:#2e2a24; --text:#f2ede4; --text2:#a8a196; --gold:#f2b135; --green:#5fd38d; --red:#e2725b; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 18px 16px 90px; }
+  .kicker { font: 600 12px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  h1 { font-size: 1.5rem; line-height: 1.2; margin: 6px 0 4px; }
+  h1 span { color: var(--gold); }
+  .lede { color: var(--text2); margin: 0 0 14px; font-size: .95rem; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pick { text-align:left; background: var(--card); border:1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px; font: inherit; cursor: pointer; }
+  .pick b { display:block; color: var(--gold); font: 700 .8rem ui-monospace, Menlo, monospace; letter-spacing:.08em; }
+  .pick small { display:block; color: var(--text2); font-size: .82rem; line-height:1.3; margin-top:2px; }
+  .pick.wide { grid-column: span 2; text-align:center; }
+  .strip { display:flex; gap:6px; overflow-x:auto; padding: 2px 0 10px; margin: 0 -16px 6px; padding-left:16px; scrollbar-width:none; }
+  .strip button { flex: 0 0 auto; min-width: 46px; height: 42px; border-radius: 999px; border:1px solid var(--border); background: var(--card); color: var(--text); font: 700 .95rem ui-monospace, Menlo, monospace; position: relative; }
+  .strip button.on { background: var(--gold); color: #0d0c0a; border-color: var(--gold); }
+  .strip button.done::after { content:'✓'; position:absolute; top:-6px; right:-4px; background: var(--green); color:#0d0c0a; border-radius: 999px; width:18px; height:18px; font-size: 11px; line-height:18px; }
+  .strip button.mine { opacity:.35; }
+  .live { display:inline-flex; align-items:center; gap:6px; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing:.1em; color: var(--green); text-transform: uppercase; }
+  .live i { width:8px; height:8px; border-radius:50%; background: var(--green); animation: p 1.4s infinite; }
+  @keyframes p { 50% { opacity:.25; } }
+  .team { background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .team .t { font-size: 1.25rem; font-weight: 750; line-height:1.25; margin: 4px 0 2px; }
+  .team .m { color: var(--text2); font-size: .88rem; }
+  .team .d { margin-top: 8px; font-size: .95rem; }
+  .beat { background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 12px 12px 10px; margin-bottom: 10px; }
+  .beat .l { font-weight: 700; }
+  .beat .h { color: var(--text2); font-size: .86rem; margin: 0 0 8px; }
+  .dots { display:grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .dots button { height: 46px; border-radius: 10px; border:1px solid var(--border); background:#0f0e0c; color: var(--text); font: 700 1.05rem ui-monospace, Menlo, monospace; }
+  .dots button.on { background: var(--gold); color:#0d0c0a; border-color: var(--gold); }
+  .scale { display:flex; justify-content:space-between; color: var(--text2); font-size: .72rem; margin-top: 4px; }
+  textarea { width: 100%; font: inherit; color: var(--text); background: #0f0e0c; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-height: 64px; resize: vertical; }
+  textarea:focus { outline: 2px solid var(--gold); border-color: transparent; }
+  .go { width: 100%; font: 700 1.05rem ui-monospace, Menlo, monospace; letter-spacing: .04em; padding: 15px; border-radius: 999px; border: none; background: var(--gold); color: #0d0c0a; margin-top: 6px; }
+  .go:disabled { opacity: .5; }
+  .err { color: var(--red); margin: 10px 0 0; min-height: 1.2em; font-size:.95rem; }
+  .note { color: var(--text2); font-size: .82rem; margin-top: 12px; text-align:center; }
+  .note a, .link { color: var(--gold); background:none; border:none; font: inherit; padding:0; text-decoration: underline; cursor:pointer; }
+  .sent { text-align:center; padding: 26px 10px; }
+  .sent .big { font-size: 2.6rem; }
+  .hide { display:none !important; }
+  .toast { position:fixed; left:50%; bottom: 20px; transform: translateX(-50%); background: var(--green); color:#0d0c0a; font-weight:700; padding: 10px 16px; border-radius: 999px; font-size:.95rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">ISOM 839 · Final Presentations · Dec 16</div>
+
+  <!-- Step 1: which team are you on? (asked once) -->
+  <section id="who">
+    <h1>Which team <span>are you on?</span></h1>
+    <p class="lede">So we can skip your own talk. Your feedback stays anonymous.</p>
+    <div class="grid">
+      {finalTeams.map((t) => (
+        <button class="pick" data-me={t.n}><b>TEAM {t.n}</b>{t.title}<small>{t.members}</small></button>
+      ))}
+      <button class="pick wide" data-me="0">I am a guest</button>
+    </div>
+  </section>
+
+  <!-- Step 2: rate the team on stage -->
+  <section id="rate" class="hide">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:2px 0 8px">
+      <span class="live" id="liveTag"><i></i> Now presenting</span>
+      <span style="color:var(--text2);font-size:.82rem" id="progress"></span>
+    </div>
+    <div class="strip" id="strip">
+      {finalTeams.map((t) => (<button data-t={t.n}>{t.n}</button>))}
+    </div>
+
+    <div id="waiting" class="team hide"><div class="t">Waiting for the next team…</div><div class="m">Pick a team number above if you want to rate one now.</div></div>
+
+    <form id="f" autocomplete="off">
+      <div class="team"><b class="kicker" id="tNum"></b><div class="t" id="tTitle"></div><div class="m" id="tMembers"></div><div class="d" id="tDecision"></div></div>
+
+      {beats.map((b) => (
+        <div class="beat" data-beat={b.key}>
+          <div class="l">{b.label}</div>
+          <p class="h">{b.hint}</p>
+          <div class="dots">{[1,2,3,4,5].map((v) => <button type="button" data-v={v}>{v}</button>)}</div>
+          <div class="scale"><span>not yet</span><span>nailed it</span></div>
+        </div>
+      ))}
+
+      <div class="beat"><div class="l">One thing that worked</div><p class="h">Optional. A slide, a number, a moment.</p><textarea id="worked" maxlength="600" placeholder="e.g. The 8-minute map made the trade-off obvious."></textarea></div>
+      <div class="beat"><div class="l">Your question for them</div><p class="h">Optional. Prof. Arslan may ask the best ones live.</p><textarea id="question" maxlength="600" placeholder="e.g. What happens if the budget drops 20%?"></textarea></div>
+
+      <button class="go" id="go" type="submit">Send feedback →</button>
+      <p class="err" id="err"></p>
+    </form>
+
+    <div id="sent" class="sent hide">
+      <div class="big">✅</div>
+      <h1>Sent. <span>Thank you!</span></h1>
+      <p class="lede" id="sentNext">This page moves to the next team on its own.</p>
+      <button class="link" id="edit">Change my feedback for this team</button>
+    </div>
+
+    <p class="note">Anonymous. Teams see the scores and comments, not who wrote them. <button class="link" id="switchMe">Not on <span id="meLabel"></span>?</button></p>
+  </section>
+  <div class="toast hide" id="toast"></div>
+</main>
+
+<script define:vars={{ teams: finalTeams, beatKeys: beats.map((b) => b.key) }}>
+  const $ = (id) => document.getElementById(id);
+  const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('isom839-peer-' + k) || 'null'); localStorage.setItem('isom839-peer-' + k, JSON.stringify(v)); } catch (e) { return null; } };
+  let device = LS('device'); if (!device) { device = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); LS('device', device); }
+  let me = LS('me');                     // my team number (0 = guest), null = not asked yet
+  let done = LS('done') || {};           // team -> true
+  let current = null;                    // team I am rating
+  let liveTeam = null;                   // team the instructor set as presenting
+  let pinned = false;                    // student picked a team by hand
+  let scores = {};
+
+  const api = async (body) => {
+    const r = await fetch('/api/peer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || 'Could not reach the server. Please try again.');
+    return j;
+  };
+  const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.remove('hide'); setTimeout(() => t.classList.add('hide'), 1800); };
+
+  function showWho() { $('who').classList.remove('hide'); $('rate').classList.add('hide'); }
+  function showRate() {
+    $('who').classList.add('hide'); $('rate').classList.remove('hide');
+    $('meLabel').textContent = me ? 'Team ' + me : 'a guest';
+    paintStrip();
+    const pick = pinned && current ? current : (liveTeam && liveTeam !== me ? liveTeam : current);
+    select(pick, false);
+  }
+  function paintStrip() {
+    document.querySelectorAll('#strip button').forEach((b) => {
+      const n = +b.dataset.t;
+      b.classList.toggle('on', n === current);
+      b.classList.toggle('done', !!done[n]);
+      b.classList.toggle('mine', n === me);
+    });
+    const others = teams.filter((t) => t.n !== me).length;
+    const count = teams.filter((t) => t.n !== me && done[t.n]).length;
+    $('progress').textContent = count + ' of ' + others + ' rated';
+    $('liveTag').classList.toggle('hide', !liveTeam || current !== liveTeam);
+  }
+  function resetForm() {
+    scores = {}; $('worked').value = ''; $('question').value = ''; $('err').textContent = '';
+    document.querySelectorAll('.dots button').forEach((b) => b.classList.remove('on'));
+    const d = LS('draft-' + current);
+    if (d) { scores = d.scores || {}; $('worked').value = d.worked || ''; $('question').value = d.question || '';
+      Object.entries(scores).forEach(([k, v]) => { const b = document.querySelector('[data-beat="' + k + '"] [data-v="' + v + '"]'); if (b) b.classList.add('on'); }); }
+  }
+  function select(n, byHand) {
+    if (byHand) pinned = !!n && n !== liveTeam;
+    if (n && n === me) { toast("That's your team. Enjoy the applause!"); return; }
+    current = n || null;
+    if (!current) { $('waiting').classList.remove('hide'); $('f').classList.add('hide'); $('sent').classList.add('hide'); paintStrip(); return; }
+    $('waiting').classList.add('hide');
+    const t = teams.find((x) => x.n === current);
+    $('tNum').textContent = 'TEAM ' + t.n; $('tTitle').textContent = t.title; $('tMembers').textContent = t.members; $('tDecision').textContent = t.decision;
+    resetForm();
+    const isDone = !!done[current];
+    $('f').classList.toggle('hide', isDone); $('sent').classList.toggle('hide', !isDone);
+    paintStrip();
+  }
+  const saveDraft = () => LS('draft-' + current, { scores, worked: $('worked').value, question: $('question').value });
+
+  document.querySelectorAll('[data-me]').forEach((b) => b.addEventListener('click', () => { me = +b.dataset.me; LS('me', me); showRate(); }));
+  $('switchMe').addEventListener('click', () => showWho());
+  document.querySelectorAll('#strip button').forEach((b) => b.addEventListener('click', () => select(+b.dataset.t, true)));
+  document.querySelectorAll('.beat[data-beat]').forEach((row) => row.querySelectorAll('.dots button').forEach((b) => b.addEventListener('click', () => {
+    row.querySelectorAll('.dots button').forEach((x) => x.classList.remove('on')); b.classList.add('on');
+    scores[row.dataset.beat] = +b.dataset.v; saveDraft();
+  })));
+  ['worked', 'question'].forEach((id) => $(id).addEventListener('input', saveDraft));
+  $('edit').addEventListener('click', () => { $('sent').classList.add('hide'); $('f').classList.remove('hide'); });
+
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault(); $('err').textContent = '';
+    if (!current) return;
+    const body = { action: 'submit', device, team: current, rater_team: me || null, worked: $('worked').value, question: $('question').value };
+    beatKeys.forEach((k) => { if (scores[k]) body[k] = scores[k]; });
+    if (!beatKeys.some((k) => scores[k]) && !body.worked.trim() && !body.question.trim()) { $('err').textContent = 'Tap at least one score.'; return; }
+    $('go').disabled = true; $('go').textContent = 'Sending…';
+    try {
+      await api(body);
+      done[current] = true; LS('done', done);
+      $('f').classList.add('hide'); $('sent').classList.remove('hide'); paintStrip(); window.scrollTo(0, 0);
+      pinned = false;
+      if (liveTeam && liveTeam !== current && liveTeam !== me && !done[liveTeam]) setTimeout(() => select(liveTeam, false), 1500);
+    } catch (x) { $('err').textContent = x.message + ' Your answers are still here.'; }
+    $('go').disabled = false; $('go').textContent = 'Send feedback →';
+  });
+
+  // Follow the team on stage. If a student picked another team by hand, stay there until they send.
+  async function poll() {
+    try {
+      const s = await api({ action: 'state' });
+      const changed = s.now_team !== liveTeam;
+      liveTeam = s.now_team;
+      if (me !== null && changed && !pinned) select(liveTeam && liveTeam !== me ? liveTeam : (current && current !== liveTeam ? current : null), false);
+      else paintStrip();
+    } catch (e) { /* keep the form usable offline */ }
+  }
+  if (me === null) showWho(); else showRate();
+  poll(); setInterval(poll, 5000);
+</script>
+</body>
+</html>

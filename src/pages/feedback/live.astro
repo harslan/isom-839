@@ -1,0 +1,215 @@
+---
+// Live board for the final presentations: QR for the room, "now presenting" control, live scores and comments.
+// Instructor only: every call needs the PIN, checked by the Supabase edge function.
+import QRCode from 'qrcode';
+import { finalTeams, beats } from '../../data/final-teams';
+const qr = await QRCode.toString('https://isom-839.vercel.app/feedback', { type: 'svg', margin: 1, color: { dark: '#0d0c0a', light: '#ffffff' } });
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>ISOM 839 · Live Feedback Board</title>
+<style>
+  :root { --bg:#0d0c0a; --card:#161412; --border:#2e2a24; --text:#f2ede4; --text2:#a8a196; --gold:#f2b135; --green:#5fd38d; --red:#e2725b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .kicker { font: 600 12px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .wrap { display:grid; grid-template-columns: 340px 1fr; gap: 28px; padding: 24px 28px; min-height: 100vh; }
+  .side { position: sticky; top: 24px; align-self: start; }
+  .qr { background:#fff; border-radius: 18px; padding: 14px; }
+  .qr svg { display:block; width:100%; height:auto; }
+  .url { font: 700 1.15rem ui-monospace, Menlo, monospace; text-align:center; margin: 12px 0 4px; }
+  .url span { color: var(--gold); }
+  .scan { color: var(--text2); text-align:center; margin:0 0 18px; }
+  .ctl { background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 12px; }
+  .ctl .row { display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
+  .ctl button, .btn { font: 700 .95rem ui-monospace, Menlo, monospace; padding: 10px 0; border-radius: 10px; border:1px solid var(--border); background:#0f0e0c; color: var(--text); cursor:pointer; position:relative; }
+  .ctl button.on { background: var(--gold); color:#0d0c0a; border-color: var(--gold); }
+  .ctl button .c { position:absolute; top:-7px; right:-5px; background: var(--green); color:#0d0c0a; border-radius:999px; font-size:10px; padding: 1px 5px; }
+  .ctl .wide { display:grid; grid-template-columns: 1fr 1fr; gap:6px; }
+  .btn { padding: 10px 12px; }
+  .btn.on { border-color: var(--gold); color: var(--gold); }
+  h1 { font-size: 2.6rem; line-height: 1.1; margin: 4px 0 6px; }
+  .members { color: var(--text2); font-size: 1.15rem; }
+  .decision { font-size: 1.2rem; margin: 10px 0 0; max-width: 60ch; }
+  .count { font: 700 1rem ui-monospace, Menlo, monospace; color: var(--green); margin-top: 14px; }
+  .bars { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0; }
+  .bar { background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .bar .l { font-weight: 700; }
+  .bar .v { font: 800 2.6rem ui-monospace, Menlo, monospace; color: var(--gold); line-height: 1.1; margin-top: 6px; }
+  .bar .v small { font-size: 1rem; color: var(--text2); }
+  .bar .track { height: 8px; background:#0f0e0c; border-radius: 999px; margin-top: 8px; overflow:hidden; }
+  .bar .fill { height:100%; background: var(--gold); border-radius: 999px; transition: width .5s; }
+  .bar .dist { display:flex; gap:3px; align-items:flex-end; height: 34px; margin-top: 10px; }
+  .bar .dist div { flex:1; background:#3a342b; border-radius: 3px 3px 0 0; min-height: 2px; }
+  .cols { display:grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .col h2 { font-size: 1.1rem; margin: 0 0 10px; }
+  .col h2 span { color: var(--text2); font-weight: 400; font-size: .9rem; }
+  .cmt { background: var(--card); border:1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 1.02rem; }
+  .cmt.w { border-left-color: var(--green); }
+  .empty { color: var(--text2); font-style: italic; }
+  table { width:100%; border-collapse: collapse; margin-top: 8px; font-size: .98rem; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text2); font-weight: 600; font-size: .85rem; }
+  td.num { font-family: ui-monospace, Menlo, monospace; }
+  tr.cur td { color: var(--gold); }
+  .gate { max-width: 360px; margin: 18vh auto; text-align:center; padding: 0 18px; }
+  .gate input { width:100%; font: 700 1.6rem ui-monospace, Menlo, monospace; text-align:center; letter-spacing:.3em; padding: 12px; border-radius: 12px; border:1px solid var(--border); background:#0f0e0c; color: var(--text); margin: 14px 0 10px; }
+  .gate button { width:100%; padding: 14px; border-radius:999px; border:none; background: var(--gold); color:#0d0c0a; font: 700 1rem ui-monospace, Menlo, monospace; }
+  .err { color: var(--red); min-height: 1.3em; }
+  .hide { display:none !important; }
+  .tabs { display:flex; gap:8px; margin-bottom: 18px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .side { position: static; } .bars { grid-template-columns: 1fr 1fr; } .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="kicker">ISOM 839 · Live Feedback Board</div>
+  <h1 style="font-size:1.8rem">Instructor PIN</h1>
+  <input id="pin" inputmode="numeric" maxlength="12" autocomplete="off" />
+  <button id="enter">Open the board</button>
+  <p class="err" id="gerr"></p>
+</div>
+
+<div class="wrap hide" id="board">
+  <aside class="side">
+    <div class="qr" set:html={qr} />
+    <div class="url">isom-839.vercel.app<span>/feedback</span></div>
+    <p class="scan">Scan, pick your team once, then rate each talk.</p>
+    <div class="ctl">
+      <div class="kicker">Now presenting</div>
+      <div class="row" id="teamBtns">
+        {finalTeams.map((t) => (<button data-t={t.n}>{t.n}<span class="c hide"></span></button>))}
+      </div>
+      <div class="wide">
+        <button id="clear">Between talks</button>
+        <button id="openBtn">Feedback: open</button>
+      </div>
+    </div>
+    <p style="color:var(--text2);font-size:.82rem;margin-top:12px">Phones follow this button within 5 seconds. Students can also pick a team by hand.</p>
+  </aside>
+
+  <section>
+    <div class="tabs">
+      <button class="btn on" id="tabTeam">This team</button>
+      <button class="btn" id="tabAll">All teams</button>
+      <button class="btn" id="cmtToggle">Comments: hidden</button>
+      <button class="btn" id="csv">Download CSV</button>
+    </div>
+
+    <div id="viewTeam">
+      <div class="kicker" id="tNum">Between talks</div>
+      <h1 id="tTitle">Scan the code to get ready</h1>
+      <div class="members" id="tMembers">Pick your team once. The page follows the team on stage.</div>
+      <p class="decision" id="tDecision"></p>
+      <div class="count" id="tCount"></div>
+      <div class="bars" id="bars">
+        {beats.map((b) => (
+          <div class="bar" data-b={b.key}><div class="l">{b.label}</div><div class="v">–<small> / 5</small></div><div class="track"><div class="fill" style="width:0"></div></div><div class="dist"><div></div><div></div><div></div><div></div><div></div></div></div>
+        ))}
+      </div>
+      <div class="cols" id="cmts">
+        <div class="col"><h2>Questions from the room <span id="qn"></span></h2><div id="qs"></div></div>
+        <div class="col"><h2>What worked <span id="wn"></span></h2><div id="ws"></div></div>
+      </div>
+      <p class="empty" id="cmtHidden">Comments are hidden on screen. Tap "Comments" to show them.</p>
+    </div>
+
+    <div id="viewAll" class="hide">
+      <h1 style="font-size:2rem">All teams</h1>
+      <table>
+        <thead><tr><th>Team</th><th>Project</th><th>Responses</th>{beats.map((b) => <th>{b.label.replace('The ', '')}</th>)}<th>Average</th></tr></thead>
+        <tbody id="allRows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script define:vars={{ teams: finalTeams, beatKeys: beats.map((b) => b.key) }}>
+  const $ = (id) => document.getElementById(id);
+  let pin = ''; try { pin = localStorage.getItem('isom839-peer-pin') || ''; } catch (e) {}
+  let state = { now_team: null, open: true }, rows = [], showCmts = false, view = 'team';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const api = async (body) => {
+    const r = await fetch('/api/peer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, pin }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) { const e = new Error(j.error || 'Server error'); e.status = r.status; throw e; }
+    return j;
+  };
+  // Latest answer per phone per team counts.
+  const latest = () => { const m = new Map(); rows.forEach((r) => m.set(r.device + ':' + r.team, r)); return [...m.values()]; };
+  const avg = (a) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+  function statsFor(n) {
+    const rs = latest().filter((r) => r.team === n);
+    const per = {}; beatKeys.forEach((k) => { const v = rs.map((r) => r[k]).filter(Boolean); per[k] = { avg: avg(v), dist: [1, 2, 3, 4, 5].map((s) => v.filter((x) => x === s).length) }; });
+    const all = beatKeys.map((k) => per[k].avg).filter((x) => x !== null);
+    return { rs, per, overall: avg(all) };
+  }
+  function render() {
+    document.querySelectorAll('#teamBtns button').forEach((b) => {
+      const n = +b.dataset.t; b.classList.toggle('on', n === state.now_team);
+      const c = statsFor(n).rs.length; const s = b.querySelector('.c'); s.textContent = c; s.classList.toggle('hide', !c);
+    });
+    $('openBtn').textContent = 'Feedback: ' + (state.open ? 'open' : 'closed');
+    $('cmtToggle').textContent = 'Comments: ' + (showCmts ? 'shown' : 'hidden');
+    $('cmts').classList.toggle('hide', !showCmts); $('cmtHidden').classList.toggle('hide', showCmts);
+    const t = teams.find((x) => x.n === state.now_team);
+    if (!t) {
+      $('tNum').textContent = 'Between talks'; $('tTitle').textContent = 'Scan the code to get ready'; $('tMembers').textContent = 'Pick your team once. The page follows the team on stage.';
+      $('tDecision').textContent = ''; $('tCount').textContent = latest().length ? latest().length + ' pieces of feedback so far tonight' : ''; $('bars').classList.add('hide'); $('cmts').classList.add('hide'); $('cmtHidden').classList.add('hide');
+    } else {
+      const st = statsFor(t.n);
+      $('bars').classList.remove('hide');
+      $('tNum').textContent = 'Team ' + t.n + ' · now presenting'; $('tTitle').textContent = t.title; $('tMembers').textContent = t.members; $('tDecision').textContent = t.decision;
+      $('tCount').textContent = st.rs.length + (st.rs.length === 1 ? ' response' : ' responses');
+      document.querySelectorAll('.bar').forEach((el) => {
+        const p = st.per[el.dataset.b]; el.querySelector('.v').innerHTML = (p.avg ? p.avg.toFixed(1) : '–') + '<small> / 5</small>';
+        el.querySelector('.fill').style.width = (p.avg ? (p.avg / 5) * 100 : 0) + '%';
+        const mx = Math.max(1, ...p.dist); el.querySelectorAll('.dist div').forEach((d, i) => { d.style.height = Math.max(2, (p.dist[i] / mx) * 34) + 'px'; d.title = (i + 1) + ': ' + p.dist[i]; });
+      });
+      const qs = st.rs.filter((r) => r.question).reverse(), ws = st.rs.filter((r) => r.worked).reverse();
+      $('qn').textContent = qs.length ? '(' + qs.length + ')' : ''; $('wn').textContent = ws.length ? '(' + ws.length + ')' : '';
+      $('qs').innerHTML = qs.map((r) => '<div class="cmt">' + esc(r.question) + '</div>').join('') || '<p class="empty">No questions yet.</p>';
+      $('ws').innerHTML = ws.map((r) => '<div class="cmt w">' + esc(r.worked) + '</div>').join('') || '<p class="empty">Nothing yet.</p>';
+    }
+    $('allRows').innerHTML = teams.map((x) => {
+      const st = statsFor(x.n);
+      return '<tr class="' + (x.n === state.now_team ? 'cur' : '') + '"><td class="num">' + x.n + '</td><td>' + esc(x.title) + '</td><td class="num">' + st.rs.length + '</td>' +
+        beatKeys.map((k) => '<td class="num">' + (st.per[k].avg ? st.per[k].avg.toFixed(1) : '–') + '</td>').join('') + '<td class="num"><b>' + (st.overall ? st.overall.toFixed(2) : '–') + '</b></td></tr>';
+    }).join('');
+  }
+  async function refresh() {
+    try { const j = await api({ action: 'results' }); state = { now_team: j.now_team, open: j.open }; rows = j.rows; render(); }
+    catch (e) { if (e.status === 401) { showGate('That PIN did not work.'); } }
+  }
+  function showGate(msg) { $('gate').classList.remove('hide'); $('board').classList.add('hide'); $('gerr').textContent = msg || ''; }
+  async function enter() {
+    pin = $('pin').value.trim();
+    try { await api({ action: 'results' }); try { localStorage.setItem('isom839-peer-pin', pin); } catch (e) {}
+      $('gate').classList.add('hide'); $('board').classList.remove('hide'); refresh(); }
+    catch (e) { $('gerr').textContent = e.status === 401 ? 'That PIN did not work.' : e.message; }
+  }
+  $('enter').addEventListener('click', enter);
+  $('pin').addEventListener('keydown', (e) => { if (e.key === 'Enter') enter(); });
+  document.querySelectorAll('#teamBtns button').forEach((b) => b.addEventListener('click', async () => {
+    const n = +b.dataset.t; state.now_team = n; render(); await api({ action: 'set', now_team: n }).catch(() => {}); refresh();
+  }));
+  $('clear').addEventListener('click', async () => { state.now_team = null; render(); await api({ action: 'set', now_team: null }).catch(() => {}); refresh(); });
+  $('openBtn').addEventListener('click', async () => { state.open = !state.open; render(); await api({ action: 'set', open: state.open }).catch(() => {}); refresh(); });
+  $('cmtToggle').addEventListener('click', () => { showCmts = !showCmts; render(); });
+  $('tabTeam').addEventListener('click', () => { view = 'team'; $('viewTeam').classList.remove('hide'); $('viewAll').classList.add('hide'); $('tabTeam').classList.add('on'); $('tabAll').classList.remove('on'); });
+  $('tabAll').addEventListener('click', () => { view = 'all'; $('viewAll').classList.remove('hide'); $('viewTeam').classList.add('hide'); $('tabAll').classList.add('on'); $('tabTeam').classList.remove('on'); });
+  $('csv').addEventListener('click', () => {
+    const cols = ['created_at', 'team', 'rater_team', ...beatKeys, 'worked', 'question'];
+    const q = (v) => v === null || v === undefined ? '' : '"' + String(v).replace(/"/g, '""') + '"';
+    const csv = [cols.join(',')].concat(latest().sort((a, b) => a.team - b.team).map((r) => cols.map((c) => q(r[c])).join(','))).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'isom839-peer-feedback-2026-12-16.csv'; a.click();
+  });
+  if (pin) { api({ action: 'results' }).then(() => { $('gate').classList.add('hide'); $('board').classList.remove('hide'); refresh(); }).catch(() => showGate()); } else showGate();
+  setInterval(() => { if (!$('board').classList.contains('hide')) refresh(); }, 4000);
+</script>
+</body>
+</html>
