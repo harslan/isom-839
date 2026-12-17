@@ -1,0 +1,97 @@
+---
+// One link for the whole final night. Students pick their team once; the page shows what to do right now.
+import { finalTeams } from '../data/final-teams';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ISOM 839 · Tonight</title>
+<style is:global>
+  :root { --bg:#0d0c0a; --card:#161412; --border:#2e2a24; --text:#f2ede4; --text2:#a8a196; --gold:#f2b135; --green:#5fd38d; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 22px 16px 60px; }
+  .kicker { font: 600 12px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  h1 { font-size: 2rem; line-height: 1.1; margin: 8px 0 6px; }
+  h1 span { color: var(--gold); }
+  .lede { color: var(--text2); margin: 0 0 18px; }
+  .who { display:grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+  .who button { height: 54px; border-radius: 14px; border:1px solid var(--border); background: var(--card); color: var(--text); font: 800 1.2rem ui-monospace, Menlo, monospace; }
+  .who button.on { background: var(--gold); color:#0d0c0a; border-color: var(--gold); }
+  .guest { width:100%; background:none; border:none; color: var(--text2); font: inherit; font-size: .9rem; text-decoration: underline; padding: 6px; }
+  a.step { display:flex; gap: 14px; align-items:center; text-decoration:none; color: var(--text); background: var(--card); border:1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+  a.step .n { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; display:grid; place-items:center; font: 800 1.2rem ui-monospace, Menlo, monospace; background: #0f0e0c; border:1px solid var(--border); color: var(--gold); }
+  a.step b { display:block; font-size: 1.12rem; }
+  a.step small { display:block; color: var(--text2); font-size: .9rem; }
+  a.step .go { margin-left:auto; color: var(--text2); font-size: 1.4rem; }
+  a.step.now { border-color: var(--green); box-shadow: 0 0 0 1px var(--green) inset; }
+  a.step.now .n { background: var(--green); color:#0d0c0a; border-color: var(--green); }
+  .pill { display:inline-block; font: 700 .66rem ui-monospace, Menlo, monospace; letter-spacing:.1em; text-transform: uppercase; color: var(--green); margin-bottom: 2px; }
+  .me { color: var(--text2); font-size: .9rem; text-align:center; margin-top: 18px; }
+  .me button { background:none; border:none; color: var(--gold); font: inherit; text-decoration: underline; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">ISOM 839 · Final Night · Dec 16</div>
+
+  <section id="pick">
+    <h1>Hi! Which team <span>are you on?</span></h1>
+    <p class="lede">Tap once. This page does the rest all night.</p>
+    <div class="who">{finalTeams.map((t) => <button data-me={t.n}>{t.n}</button>)}</div>
+    <button class="guest" data-me="0">I'm a guest</button>
+  </section>
+
+  <section id="steps" class="hide">
+    <h1 id="hello">Team <span>6</span></h1>
+    <p class="lede" id="sub">Three things tonight. That's it.</p>
+
+    <a class="step" id="s1" href="/lineup"><div class="n">1</div><div><span class="pill hide" id="p1">Do this now</span><b>Pick our slot</b><small id="s1t">One person per team. First come, first served.</small></div><span class="go">›</span></a>
+    <a class="step" id="s2" href="/feedback"><div class="n">2</div><div><span class="pill hide" id="p2">On stage now</span><b id="s2b">Rate each team</b><small id="s2t">Four taps while they present. Anonymous.</small></div><span class="go">›</span></a>
+    <a class="step" id="s3" href="/deck/make"><div class="n">3</div><div><span class="pill hide" id="p3">Your turn</span><b>Make our card + add one line</b><small>For the class deck. It stays online after tonight.</small></div><span class="go">›</span></a>
+
+    <a class="step" href="/deck" style="background:transparent"><div class="n" style="color:var(--text)">★</div><div><b>See the deck</b><small>Solved. The ISOM 839 class of Fall 2026.</small></div><span class="go">›</span></a>
+
+    <p class="me">Not <span id="meL"></span>? <button id="change">Change team</button></p>
+  </section>
+</main>
+
+<script define:vars={{ teams: finalTeams }}>
+  const $ = (id) => document.getElementById(id);
+  let me = null; try { me = JSON.parse(localStorage.getItem('isom839-peer-me') || 'null'); } catch (e) {}
+  let lineup = [], live = null;
+  const set = (n) => { me = n; try { localStorage.setItem('isom839-peer-me', JSON.stringify(n)); } catch (e) {} show(); };
+  document.querySelectorAll('[data-me]').forEach((b) => b.addEventListener('click', () => set(+b.dataset.me)));
+  $('change').addEventListener('click', () => { $('pick').classList.remove('hide'); $('steps').classList.add('hide'); });
+  function show() {
+    if (me === null) return;
+    $('pick').classList.add('hide'); $('steps').classList.remove('hide');
+    const t = teams.find((x) => x.n === me);
+    $('hello').innerHTML = t ? 'Team <span>' + t.n + '</span>' : 'Welcome, <span>guest</span>';
+    $('sub').textContent = t ? t.title : 'Rate the teams and enjoy the night.';
+    $('meL').textContent = t ? 'Team ' + t.n : 'a guest';
+    $('s1').classList.toggle('hide', !t); $('s3').querySelector('b').textContent = t ? 'Make our card + add one line' : 'Add one line to the class wall';
+    paint();
+  }
+  function paint() {
+    const mine = lineup.find((r) => r.team === me);
+    const claimed = !!mine;
+    $('s1t').textContent = claimed ? 'Done: we present in slot ' + mine.slot + '.' : 'One person per team. First come, first served.';
+    const onStage = teams.find((x) => x.n === live);
+    $('s2b').textContent = onStage ? (live === me ? "You're on! Good luck :)" : 'Rate Team ' + onStage.n) : 'Rate each team';
+    $('s2t').textContent = onStage ? onStage.title : 'Four taps while they present. Anonymous.';
+    const myTurnDone = mine && live && lineup.findIndex((r) => r.team === live) > lineup.findIndex((r) => r.team === me);
+    $('p1').classList.toggle('hide', claimed || !me); $('s1').classList.toggle('now', !claimed && !!me);
+    $('p2').classList.toggle('hide', !onStage); $('s2').classList.toggle('now', !!onStage && (claimed || !me));
+    $('p3').classList.toggle('hide', !myTurnDone); $('s3').classList.toggle('now', !!myTurnDone);
+  }
+  async function poll() {
+    try { const r = await fetch('/api/peer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'lineup' }) }); const j = await r.json(); if (j.ok) { lineup = j.lineup; live = j.now_team; paint(); } } catch (e) {}
+  }
+  show(); poll(); setInterval(poll, 5000);
+</script>
+</body>
+</html>

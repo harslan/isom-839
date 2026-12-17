@@ -3,7 +3,7 @@
 // Instructor only: every call needs the PIN, checked by the Supabase edge function.
 import QRCode from 'qrcode';
 import { finalTeams, beats } from '../../data/final-teams';
-const qr = await QRCode.toString('https://isom-839.vercel.app/feedback', { type: 'svg', margin: 1, color: { dark: '#0d0c0a', light: '#ffffff' } });
+const qr = await QRCode.toString('https://isom-839.vercel.app/tonight', { type: 'svg', margin: 1, color: { dark: '#0d0c0a', light: '#ffffff' } });
 ---
 <!doctype html>
 <html lang="en">
@@ -77,8 +77,8 @@ const qr = await QRCode.toString('https://isom-839.vercel.app/feedback', { type:
 <div class="wrap hide" id="board">
   <aside class="side">
     <div class="qr" set:html={qr} />
-    <div class="url">isom-839.vercel.app<span>/feedback</span></div>
-    <p class="scan">Scan, pick your team once, then rate each talk.</p>
+    <div class="url">isom-839.vercel.app<span>/tonight</span></div>
+    <p class="scan">One link for tonight: your slot, your ratings, your card.</p>
     <div class="ctl">
       <div class="kicker">Now presenting</div>
       <div class="row" id="teamBtns">
