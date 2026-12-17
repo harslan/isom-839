@@ -1,6 +1,20 @@
 ---
 // The Decision Deck, input side: each team fills its own card; every student adds one line to the class wall.
 import { finalTeams } from '../../data/final-teams';
+const starters = [
+  'Before this class I thought… Now I know…',
+  'The idea I will use at work first:',
+  'A constraint is just…',
+  'The session I will remember most:',
+  'Shadow prices taught me…',
+  'If my boss asks "why that answer?", I will…',
+  'The best thing about building our own model:',
+  'Sensitivity analysis changed how I…',
+  'Gut feel is fine until…',
+  'What surprised me most this semester:',
+  'One thing I will tell a friend about prescriptive analytics:',
+  'AI can write the model, but…',
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -35,6 +49,9 @@ import { finalTeams } from '../../data/final-teams';
   .note { color: var(--text2); font-size: .85rem; text-align:center; margin-top: 22px; }
   .note a { color: var(--gold); }
   .hide { display:none; }
+  .chips { display:flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .chips button { font: inherit; font-size: .85rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 11px; text-align:left; }
+  .chips button:active { border-color: var(--gold); }
 </style>
 </head>
 <body>
@@ -61,6 +78,8 @@ import { finalTeams } from '../../data/final-teams';
   <h2>One thing I'm keeping</h2>
   <p class="lede">Everyone, not just one per team. One line from this semester you want to remember: an idea, a moment, a sentence. It goes on the class wall.</p>
   <form id="wall" autocomplete="off">
+    <div class="kicker" style="color:var(--text2);margin-bottom:6px">Need a start? Tap one</div>
+    <div class="chips" id="chips">{starters.map((x) => <button type="button">{x}</button>)}</div>
     <div class="q"><textarea id="note" maxlength="280" placeholder="e.g. Every constraint is a sentence someone in the business said."></textarea>
       <input id="first_name" maxlength="40" placeholder="Your first name (optional)" style="margin-top:8px" /></div>
     <button class="go" id="saveNote" type="submit">Add to the wall →</button>
@@ -102,6 +121,9 @@ import { finalTeams } from '../../data/final-teams';
     catch (x) { msg.className = 'ok err'; msg.textContent = x.message; }
     $('saveCard').disabled = false;
   });
+  document.querySelectorAll('#chips button').forEach((b) => b.addEventListener('click', () => {
+    const t = $('note'); t.value = b.textContent.replace(/…$/, '').replace(/… Now I know…$/, '… Now I know ') + ' '; t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  }));
   $('wall').addEventListener('submit', async (e) => {
     e.preventDefault(); const msg = $('noteMsg'); msg.className = 'ok'; msg.textContent = '';
     if (!$('note').value.trim()) { msg.className = 'ok err'; msg.textContent = 'Write one line first.'; return; }
