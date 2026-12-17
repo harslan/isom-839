@@ -1,0 +1,115 @@
+---
+// The Decision Deck, input side: each team fills its own card; every student adds one line to the class wall.
+import { finalTeams } from '../../data/final-teams';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ISOM 839 · Make Your Card</title>
+<style is:global>
+  :root { --bg:#0d0c0a; --card:#161412; --border:#2e2a24; --text:#f2ede4; --text2:#a8a196; --gold:#f2b135; --green:#5fd38d; --red:#e2725b; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 18px 16px 80px; }
+  .kicker { font: 600 12px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 6px 0 4px; }
+  h1 span { color: var(--gold); }
+  h2 { font-size: 1.25rem; margin: 30px 0 4px; }
+  .lede { color: var(--text2); margin: 0 0 14px; font-size: .95rem; }
+  .who { display:flex; gap:6px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .who button { min-width: 46px; height: 42px; border-radius: 999px; border:1px solid var(--border); background: var(--card); color: var(--text); font: 700 .95rem ui-monospace, Menlo, monospace; padding: 0 12px; }
+  .who button.on { background: var(--gold); color:#0d0c0a; border-color: var(--gold); }
+  .q { background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .q label { display:block; font-weight: 700; }
+  .q .h { color: var(--text2); font-size: .86rem; margin: 0 0 8px; }
+  input, textarea { width: 100%; font: inherit; color: var(--text); background: #0f0e0c; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--gold); border-color: transparent; }
+  .row2 { display:grid; grid-template-columns: 110px 1fr; gap: 8px; }
+  .go { width: 100%; font: 700 1.05rem ui-monospace, Menlo, monospace; padding: 15px; border-radius: 999px; border: none; background: var(--gold); color: #0d0c0a; margin-top: 4px; }
+  .go:disabled { opacity: .5; }
+  .ok { color: var(--green); min-height: 1.3em; font-size: .95rem; margin-top: 8px; }
+  .err { color: var(--red); }
+  .note { color: var(--text2); font-size: .85rem; text-align:center; margin-top: 22px; }
+  .note a { color: var(--gold); }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">ISOM 839 · The Decision Deck · Fall 2026</div>
+  <h1>Turn your project into <span>a card</span></h1>
+  <p class="lede">Every team gets a collectible card in the class deck. The room's scores and kind words from tonight go on the back on their own. One person per team fills this in. Edit any time.</p>
+
+  <div class="kicker" style="color:var(--text2)">My team</div>
+  <div class="who" id="who">{finalTeams.map((t) => <button data-me={t.n}>{t.n}</button>)}</div>
+
+  <form id="card" class="hide" autocomplete="off">
+    <div class="q"><label for="nickname">Team name</label><p class="h">Optional. Something fun. Otherwise we use your project title.</p><input id="nickname" maxlength="60" placeholder="e.g. The Eight Minute Club" /></div>
+    <div class="q"><label for="members">Who you are</label><p class="h">First names are perfect.</p><input id="members" maxlength="200" /></div>
+    <div class="q"><label>Your headline number</label><p class="h">The one number your model is proud of.</p>
+      <div class="row2"><input id="headline" maxlength="40" placeholder="1,840" /><input id="headline_label" maxlength="120" placeholder="more residents within 8 minutes" /></div></div>
+    <div class="q"><label for="fought">The constraint we fought hardest</label><textarea id="fought" maxlength="300" placeholder="e.g. Every station keeps at least one ambulance overnight."></textarea></div>
+    <div class="q"><label for="aha">The moment it clicked</label><textarea id="aha" maxlength="300" placeholder="e.g. When Gurobi moved two ambulances we never would have touched."></textarea></div>
+    <div class="q"><label for="advice">One line for next year's class</label><textarea id="advice" maxlength="300" placeholder="e.g. Pick a decision someone actually owns. The model gets easier."></textarea></div>
+    <button class="go" id="saveCard" type="submit">Save our card →</button>
+    <p class="ok" id="cardMsg"></p>
+  </form>
+
+  <h2>One thing I'm keeping</h2>
+  <p class="lede">Everyone, not just one per team. One line from this semester you want to remember: an idea, a moment, a sentence. It goes on the class wall.</p>
+  <form id="wall" autocomplete="off">
+    <div class="q"><textarea id="note" maxlength="280" placeholder="e.g. Every constraint is a sentence someone in the business said."></textarea>
+      <input id="first_name" maxlength="40" placeholder="Your first name (optional)" style="margin-top:8px" /></div>
+    <button class="go" id="saveNote" type="submit">Add to the wall →</button>
+    <p class="ok" id="noteMsg"></p>
+  </form>
+
+  <p class="note">See the deck come together live at <a href="/deck">/deck</a></p>
+</main>
+
+<script define:vars={{ teams: finalTeams }}>
+  const $ = (id) => document.getElementById(id);
+  const fields = ['nickname', 'members', 'headline', 'headline_label', 'fought', 'aha', 'advice'];
+  let me = null; try { me = JSON.parse(localStorage.getItem('isom839-peer-me') || 'null'); } catch (e) {}
+  let device = null; try { device = JSON.parse(localStorage.getItem('isom839-peer-device') || 'null'); } catch (e) {}
+  if (!device) { device = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); try { localStorage.setItem('isom839-peer-device', JSON.stringify(device)); } catch (e) {} }
+  const api = async (body) => {
+    const r = await fetch('/api/peer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || 'Could not reach the server. Please try again.');
+    return j;
+  };
+  async function pick(n) {
+    me = n; try { localStorage.setItem('isom839-peer-me', JSON.stringify(me)); } catch (e) {}
+    document.querySelectorAll('#who button').forEach((b) => b.classList.toggle('on', +b.dataset.me === me));
+    if (!me) { $('card').classList.add('hide'); return; }
+    $('card').classList.remove('hide');
+    fields.forEach((k) => $(k).value = '');
+    const t = teams.find((x) => x.n === me);
+    $('members').value = t.members;
+    try { const d = await api({ action: 'deck' }); const c = (d.cards || []).find((x) => x.team === me); if (c) fields.forEach((k) => { if (c[k]) $(k).value = c[k]; }); } catch (e) {}
+  }
+  document.querySelectorAll('#who button').forEach((b) => b.addEventListener('click', () => pick(+b.dataset.me)));
+  if (me) pick(me);
+  $('card').addEventListener('submit', async (e) => {
+    e.preventDefault(); const msg = $('cardMsg'); msg.className = 'ok'; msg.textContent = '';
+    const body = { action: 'card_save', team: me }; fields.forEach((k) => body[k] = $(k).value);
+    $('saveCard').disabled = true;
+    try { await api(body); msg.innerHTML = 'Saved. <a href="/deck#team-' + me + '" style="color:var(--gold)">See your card →</a>'; }
+    catch (x) { msg.className = 'ok err'; msg.textContent = x.message; }
+    $('saveCard').disabled = false;
+  });
+  $('wall').addEventListener('submit', async (e) => {
+    e.preventDefault(); const msg = $('noteMsg'); msg.className = 'ok'; msg.textContent = '';
+    if (!$('note').value.trim()) { msg.className = 'ok err'; msg.textContent = 'Write one line first.'; return; }
+    $('saveNote').disabled = true;
+    try { await api({ action: 'note_add', device, team: me || null, note: $('note').value, first_name: $('first_name').value }); $('note').value = ''; msg.textContent = 'On the wall. Thank you :) Add another if you like.'; }
+    catch (x) { msg.className = 'ok err'; msg.textContent = x.message; }
+    $('saveNote').disabled = false;
+  });
+</script>
+</body>
+</html>

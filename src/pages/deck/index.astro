@@ -1,0 +1,175 @@
+---
+// The Decision Deck: ISOM 839 Fall 2026 class memory. One collectible card per team, built from the team's own
+// card (/deck/make), the room's peer feedback from presentation night, and the class wall. Updates live.
+import { finalTeams } from '../../data/final-teams';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Solved. · The ISOM 839 Decision Deck · Fall 2026</title>
+<meta name="description" content="Eight real decisions, modeled and solved by the ISOM 839 Prescriptive Analytics class of Fall 2026 at Suffolk University." />
+<meta property="og:title" content="Solved. · The ISOM 839 Decision Deck" />
+<meta property="og:description" content="Eight real decisions, modeled and solved by the ISOM 839 class of Fall 2026." />
+<style is:global>
+  :root { --paper:#f3ede2; --paper2:#ebe3d4; --ink:#1d1a16; --ink2:#6b6257; --line:#d8cdb9; --gold:#c98a12; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: var(--paper); color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  .mono { font-family: ui-monospace, Menlo, monospace; }
+  header { max-width: 1180px; margin: 0 auto; padding: 56px 24px 10px; }
+  .eyebrow { font: 600 12px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--ink2); }
+  h1 { font-size: clamp(4rem, 12vw, 8.5rem); line-height: .9; margin: 14px 0 10px; letter-spacing: -.03em; }
+  h1 em { color: var(--gold); font-style: normal; }
+  .sub { font-size: 1.35rem; max-width: 34ch; color: var(--ink); margin: 0; }
+  .stats { display:flex; flex-wrap: wrap; gap: 12px 34px; margin: 30px 0 6px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat b { display:block; font: 800 2rem ui-monospace, Menlo, monospace; line-height: 1.1; }
+  .stat span { color: var(--ink2); font-size: .9rem; }
+  .hint { color: var(--ink2); font-size: .95rem; margin: 18px 0 0; }
+  .hint a { color: var(--ink); }
+  section { max-width: 1180px; margin: 0 auto; padding: 20px 24px; }
+  .deck { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; padding-top: 10px; }
+  .card { perspective: 1400px; aspect-ratio: 5 / 7.4; cursor: pointer; scroll-margin-top: 30px; }
+  .card .in { position: relative; width:100%; height:100%; transition: transform .7s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+  .card.flip .in { transform: rotateY(180deg); }
+  .face { position:absolute; inset:0; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 14px 30px -12px rgba(40,30,10,.35); }
+  .front { color: #fffaf0; padding: 18px 18px 16px; display:flex; flex-direction: column; }
+  .front::after { content:''; position:absolute; inset: 8px; border: 1px solid rgba(255,255,255,.28); border-radius: 12px; pointer-events:none; }
+  .front .top { display:flex; justify-content: space-between; align-items: flex-start; }
+  .front .num { font: 800 3rem ui-monospace, Menlo, monospace; line-height: .9; opacity: .95; }
+  .front .tag { font: 700 .66rem ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; background: rgba(0,0,0,.22); padding: 5px 8px; border-radius: 999px; }
+  .front .nick { font-size: 1.55rem; line-height: 1.1; margin: 18px 0 4px; font-weight: 700; }
+  .front .title { font: 600 .78rem ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+  .front .dec { font-size: .95rem; margin-top: 10px; opacity: .92; }
+  .front .head { margin-top: auto; }
+  .front .big { font: 800 clamp(2.2rem, 4.4vw, 3rem) ui-monospace, Menlo, monospace; line-height: 1; letter-spacing: -.02em; }
+  .front .lab { font-size: .95rem; opacity: .92; margin-top: 4px; }
+  .front .who { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.3); font-size: .9rem; }
+  .front .foot { font: 600 .62rem ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-top: 8px; display:flex; justify-content: space-between; }
+  .back { transform: rotateY(180deg); background: #fffdf8; padding: 16px 16px 12px; display:flex; flex-direction: column; gap: 10px; overflow-y: auto; border: 1px solid var(--line); }
+  .back .bh { display:flex; justify-content: space-between; align-items: baseline; }
+  .back .bh b { font-size: 1.05rem; }
+  .back .bh span { color: var(--ink2); font-size: .8rem; }
+  .beats { display:grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .beat { font-size: .78rem; color: var(--ink2); }
+  .beat .tr { height: 6px; background: var(--paper2); border-radius: 999px; margin-top: 3px; overflow: hidden; }
+  .beat .fl { height: 100%; border-radius: 999px; }
+  .beat b { color: var(--ink); font-family: ui-monospace, Menlo, monospace; float: right; }
+  .q { font-size: .88rem; font-style: italic; border-left: 3px solid var(--line); padding-left: 8px; }
+  .lbl { font: 700 .62rem ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); margin-bottom: 2px; }
+  .back .txt { font-size: .9rem; }
+  .back .share { margin-top: auto; display:flex; justify-content: space-between; align-items:center; font-size: .8rem; color: var(--ink2); }
+  .back .share button { font: 700 .75rem ui-monospace, Menlo, monospace; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 10px; cursor: pointer; color: var(--ink); }
+  .card.hl .face { outline: 3px solid var(--gold); outline-offset: 4px; }
+  h2 { font-size: 2.4rem; margin: 40px 0 4px; letter-spacing: -.01em; }
+  .wall { columns: 4 230px; column-gap: 16px; margin-top: 18px; }
+  .note { break-inside: avoid; background: #fff6cf; padding: 14px 14px 12px; margin: 0 0 16px; border-radius: 3px; box-shadow: 0 8px 18px -10px rgba(60,40,0,.45); font-size: 1rem; }
+  .note:nth-child(3n) { background: #e7f3ea; } .note:nth-child(4n) { background: #f9e3dc; } .note:nth-child(5n) { background: #e3ecf8; }
+  .note .by { color: var(--ink2); font-size: .82rem; margin-top: 6px; }
+  .empty { color: var(--ink2); font-style: italic; }
+  footer { max-width: 1180px; margin: 40px auto 0; padding: 26px 24px 60px; border-top: 1px solid var(--line); color: var(--ink2); font-size: .92rem; display:flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  footer a { color: var(--ink); }
+  @media print { .card .in { transform: none !important; } .back { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">ISOM 839 · Prescriptive Analytics · Suffolk University · Fall 2026</div>
+  <h1 class="serif">Solved<em>.</em></h1>
+  <p class="sub serif">Eight real decisions, modeled and solved by the class of Fall 2026.</p>
+  <div class="stats">
+    <div class="stat"><b>8</b><span>decisions solved</span></div>
+    <div class="stat"><b>17</b><span>decision-makers</span></div>
+    <div class="stat"><b id="sRatings">0</b><span>ratings from the room</span></div>
+    <div class="stat"><b id="sWords">0</b><span>kind words</span></div>
+    <div class="stat"><b id="sNotes">0</b><span>lines on the wall</span></div>
+  </div>
+  <p class="hint">Tap a card to flip it. On the back: what the room said on presentation night. Teams, <a href="/deck/make">make your card here</a>.</p>
+</header>
+
+<section>
+  <div class="deck" id="deck">
+    {finalTeams.map((t) => (
+      <div class="card" id={`team-${t.n}`} data-t={t.n}>
+        <div class="in">
+          <div class="face front" style={`background: linear-gradient(155deg, hsl(${t.hue} 62% 42%), hsl(${(t.hue + 28) % 360} 58% 24%))`}>
+            <div class="top"><div class="num">{String(t.n).padStart(2, '0')}</div><div class="tag">{t.model}</div></div>
+            <div class="nick serif" data-f="nick">{t.title}</div>
+            <div class="title" data-f="title"></div>
+            <div class="dec">{t.decision}</div>
+            <div class="head"><div class="big" data-f="big"></div><div class="lab" data-f="lab"></div></div>
+            <div class="who" data-f="who">{t.members}</div>
+            <div class="foot"><span>The Decision Deck</span><span>{t.n} / 8</span></div>
+          </div>
+          <div class="face back">
+            <div class="bh"><b class="serif">{t.title}</b><span data-f="n">No ratings yet</span></div>
+            <div class="beats" data-f="beats"></div>
+            <div data-f="quotes"></div>
+            <div data-f="fought"></div>
+            <div data-f="aha"></div>
+            <div data-f="advice"></div>
+            <div class="share"><span>Team {t.n} · Dec 16, 2026</span><button data-share={t.n}>Copy link</button></div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section>
+  <h2 class="serif">What we're keeping</h2>
+  <p class="hint" style="margin-top:4px">One line each, from the people in the room. <a href="/deck/make">Add yours</a>.</p>
+  <div class="wall" id="wall"><p class="empty">The wall fills up tonight.</p></div>
+</section>
+
+<footer>
+  <span>Taught by Prof. Hasan Arslan · Sawyer Business School · Suffolk University · December 16, 2026</span>
+  <span><a href="/">Class website</a></span>
+</footer>
+
+<script define:vars={{ teams: finalTeams }}>
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const beatsDef = [['decision', 'Decision'], ['model', 'Model'], ['answer', 'Answer'], ['sensitivity', 'Sensitivity']];
+  document.querySelectorAll('.card').forEach((c) => c.addEventListener('click', (e) => { if (e.target.closest('button')) return; c.classList.toggle('flip'); }));
+  document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+    const url = location.origin + '/deck#team-' + b.dataset.share;
+    try { await navigator.clipboard.writeText(url); b.textContent = 'Copied'; } catch (e) { b.textContent = url; }
+    setTimeout(() => (b.textContent = 'Copy link'), 1600);
+  }));
+  function setF(card, f, html) { const el = card.querySelector('[data-f="' + f + '"]'); if (el) el.innerHTML = html; }
+  function render(d) {
+    const cards = d.cards || [], stats = d.stats || {}, notes = d.notes || [];
+    let ratings = 0, words = 0;
+    teams.forEach((t) => {
+      const el = document.getElementById('team-' + t.n); const c = cards.find((x) => x.team === t.n) || {}; const s = stats[t.n] || { n: 0, worked: [] };
+      ratings += s.n || 0; words += (s.worked || []).length;
+      const hue = t.hue;
+      setF(el, 'nick', esc(c.nickname || t.title));
+      setF(el, 'title', c.nickname ? esc(t.title) : '');
+      setF(el, 'big', c.headline ? esc(c.headline) : '');
+      setF(el, 'lab', c.headline_label ? esc(c.headline_label) : (c.headline ? '' : '<span style="opacity:.75">Card coming soon</span>'));
+      setF(el, 'who', esc(c.members || t.members));
+      setF(el, 'n', s.n ? s.n + (s.n === 1 ? ' rating' : ' ratings') : 'No ratings yet');
+      setF(el, 'beats', s.n ? beatsDef.map(([k, l]) => '<div class="beat">' + l + ' <b>' + (s[k] ? s[k].toFixed(1) : '–') + '</b><div class="tr"><div class="fl" style="width:' + ((s[k] || 0) / 5 * 100) + '%;background:hsl(' + hue + ' 55% 45%)"></div></div></div>').join('') : '');
+      const qs = (s.worked || []).slice(-3).reverse();
+      setF(el, 'quotes', qs.length ? '<div class="lbl">The room said</div>' + qs.map((q) => '<div class="q">“' + esc(q) + '”</div>').join('<div style="height:5px"></div>') : '');
+      setF(el, 'fought', c.fought ? '<div class="lbl">The constraint we fought</div><div class="txt">' + esc(c.fought) + '</div>' : '');
+      setF(el, 'aha', c.aha ? '<div class="lbl">The moment it clicked</div><div class="txt">' + esc(c.aha) + '</div>' : '');
+      setF(el, 'advice', c.advice ? '<div class="lbl">For next year’s class</div><div class="txt serif" style="font-size:1rem">' + esc(c.advice) + '</div>' : '');
+    });
+    document.getElementById('sRatings').textContent = ratings;
+    document.getElementById('sWords').textContent = words;
+    document.getElementById('sNotes').textContent = notes.length;
+    document.getElementById('wall').innerHTML = notes.length ? notes.map((n) => '<div class="note serif">' + esc(n.note) + (n.first_name ? '<div class="by">— ' + esc(n.first_name) + '</div>' : '') + '</div>').join('') : '<p class="empty">The wall fills up tonight.</p>';
+  }
+  async function load() {
+    try { const r = await fetch('/api/peer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'deck' }) }); const j = await r.json(); if (j.ok) render(j); } catch (e) {}
+  }
+  load(); setInterval(load, 12000);
+  const h = location.hash.match(/^#team-(\d)$/);
+  if (h) { const el = document.getElementById('team-' + h[1]); if (el) { el.classList.add('hl'); setTimeout(() => el.scrollIntoView({ block: 'center' }), 300); } }
+</script>
+</body>
+</html>
