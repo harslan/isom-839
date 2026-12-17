@@ -1,0 +1,99 @@
+---
+// Final night lineup: each team claims its own presentation slot from a phone. First come, first served.
+import { finalTeams } from '../data/final-teams';
+const times = ['7:50', '8:04', '8:18', '8:32', '8:56', '9:10', '9:24', '9:38']; // break after slot 4
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ISOM 839 · Tonight's Lineup</title>
+<style is:global>
+  :root { --bg:#0d0c0a; --card:#161412; --border:#2e2a24; --text:#f2ede4; --text2:#a8a196; --gold:#f2b135; --green:#5fd38d; --red:#e2725b; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 18px 16px 70px; }
+  .kicker { font: 600 12px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 6px 0 4px; }
+  h1 span { color: var(--gold); }
+  .lede { color: var(--text2); margin: 0 0 14px; font-size: .95rem; }
+  .who { display:flex; gap:6px; flex-wrap: wrap; margin: 0 0 14px; }
+  .who button { min-width: 46px; height: 42px; border-radius: 999px; border:1px solid var(--border); background: var(--card); color: var(--text); font: 700 .95rem ui-monospace, Menlo, monospace; padding: 0 12px; }
+  .who button.on { background: var(--gold); color:#0d0c0a; border-color: var(--gold); }
+  .slot { display:grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items:center; background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+  .slot .n { font: 800 1.5rem ui-monospace, Menlo, monospace; color: var(--gold); line-height:1; }
+  .slot .n small { display:block; font: 600 .72rem ui-monospace, Menlo, monospace; color: var(--text2); margin-top: 4px; }
+  .slot .t { font-weight: 700; }
+  .slot .m { color: var(--text2); font-size: .85rem; }
+  .slot .open { color: var(--text2); font-style: italic; }
+  .slot button { font: 700 .85rem ui-monospace, Menlo, monospace; padding: 10px 12px; border-radius: 999px; border: none; background: var(--gold); color:#0d0c0a; }
+  .slot button.ghost { background: transparent; border:1px solid var(--border); color: var(--text2); }
+  .slot.mine { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .slot.live { border-color: var(--green); }
+  .brk { text-align:center; color: var(--text2); font: 600 .78rem ui-monospace, Menlo, monospace; letter-spacing:.12em; margin: 10px 0 12px; }
+  .err { color: var(--red); min-height: 1.3em; font-size: .95rem; }
+  .note { color: var(--text2); font-size: .85rem; margin-top: 14px; }
+  .note a { color: var(--gold); }
+  @media (min-width: 1000px) { main { max-width: 980px; } .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 0 14px; } .brk { grid-column: span 2; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">ISOM 839 · Final Presentations · Dec 16</div>
+  <h1>Pick your <span>slot</span></h1>
+  <p class="lede">One person per team does this. Tap your team, then claim a free slot. You can move to another free slot until we start.</p>
+
+  <div class="kicker" style="color:var(--text2)">My team</div>
+  <div class="who" id="who">{finalTeams.map((t) => <button data-me={t.n}>{t.n}</button>)}</div>
+
+  <div class="grid2" id="slots">
+    {times.map((tm, i) => (
+      <>
+        <div class="slot" data-slot={i + 1}>
+          <div class="n">{i + 1}<small>~{tm}</small></div>
+          <div class="body"><span class="open">Open</span></div>
+          <div class="act"></div>
+        </div>
+        {i === 3 && <div class="brk">· · · 5 MINUTE BREAK · · ·</div>}
+      </>
+    ))}
+  </div>
+  <p class="err" id="err"></p>
+  <p class="note">Times are a guide: about 9 minutes to present plus the model defense. While you listen, rate each team at <a href="/feedback">/feedback</a>.</p>
+</main>
+
+<script define:vars={{ teams: finalTeams }}>
+  const $ = (id) => document.getElementById(id);
+  let me = null; try { me = JSON.parse(localStorage.getItem('isom839-peer-me') || 'null'); } catch (e) {}
+  if (me === 0) me = null;
+  let lineup = [], live = null, busy = false;
+  const api = async (body) => {
+    const r = await fetch('/api/peer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (j.lineup) lineup = j.lineup;
+    if (!r.ok || !j.ok) throw new Error(j.error || 'Could not reach the server. Please try again.');
+    return j;
+  };
+  function render() {
+    document.querySelectorAll('#who button').forEach((b) => b.classList.toggle('on', +b.dataset.me === me));
+    lineup.forEach((row) => {
+      const el = document.querySelector('[data-slot="' + row.slot + '"]'); if (!el) return;
+      const t = teams.find((x) => x.n === row.team);
+      el.classList.toggle('mine', !!me && row.team === me);
+      el.classList.toggle('live', !!live && row.team === live);
+      el.querySelector('.body').innerHTML = t ? '<div class="t">Team ' + t.n + ' · ' + t.title + '</div><div class="m">' + t.members + (live === t.n ? ' · <b style="color:var(--green)">on stage</b>' : '') + '</div>' : '<span class="open">Open</span>';
+      const act = el.querySelector('.act'); act.innerHTML = '';
+      if (!me) return;
+      if (!t) { const b = document.createElement('button'); b.textContent = 'Claim'; b.onclick = () => claim(row.slot); act.appendChild(b); }
+      else if (row.team === me) { const b = document.createElement('button'); b.className = 'ghost'; b.textContent = 'Release'; b.onclick = () => release(); act.appendChild(b); }
+    });
+  }
+  async function claim(slot) { if (busy) return; busy = true; $('err').textContent = ''; try { await api({ action: 'claim', team: me, slot }); } catch (x) { $('err').textContent = x.message; } busy = false; render(); }
+  async function release() { if (busy) return; busy = true; try { await api({ action: 'release', team: me }); } catch (x) { $('err').textContent = x.message; } busy = false; render(); }
+  document.querySelectorAll('#who button').forEach((b) => b.addEventListener('click', () => { me = +b.dataset.me; try { localStorage.setItem('isom839-peer-me', JSON.stringify(me)); } catch (e) {} render(); }));
+  async function poll() { try { const j = await api({ action: 'lineup' }); live = j.now_team; render(); } catch (e) {} }
+  poll(); setInterval(poll, 4000);
+</script>
+</body>
+</html>

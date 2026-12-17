@@ -85,10 +85,12 @@ const qr = await QRCode.toString('https://isom-839.vercel.app/feedback', { type:
         {finalTeams.map((t) => (<button data-t={t.n}>{t.n}<span class="c hide"></span></button>))}
       </div>
       <div class="wide">
+        <button id="next" style="grid-column:span 2;background:var(--green);color:#0d0c0a;border-color:var(--green)">Next team →</button>
         <button id="clear">Between talks</button>
         <button id="openBtn">Feedback: open</button>
       </div>
     </div>
+    <div class="ctl" style="margin-top:10px"><div class="kicker">Running order · <a href="/lineup" style="color:var(--text2)">/lineup</a></div><div id="order" style="font-size:.9rem;margin-top:6px;color:var(--text2)">No slots claimed yet.</div></div>
     <p style="color:var(--text2);font-size:.82rem;margin-top:12px">Phones follow this button within 5 seconds. Students can also pick a team by hand.</p>
   </aside>
 
@@ -131,7 +133,7 @@ const qr = await QRCode.toString('https://isom-839.vercel.app/feedback', { type:
 <script define:vars={{ teams: finalTeams, beatKeys: beats.map((b) => b.key) }}>
   const $ = (id) => document.getElementById(id);
   let pin = ''; try { pin = localStorage.getItem('isom839-peer-pin') || ''; } catch (e) {}
-  let state = { now_team: null, open: true }, rows = [], showCmts = false, view = 'team';
+  let state = { now_team: null, open: true }, rows = [], lineup = [], showCmts = false, view = 'team';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const api = async (body) => {
     const r = await fetch('/api/peer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, pin }) });
@@ -153,6 +155,8 @@ const qr = await QRCode.toString('https://isom-839.vercel.app/feedback', { type:
       const n = +b.dataset.t; b.classList.toggle('on', n === state.now_team);
       const c = statsFor(n).rs.length; const s = b.querySelector('.c'); s.textContent = c; s.classList.toggle('hide', !c);
     });
+    const ord = lineup.filter((r) => r.team);
+    $('order').innerHTML = ord.length ? ord.map((r) => { const t = teams.find((x) => x.n === r.team); return '<div style="' + (r.team === state.now_team ? 'color:var(--gold);font-weight:700' : '') + '">' + r.slot + '. Team ' + t.n + ' · ' + esc(t.title) + '</div>'; }).join('') : 'No slots claimed yet.';
     $('openBtn').textContent = 'Feedback: ' + (state.open ? 'open' : 'closed');
     $('cmtToggle').textContent = 'Comments: ' + (showCmts ? 'shown' : 'hidden');
     $('cmts').classList.toggle('hide', !showCmts); $('cmtHidden').classList.toggle('hide', showCmts);
@@ -182,7 +186,7 @@ const qr = await QRCode.toString('https://isom-839.vercel.app/feedback', { type:
     }).join('');
   }
   async function refresh() {
-    try { const j = await api({ action: 'results' }); state = { now_team: j.now_team, open: j.open }; rows = j.rows; render(); }
+    try { const j = await api({ action: 'results' }); state = { now_team: j.now_team, open: j.open }; rows = j.rows; lineup = j.lineup || []; render(); }
     catch (e) { if (e.status === 401) { showGate('That PIN did not work.'); } }
   }
   function showGate(msg) { $('gate').classList.remove('hide'); $('board').classList.add('hide'); $('gerr').textContent = msg || ''; }
@@ -197,6 +201,11 @@ const qr = await QRCode.toString('https://isom-839.vercel.app/feedback', { type:
   document.querySelectorAll('#teamBtns button').forEach((b) => b.addEventListener('click', async () => {
     const n = +b.dataset.t; state.now_team = n; render(); await api({ action: 'set', now_team: n }).catch(() => {}); refresh();
   }));
+  $('next').addEventListener('click', async () => {
+    const ord = lineup.filter((r) => r.team).map((r) => r.team);
+    const i = ord.indexOf(state.now_team); const n = ord.length ? ord[(i + 1) % ord.length] : null;
+    if (!n) return; state.now_team = n; render(); await api({ action: 'set', now_team: n }).catch(() => {}); refresh();
+  });
   $('clear').addEventListener('click', async () => { state.now_team = null; render(); await api({ action: 'set', now_team: null }).catch(() => {}); refresh(); });
   $('openBtn').addEventListener('click', async () => { state.open = !state.open; render(); await api({ action: 'set', open: state.open }).catch(() => {}); refresh(); });
   $('cmtToggle').addEventListener('click', () => { showCmts = !showCmts; render(); });
